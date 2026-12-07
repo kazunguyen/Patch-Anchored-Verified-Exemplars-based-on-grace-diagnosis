@@ -1,0 +1,77 @@
+{
+  "funnel": {
+    "total_reveal_train_donors": 17636,
+    "total_reveal_train_vulnerable_donors": 1522,
+    "stage1_structural_rejected": 741,
+    "stage1_structural_rejection_reasons": {
+      "edit_budget_exceeded": 141,
+      "no_candidate_ge_085": 435,
+      "test_function": 101,
+      "different_function_name": 31,
+      "identical_after_normalization": 31,
+      "if0_deadcode_masking": 1,
+      "duplicate_patched_id": 1
+    },
+    "stage1_candidates": 781,
+    "stage2_keep_before_adversarial": 174,
+    "stage3_adversarial_rejected": 10,
+    "stage3_adversarial_moved_to_borderline": 2,
+    "stage3_adversarial_category_realigned": 1,
+    "final_clean_pairs": 162,
+    "final_borderline_pairs": 87,
+    "final_rejected_stage2_and_3": 532
+  },
+  "clean_pool_breakdown": {
+    "by_vuln_category": {
+      "input_or_type_validation": 28,
+      "integer_overflow_signedness": 24,
+      "bounds_check": 21,
+      "buffer_size_or_unsafe_copy": 16,
+      "auth_access_or_path_validation": 15,
+      "infinite_loop_resource_exhaustion": 13,
+      "null_pointer_dereference": 11,
+      "use_after_free_double_free": 11,
+      "uninitialized_memory": 8,
+      "format_string_or_injection": 5,
+      "error_return_check": 4,
+      "off_by_one_boundary": 3,
+      "memory_resource_leak": 2,
+      "concurrency_race_or_locking": 1
+    },
+    "by_cwe_id": {
+      "CWE-20/843": 28,
+      "CWE-190/195/681": 24,
+      "CWE-125/787": 21,
+      "CWE-119/120/131": 16,
+      "CWE-22/285/862": 15,
+      "CWE-835/400": 13,
+      "CWE-476": 11,
+      "CWE-416/415": 11,
+      "CWE-457/908": 8,
+      "CWE-134/78/89": 5,
+      "CWE-252/703": 4,
+      "CWE-193": 3,
+      "CWE-401/772": 2,
+      "CWE-362/667": 1
+    },
+    "by_project": {
+      "debian": 147,
+      "chrome": 15
+    },
+    "from_old_accepted": 106,
+    "newly_recovered_from_reveal_train": 56,
+    "repaired_counterpart_vs_old_pairs": 0,
+    "signature_changed_count": 3
+  },
+  "reconciliation_with_old_237_accepted": {
+    "kept_in_final_clean": 106,
+    "moved_to_borderline": 37,
+    "rejected_stage2_semantic": 53,
+    "rejected_stage1_identical_after_normalization": 31,
+    "rejected_stage1_edit_budget_exceeded": 1,
+    "rejected_stage1_test_function": 4,
+    "rejected_stage3_adversarial": 4,
+    "rejected_stage1_if0_deadcode_masking": 1
+  },
+  "invariants_passed": true
+}

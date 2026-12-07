@@ -1,0 +1,15 @@
+{
+  "arm": "P0-df",
+  "bundle_manifest_sha256": "baa0ae8b9603495c0b92f96aa3bffb8a1607bd29bd8f7c4886dfd8f43c163622",
+  "count": 2273,
+  "dataset": "reveal",
+  "model_sha256": "f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335",
+  "prompt_set_sha256": "df98841b8f1dc1d3bdbd6f1e8e799a3c67010218f9d7484e3fc87c8a341add4d",
+  "records_sha256": "001d5a23a375f675907bc2cb86bdc7dd86db4d18e1c47429e47882fc0f297c6c",
+  "runtime_contract_sha256": "4c9c3bcff5e9fd32532d7edf85df7a961e45ec9c64bee3df8833d986a2eb276e",
+  "scoring_policy": "unconstrained_first_token_logits_v1",
+  "seed": 42,
+  "split": "validation",
+  "threshold_lock_sha256": null,
+  "tokenizer_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120"
+}

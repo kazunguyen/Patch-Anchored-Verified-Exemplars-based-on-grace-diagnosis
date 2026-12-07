@@ -1,0 +1,18 @@
+{
+  "code_file": "02_validation.ipynb",
+  "competition_sources": [],
+  "dataset_sources": [
+    "huuhieu3333/grace-calrag-p0-df-flip-val-devign-inputs"
+  ],
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "id": "huuhieu3333/grace-calrag-p0-df-flip-val-devign",
+  "is_private": "true",
+  "kernel_sources": [
+    "quangdung1111/qwen3coder30b-prepare-notebook"
+  ],
+  "kernel_type": "notebook",
+  "language": "python",
+  "model_sources": [],
+  "title": "grace-calrag-p0-df-flip-val-devign"
+}

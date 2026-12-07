@@ -1,0 +1,16 @@
+{
+  "validation_test_overlap_policy": "raw sha256 OR normalized token sequence; source text only, labels unused",
+  "validation_test_code_fingerprints": 5462,
+  "candidate_count": 7088,
+  "rejected_count": 192,
+  "counts": {
+    "input_pairs": 7280,
+    "stage1_candidate": 7088,
+    "test_harness": 94,
+    "macro_or_multifunction_extraction": 41,
+    "validation_or_test_code_overlap": 57,
+    "recovery_review_required_input": 7061
+  },
+  "semantic_review_complete": false,
+  "accepted_91_ids_present_in_candidates": 90
+}

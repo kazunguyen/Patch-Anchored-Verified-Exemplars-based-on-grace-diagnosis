@@ -1,0 +1,146 @@
+{
+  "commit_a32354e206895400d17c3de9a8df1de96d3df289_devign_train_148": {
+    "verdict": "reject",
+    "adversarial_reason": "duplicate_vulnerable_id_with:devign_148_7753"
+  },
+  "commit_c9a621176e479b8106056ed992fddf34d9d0d206_devign_train_364": {
+    "verdict": "reject",
+    "adversarial_reason": "duplicate_vulnerable_id_with:devign_364_470"
+  },
+  "commit_a443a2530d00b7019269202ac0f5ca8ba0a021c7_devign_train_389": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=8,final_depth=8)"
+  },
+  "commit_0398b7cbd39abb049775d558ccc4ccf6dc01e92c_devign_train_516": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=4,final_depth=4)"
+  },
+  "commit_14e4e26559697cfdea584767be4e68474a0a9c7f_devign_train_770": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=2,final_depth=2)"
+  },
+  "commit_fea714ecd9de557054b2540119f6b5635ba0e636_devign_train_780": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=14,final_depth=14)"
+  },
+  "commit_90a09b69d7f5d4fc5622c6aec69d5ceef1a72c04_devign_train_1328": {
+    "verdict": "reject",
+    "adversarial_reason": "duplicate_vulnerable_id_with:devign_1328_10148"
+  },
+  "commit_bcbecff13f2d9c8af19039fa82703efd4c04eb97_devign_train_1402": {
+    "verdict": "reject",
+    "adversarial_reason": "macro_continuation_or_if0_block"
+  },
+  "commit_b61cb61ab8f9abca98cc8c4d67cbefdb30f1e82a_devign_train_1437": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=5,final_depth=5)"
+  },
+  "commit_46cb61819d867961e8f2052a8f13bcf2027d484f_devign_train_1462": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=5,final_depth=5)"
+  },
+  "commit_11ca3416f92744f376c08e5f31bcbe5d9b44acb2_devign_train_1590": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=4,final_depth=4)"
+  },
+  "commit_afc9c683ed9db01edb357bc8c19edad4282b3a97_devign_train_1823": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=7,final_depth=7)"
+  },
+  "commit_9bb234b3b170299c39c9e88cfe7da5434a92d99d_devign_train_2123": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=2,final_depth=2)"
+  },
+  "commit_fa66b909f382619da15f8c7e323145adfa94fdac_devign_train_2137": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=4,final_depth=4)"
+  },
+  "commit_6f4e2b5a9564d012c05ba361020768c925dda5e1_devign_train_2261": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=1,final_depth=1)"
+  },
+  "commit_55d72a7eb32858d50ba0777cfde2027d007010b2_devign_train_2339": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=0,final_depth=0)"
+  },
+  "commit_e98dfeb27c2a82673d7f1782705f6694ec9062ca_devign_train_2397": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=22,final_depth=22)"
+  },
+  "commit_f5ed36635d8fa73feb66fe12b3b9c2ed90a1adbe_devign_train_2449": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=1,final_depth=1)"
+  },
+  "commit_58d479786b11a7e982419c1e0905b8490ef9a787_devign_train_2691": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=1,final_depth=1)"
+  },
+  "commit_8eb76217d0137b7adad438f6c923310fbc1fc4c1_devign_train_2937": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=5,final_depth=5)"
+  },
+  "commit_a32354e206895400d17c3de9a8df1de96d3df289_devign_train_3427": {
+    "verdict": "reject",
+    "adversarial_reason": "duplicate_vulnerable_id_with:devign_3427_13411"
+  },
+  "commit_fdc94db37e89165964fdf34f1cd7632e44108bd0_devign_train_3459": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=2,final_depth=2)"
+  },
+  "commit_53000638f233d6ba1d584a68b74f2cde79615b80_devign_train_3724": {
+    "verdict": "reject",
+    "adversarial_reason": "duplicate_vulnerable_id_with:devign_3724_25168"
+  },
+  "commit_244381ec19ce1412b474f41b5f30fe1da846451b_devign_train_3866": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=13,final_depth=13)"
+  },
+  "commit_86476c510ebd14d33ed02289d71bae874f8707a4_devign_train_3898": {
+    "verdict": "reject",
+    "adversarial_reason": "duplicate_vulnerable_id_with:devign_3898_3166"
+  },
+  "commit_568e18b15e2ddf494fd8926707d34ca08c8edce5_devign_train_3957": {
+    "verdict": "reject",
+    "adversarial_reason": "macro_continuation_or_if0_block"
+  },
+  "commit_aaa1173de775b9b865a714abcc270816d2f59dff_devign_train_4054": {
+    "verdict": "reject",
+    "adversarial_reason": "duplicate_vulnerable_id_with:devign_4054_25346"
+  },
+  "commit_771b6ed37e3aa188a7485560b949a41c6cf174dc_devign_train_4417": {
+    "verdict": "reject",
+    "adversarial_reason": "duplicate_vulnerable_id_with:devign_4417_13153"
+  },
+  "commit_c9c3c80af71dd2b7813d1ada9b14cb51df584221_devign_train_4420": {
+    "verdict": "reject",
+    "adversarial_reason": "duplicate_vulnerable_id_with:devign_4420_14115"
+  },
+  "commit_e77ddd31a8e14bcf5eccd6008d866ae90b4b0d4c_devign_train_4582": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=10,final_depth=10)"
+  },
+  "commit_88e7a4d18c63799a21dff4a570ceb8008e310820_devign_train_4747": {
+    "verdict": "reject",
+    "adversarial_reason": "macro_continuation_or_if0_block"
+  },
+  "commit_16c831851384ab59e73579fdd9913fbff3c0284a_devign_train_4776": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=7,final_depth=7)"
+  },
+  "commit_c489780203f9b22aca5539ec7589b7140bdc951f_devign_train_4870": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=2,final_depth=2)"
+  },
+  "commit_1b00600319506a9bd81b114d2b374051dc1a29a6_devign_train_4883": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=13,final_depth=13)"
+  },
+  "commit_22d716c28e95e4640e2cd80553eb3f662db3fd50_devign_train_4998": {
+    "verdict": "borderline",
+    "adversarial_reason": "truncated_or_unbalanced_function(final_depth=0,final_depth=0)"
+  },
+  "commit_c11d3634b07b4aa71f75478aa1bcb63b0c22e030_devign_train_5063": {
+    "verdict": "reject",
+    "adversarial_reason": "validation_or_test_comment_stripped_token_overlap"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "runtime_sha256": "4c9c3bcff5e9fd32532d7edf85df7a961e45ec9c64bee3df8833d986a2eb276e",
+  "schema": "grace_calrag_thresholds_v1",
+  "thresholds": {
+    "devign|P0-df-flip|42": {
+      "policy": "inherit_from:P0-df",
+      "tau": 0.01,
+      "val_mcc_at_inherited_tau": -0.06480547505951094
+    },
+    "devign|P0-df|42": {
+      "policy": "argmax_mcc_validation",
+      "tau": 0.01,
+      "val_mcc": 0.11503918725712531
+    },
+    "reveal|P0-df-flip|42": {
+      "policy": "inherit_from:P0-df",
+      "tau": 0.25,
+      "val_mcc_at_inherited_tau": 0.04819623190668101
+    },
+    "reveal|P0-df|42": {
+      "policy": "argmax_mcc_validation",
+      "tau": 0.25,
+      "val_mcc": 0.1271262119332905
+    }
+  }
+}

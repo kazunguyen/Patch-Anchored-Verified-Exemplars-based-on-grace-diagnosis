@@ -1,0 +1,145 @@
+{
+  "reveal_clean_2349_10395": {
+    "verdict": "reject",
+    "confidence": "reject",
+    "same_function_patch": false,
+    "clear_security_fix": true,
+    "self_contained": false,
+    "vuln_category": null,
+    "cwe_id": null,
+    "adversarial_reason": "corrupted_multi_function_extraction",
+    "verified_fix_summary": "Adversarial reject: ReVeal extraction swallowed a macro definition (## token-pasting) plus #include directives and multiple functions of OpenSSL e_aes.c (32,962 chars, not ending in '}')."
+  },
+  "reveal_clean_4237_11534": {
+    "verdict": "reject",
+    "confidence": "reject",
+    "same_function_patch": false,
+    "clear_security_fix": true,
+    "self_contained": false,
+    "vuln_category": null,
+    "cwe_id": null,
+    "adversarial_reason": "corrupted_multi_function_extraction_and_clone",
+    "verified_fix_summary": "Adversarial reject: Corrupted multi-function extraction of OpenSSL e_aes.c (26,180 chars, ## macro splice, not ending in '}') and cross-version clone."
+  },
+  "reveal_clean_5429_17528": {
+    "verdict": "reject",
+    "confidence": "reject",
+    "same_function_patch": false,
+    "clear_security_fix": true,
+    "self_contained": false,
+    "vuln_category": null,
+    "cwe_id": null,
+    "adversarial_reason": "corrupted_multi_function_extraction_and_clone",
+    "verified_fix_summary": "Adversarial reject: Corrupted multi-function extraction of OpenSSL e_aes.c (33,064 chars, ## macro splice, not ending in '}') and cross-version clone."
+  },
+  "reveal_clean_6978_16388": {
+    "verdict": "reject",
+    "confidence": "reject",
+    "same_function_patch": false,
+    "clear_security_fix": true,
+    "self_contained": false,
+    "vuln_category": null,
+    "cwe_id": null,
+    "adversarial_reason": "corrupted_multi_function_extraction_and_clone",
+    "verified_fix_summary": "Adversarial reject: Corrupted multi-function extraction of OpenSSL e_aes.c (21,867 chars, ## macro splice, not ending in '}') and cross-version clone."
+  },
+  "reveal_clean_7622_17982": {
+    "verdict": "reject",
+    "confidence": "reject",
+    "same_function_patch": false,
+    "clear_security_fix": true,
+    "self_contained": false,
+    "vuln_category": null,
+    "cwe_id": null,
+    "adversarial_reason": "corrupted_multi_function_extraction_and_clone",
+    "verified_fix_summary": "Adversarial reject: Corrupted multi-function extraction of OpenSSL e_aes.c (21,969 chars, ## macro splice, not ending in '}') and cross-version clone."
+  },
+  "reveal_clean_14420_16412": {
+    "verdict": "reject",
+    "confidence": "reject",
+    "same_function_patch": false,
+    "clear_security_fix": true,
+    "self_contained": false,
+    "vuln_category": null,
+    "cwe_id": null,
+    "adversarial_reason": "corrupted_multi_function_extraction_and_clone",
+    "verified_fix_summary": "Adversarial reject: Corrupted multi-function extraction of OpenSSL e_aes.c (32,860 chars, ## macro splice, not ending in '}') and cross-version clone."
+  },
+  "reveal_clean_5839_12447": {
+    "verdict": "reject",
+    "confidence": "reject",
+    "same_function_patch": false,
+    "clear_security_fix": true,
+    "self_contained": false,
+    "vuln_category": null,
+    "cwe_id": null,
+    "adversarial_reason": "corrupted_multi_function_extraction_and_clone",
+    "verified_fix_summary": "Adversarial reject: Corrupted multi-function extraction of PHP SplFileObject (8,201 chars spanning multiple SPL_METHOD blocks and FileFunction macro) duplicating clean single-function pair reveal_clean_12602_6918."
+  },
+  "reveal_clean_485_396": {
+    "verdict": "reject",
+    "confidence": "reject",
+    "same_function_patch": true,
+    "clear_security_fix": false,
+    "self_contained": true,
+    "vuln_category": null,
+    "cwe_id": null,
+    "adversarial_reason": "false_positive_non_freeing_deinit",
+    "verified_fix_summary": "Adversarial reject: Donor reveal:train:14593 proves rfc822_parser_deinit() only runs i_assert(ctx->data <= ctx->end) and zeroes two pointers; it does not free memory, so this is not a memory leak fix."
+  },
+  "reveal_clean_12216_16340": {
+    "verdict": "reject",
+    "confidence": "reject",
+    "same_function_patch": true,
+    "clear_security_fix": false,
+    "self_contained": true,
+    "vuln_category": null,
+    "cwe_id": null,
+    "adversarial_reason": "false_positive_non_freeing_deinit",
+    "verified_fix_summary": "Adversarial reject: Donor reveal:train:14593 proves rfc822_parser_deinit() only runs i_assert(ctx->data <= ctx->end) and zeroes two pointers; it does not free memory, so this is not a memory leak fix."
+  },
+  "reveal_clean_13640_7344": {
+    "verdict": "reject",
+    "confidence": "reject",
+    "same_function_patch": true,
+    "clear_security_fix": false,
+    "self_contained": true,
+    "vuln_category": null,
+    "cwe_id": null,
+    "adversarial_reason": "false_positive_non_freeing_deinit",
+    "verified_fix_summary": "Adversarial reject: Donor reveal:train:14593 proves rfc822_parser_deinit() only runs i_assert(ctx->data <= ctx->end) and zeroes two pointers; it does not free memory, so this is not a memory leak fix."
+  },
+  "reveal_clean_11376_12451": {
+    "verdict": "borderline",
+    "confidence": "borderline",
+    "same_function_patch": true,
+    "clear_security_fix": false,
+    "self_contained": false,
+    "vuln_category": null,
+    "cwe_id": null,
+    "adversarial_reason": "cross_batch_consistency_external_macro",
+    "verified_fix_summary": "Adversarial borderline: Replaces FLAG(cat) with FLAG_SAFE(cat) in HarfBuzz set_indic_properties; moved to borderline for consistency with 1222_13261, 1842_6351, and 18063_1942 because macro/enum bounds are external."
+  },
+  "reveal_clean_4445_5659": {
+    "verdict": "borderline",
+    "confidence": "borderline",
+    "same_function_patch": true,
+    "clear_security_fix": false,
+    "self_contained": false,
+    "vuln_category": null,
+    "cwe_id": null,
+    "adversarial_reason": "cross_batch_consistency_external_struct_types",
+    "verified_fix_summary": "Adversarial borderline: Changes rowstride and y from int to uint32_t in jbig2_decode_generic_mmr; moved to borderline for consistency with 7630_9731 and 17897_8976 because Jbig2Image field types and caller bounds are external."
+  },
+  "reveal_clean_3975_899": {
+    "verdict": "keep",
+    "confidence": "high",
+    "same_function_patch": true,
+    "clear_security_fix": true,
+    "self_contained": true,
+    "vuln_category": "auth_access_or_path_validation",
+    "cwe_id": "CWE-22/285/862",
+    "adversarial_reason": "cross_batch_category_alignment",
+    "verified_fix_summary": "Replaces StringValuePtr(sym) with SafeStringValuePtr(sym) after rb_secure(2) so tainted strings cannot be passed to dlsym in restricted $SAFE modes (aligned with rb_dlhandle_initialize)."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "arm": "P2-rule-diff",
+  "bundle_manifest_sha256": "8a7f3f194682f39894f0a4f55db482a565795ee81178101e9c16fa3aca72a2a4",
+  "count": 551,
+  "dataset": "reveal",
+  "model_sha256": "f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335",
+  "prompt_set_sha256": "b0cd50a1fc543ee450daf5af7aaf6c876ee2648f67a7cc8b468273de378e8174",
+  "records_sha256": "5c82dc93ae5ea7fb9262287a1d364ca12788de3e276f87221d495dd32a78e2f7",
+  "runtime_contract_sha256": "4c9c3bcff5e9fd32532d7edf85df7a961e45ec9c64bee3df8833d986a2eb276e",
+  "scoring_policy": "unconstrained_first_token_logits_v1",
+  "seed": 42,
+  "split": "pilot",
+  "threshold_lock_sha256": null,
+  "tokenizer_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120"
+}

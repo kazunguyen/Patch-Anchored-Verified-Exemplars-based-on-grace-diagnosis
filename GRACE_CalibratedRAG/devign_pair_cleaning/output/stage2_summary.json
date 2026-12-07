@@ -1,0 +1,13 @@
+{
+  "stage1_candidates": 7088,
+  "stage2_reviewed": 1536,
+  "stage2_remaining": 5552,
+  "verdict_counts": {
+    "keep": 361,
+    "reject": 1123,
+    "borderline": 52
+  },
+  "coverage_complete": false,
+  "unknown_verdict_ids": 0,
+  "strict_keep_invariants_passed": true
+}

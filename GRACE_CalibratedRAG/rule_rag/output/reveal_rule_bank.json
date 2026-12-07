@@ -1,0 +1,525 @@
+{
+  "dataset": "reveal",
+  "source_clean_pairs_path": "GRACE_CalibratedRAG/reveal_pair_cleaning/output/clean_reveal_pairs.jsonl",
+  "total_support_pairs": 162,
+  "n_rules": 16,
+  "rules": [
+    {
+      "rule_id": "reveal_bounds_array_index",
+      "dataset": "reveal",
+      "vuln_category": "bounds_check",
+      "cwe_id": "CWE-125/787",
+      "pattern_title": "Unchecked Array or Buffer Index Bounds",
+      "risk_trigger": "Indexing an array or pointer buffer using a caller- or input-derived index/offset variable.",
+      "vulnerable_condition": "The index or offset is used to read or write memory without verifying both lower bound (>= 0) and upper bound (< capacity).",
+      "safe_guard": "Validate index >= 0 && index < capacity (or remaining >= need) before any array or pointer indexing.",
+      "abstract_diff": "- val = buf[idx];\n+ if (idx < 0 || idx >= buf_len) return ERR_BOUNDS;\n+ val = buf[idx];",
+      "structural_triggers": {
+        "array_index": 2.0,
+        "boundary_cmp": 1.5,
+        "ptr_arith": 1.0
+      },
+      "required_signals": [
+        "array_index"
+      ],
+      "source_pair_ids": [
+        "reveal:train:2153",
+        "reveal:train:3042",
+        "reveal:train:3627",
+        "reveal:train:5595",
+        "reveal:train:7912",
+        "reveal:train:8263",
+        "reveal:train:8440",
+        "reveal:train:8985",
+        "reveal:train:9060",
+        "reveal:train:11425",
+        "reveal:train:12372",
+        "reveal:train:14508",
+        "reveal:train:15018",
+        "reveal:train:16122",
+        "reveal:train:16239",
+        "reveal:train:16916"
+      ],
+      "n_support_pairs": 16,
+      "preview_tokens": 153
+    },
+    {
+      "rule_id": "reveal_bounds_remaining_length",
+      "dataset": "reveal",
+      "vuln_category": "bounds_check",
+      "cwe_id": "CWE-125/787",
+      "pattern_title": "Packet or Stream Remaining-Length Bounds Check",
+      "risk_trigger": "Parsing sequential fields from a byte stream or buffer while advancing a cursor/offset.",
+      "vulnerable_condition": "Bytes are read or skipped without checking that remaining_bytes >= required_size after advancing the cursor.",
+      "safe_guard": "Check remaining >= field_len before reading and subtract consumed header bytes from remaining length.",
+      "abstract_diff": "- ptr += hdr_len;\n- parse_payload(ptr, total_len);\n+ if (total_len < hdr_len) return ERR_TRUNC;\n+ parse_payload(ptr + hdr_len, total_len - hdr_len);",
+      "structural_triggers": {
+        "stream_offset_loop": 2.0,
+        "ptr_arith": 1.5,
+        "boundary_cmp": 1.5
+      },
+      "required_signals": [],
+      "source_pair_ids": [
+        "reveal:train:6455",
+        "reveal:train:11928",
+        "reveal:train:12426",
+        "reveal:train:15141",
+        "reveal:train:17151"
+      ],
+      "n_support_pairs": 5,
+      "preview_tokens": 147
+    },
+    {
+      "rule_id": "reveal_off_by_one_cmp",
+      "dataset": "reveal",
+      "vuln_category": "off_by_one_boundary",
+      "cwe_id": "CWE-193",
+      "pattern_title": "Off-by-One Boundary Comparison or Loop Limit",
+      "risk_trigger": "Comparing an index, length, or loop counter with >=, <=, > or < against a buffer/array limit.",
+      "vulnerable_condition": "Using > instead of >= (or <= instead of <) allows access at index == capacity or writes 1 byte past end.",
+      "safe_guard": "Use strict exclusive upper bound (< capacity / >= capacity reject) and account for NUL terminator or +1 stride.",
+      "abstract_diff": "- if (idx > MAX_LEN) return ERR;\n+ if (idx >= MAX_LEN) return ERR;\n  arr[idx] = val;",
+      "structural_triggers": {
+        "boundary_cmp": 2.0,
+        "array_index": 1.5,
+        "loop_stmt": 1.0
+      },
+      "required_signals": [
+        "boundary_cmp"
+      ],
+      "source_pair_ids": [
+        "reveal:train:18",
+        "reveal:train:9729",
+        "reveal:train:12915"
+      ],
+      "n_support_pairs": 3,
+      "preview_tokens": 155
+    },
+    {
+      "rule_id": "reveal_buffer_unsafe_copy",
+      "dataset": "reveal",
+      "vuln_category": "buffer_size_or_unsafe_copy",
+      "cwe_id": "CWE-119/120/131",
+      "pattern_title": "Unbounded String or Memory Copy into Fixed Buffer",
+      "risk_trigger": "Calling strcpy, strcat, sprintf, strncpy, memcpy, or writing into a fixed-size destination buffer.",
+      "vulnerable_condition": "Copy length comes from source length or unvalidated input instead of destination capacity, or strncpy lacks NUL termination.",
+      "safe_guard": "Replace unbounded copy with bounded copy using sizeof(dst) - 1, verify src_len < dst_cap, and enforce NUL termination.",
+      "abstract_diff": "- strcpy(dst, src);\n+ if (strlen(src) >= sizeof(dst)) return ERR;\n+ memcpy(dst, src, strlen(src) + 1);",
+      "structural_triggers": {
+        "copy_or_mem_op": 2.5,
+        "array_index": 1.0,
+        "boundary_cmp": 1.0
+      },
+      "required_signals": [
+        "copy_or_mem_op"
+      ],
+      "source_pair_ids": [
+        "reveal:train:2906",
+        "reveal:train:4441",
+        "reveal:train:5499",
+        "reveal:train:6879",
+        "reveal:train:6969",
+        "reveal:train:7353",
+        "reveal:train:9132",
+        "reveal:train:9520",
+        "reveal:train:9838",
+        "reveal:train:10181",
+        "reveal:train:10638",
+        "reveal:train:13236",
+        "reveal:train:13290",
+        "reveal:train:13437",
+        "reveal:train:16138",
+        "reveal:train:17123"
+      ],
+      "n_support_pairs": 16,
+      "preview_tokens": 164
+    },
+    {
+      "rule_id": "reveal_null_ptr_deref",
+      "dataset": "reveal",
+      "vuln_category": "null_pointer_dereference",
+      "cwe_id": "CWE-476",
+      "pattern_title": "Missing NULL Pointer Check Before Dereference",
+      "risk_trigger": "Pointer returned by lookup, allocation, or optional struct field is dereferenced via -> or *ptr.",
+      "vulnerable_condition": "The pointer can be NULL on failure or missing-resource paths and is dereferenced before checking.",
+      "safe_guard": "Check if (!ptr) return error immediately after retrieval/allocation and before any member access.",
+      "abstract_diff": "  obj = lookup_entry(id);\n+ if (!obj) return ERR_NOT_FOUND;\n  return obj->state;",
+      "structural_triggers": {
+        "ptr_deref": 2.0,
+        "error_return_path": 1.0
+      },
+      "required_signals": [
+        "ptr_deref"
+      ],
+      "source_pair_ids": [
+        "reveal:train:3402",
+        "reveal:train:5593",
+        "reveal:train:8059",
+        "reveal:train:8765",
+        "reveal:train:8841",
+        "reveal:train:10399",
+        "reveal:train:11293",
+        "reveal:train:13161",
+        "reveal:train:14167",
+        "reveal:train:15443",
+        "reveal:train:15916"
+      ],
+      "n_support_pairs": 11,
+      "preview_tokens": 133
+    },
+    {
+      "rule_id": "reveal_int_overflow_alloc",
+      "dataset": "reveal",
+      "vuln_category": "integer_overflow_signedness",
+      "cwe_id": "CWE-190/195/681",
+      "pattern_title": "Integer Overflow in Size or Allocation Arithmetic",
+      "risk_trigger": "Multiplying, adding, or shifting integer sizes before allocation or bounds checks.",
+      "vulnerable_condition": "Arithmetic wraps around in 32-bit/signed type, yielding a small allocation followed by a large copy.",
+      "safe_guard": "Check count > SIZE_MAX / elem_size or widen to size_t/uint64_t before arithmetic.",
+      "abstract_diff": "- buf = malloc(cnt * sz);\n+ if (cnt > SIZE_MAX / sz) return NULL;\n+ buf = malloc(cnt * sz);",
+      "structural_triggers": {
+        "int_arith_or_shift": 2.0,
+        "alloc_call": 1.5,
+        "boundary_cmp": 1.0
+      },
+      "required_signals": [
+        "int_arith_or_shift"
+      ],
+      "source_pair_ids": [
+        "reveal:train:1506",
+        "reveal:train:1704",
+        "reveal:train:3099",
+        "reveal:train:3149",
+        "reveal:train:3751",
+        "reveal:train:6083",
+        "reveal:train:9683",
+        "reveal:train:10093",
+        "reveal:train:10713",
+        "reveal:train:11050",
+        "reveal:train:12602",
+        "reveal:train:12783",
+        "reveal:train:13531",
+        "reveal:train:13668",
+        "reveal:train:13913",
+        "reveal:train:14977",
+        "reveal:train:16061",
+        "reveal:train:16498",
+        "reveal:train:16940",
+        "reveal:train:17348",
+        "reveal:train:17834"
+      ],
+      "n_support_pairs": 21,
+      "preview_tokens": 147
+    },
+    {
+      "rule_id": "reveal_int_signedness_conv",
+      "dataset": "reveal",
+      "vuln_category": "integer_overflow_signedness",
+      "cwe_id": "CWE-190/195/681",
+      "pattern_title": "Negative Signed Integer Bypassing Unsigned Bounds Check",
+      "risk_trigger": "Signed integer (int, int32_t) representing length, offset, or count is compared only against an upper bound or cast to unsigned.",
+      "vulnerable_condition": "A negative signed value passes len < max_len or turns into a huge size_t when cast to unsigned.",
+      "safe_guard": "Check len < 0 explicitly before comparison or cast, and use unsigned/64-bit types consistently for sizes.",
+      "abstract_diff": "- if (len > buf_size) return ERR;\n+ if (len < 0 || (size_t)len > buf_size) return ERR;",
+      "structural_triggers": {
+        "int_arith_or_shift": 1.5,
+        "boundary_cmp": 1.5,
+        "ptr_arith": 1.0
+      },
+      "required_signals": [
+        "int_arith_or_shift"
+      ],
+      "source_pair_ids": [
+        "reveal:train:2726",
+        "reveal:train:7667",
+        "reveal:train:12769"
+      ],
+      "n_support_pairs": 3,
+      "preview_tokens": 166
+    },
+    {
+      "rule_id": "reveal_uaf_clear_after_free",
+      "dataset": "reveal",
+      "vuln_category": "use_after_free_double_free",
+      "cwe_id": "CWE-416/415",
+      "pattern_title": "Dangling Pointer Use-After-Free or Double-Free",
+      "risk_trigger": "Freeing or unreferencing a heap object/pointer inside error handling, cleanup, or reinitialization paths.",
+      "vulnerable_condition": "Pointer remains non-NULL or still linked in a list/struct after free, allowing later dereference or a second free.",
+      "safe_guard": "Set ptr = NULL immediately after free, detach from container before freeing, or transfer ownership cleanly.",
+      "abstract_diff": "  free(ctx->buf);\n+ ctx->buf = NULL;",
+      "structural_triggers": {
+        "free_or_unref": 2.5,
+        "ptr_deref": 1.0,
+        "error_return_path": 1.0
+      },
+      "required_signals": [
+        "free_or_unref"
+      ],
+      "source_pair_ids": [
+        "reveal:train:3496",
+        "reveal:train:5704",
+        "reveal:train:6594",
+        "reveal:train:7204",
+        "reveal:train:9490",
+        "reveal:train:11067",
+        "reveal:train:11223",
+        "reveal:train:11541",
+        "reveal:train:12369",
+        "reveal:train:14562",
+        "reveal:train:15570"
+      ],
+      "n_support_pairs": 11,
+      "preview_tokens": 139
+    },
+    {
+      "rule_id": "reveal_mem_leak_error_path",
+      "dataset": "reveal",
+      "vuln_category": "memory_resource_leak",
+      "cwe_id": "CWE-401/772",
+      "pattern_title": "Memory or Resource Leak on Early Return / Error Path",
+      "risk_trigger": "Function allocates memory, opens a handle, or acquires a reference, then has early return or loop-continue exits.",
+      "vulnerable_condition": "An error branch or overwrite path returns without freeing the previously allocated object or resource.",
+      "safe_guard": "Release all local/temporary allocations on every error return (e.g., via unified goto cleanup) and before overwriting pointers.",
+      "abstract_diff": "  tmp = alloc_item();\n  if (!init_item(tmp)) {\n+     free(tmp);\n      return ERR;\n  }",
+      "structural_triggers": {
+        "free_or_unref": 1.5,
+        "alloc_call": 1.5,
+        "error_return_path": 1.5
+      },
+      "required_signals": [],
+      "source_pair_ids": [
+        "reveal:train:2373",
+        "reveal:train:9302"
+      ],
+      "n_support_pairs": 2,
+      "preview_tokens": 150
+    },
+    {
+      "rule_id": "reveal_uninit_stack_or_struct",
+      "dataset": "reveal",
+      "vuln_category": "uninitialized_memory",
+      "cwe_id": "CWE-457/908",
+      "pattern_title": "Uninitialized Stack Variable or Struct Padding Disclosure",
+      "risk_trigger": "Declaring local structs, arrays, or output scalars on stack before conditional branches or copying to user/caller.",
+      "vulnerable_condition": "Some fields or branches leave stack memory uninitialized before being read or copied out.",
+      "safe_guard": "Zero-initialize struct/buffer with = {0} or memset(..., 0, sizeof(...)) at declaration or after allocation.",
+      "abstract_diff": "- struct info out;\n+ struct info out = {0};\n  copy_to_caller(&out);",
+      "structural_triggers": {
+        "local_decl": 2.0,
+        "copy_or_mem_op": 1.0
+      },
+      "required_signals": [
+        "local_decl"
+      ],
+      "source_pair_ids": [
+        "reveal:train:2228",
+        "reveal:train:3604",
+        "reveal:train:8344",
+        "reveal:train:9788",
+        "reveal:train:12578",
+        "reveal:train:12647",
+        "reveal:train:15552",
+        "reveal:train:16699"
+      ],
+      "n_support_pairs": 8,
+      "preview_tokens": 143
+    },
+    {
+      "rule_id": "reveal_infinite_loop_no_progress",
+      "dataset": "reveal",
+      "vuln_category": "infinite_loop_resource_exhaustion",
+      "cwe_id": "CWE-835/400",
+      "pattern_title": "Infinite Loop or Unbounded Resource Exhaustion on Zero Progress",
+      "risk_trigger": "While/for loop advancing an offset/cursor or allocating/iterating based on untrusted count/timeout.",
+      "vulnerable_condition": "Loop step can become zero/negative or iteration count is uncapped, causing non-termination or DoS.",
+      "safe_guard": "Enforce strict forward progress (saved_pos != pos) and cap iteration counts/timeouts to safe maximums.",
+      "abstract_diff": "  while (pos < len) {\n+     size_t prev = pos;\n      pos = step(buf, pos);\n+     if (pos <= prev) break;\n  }",
+      "structural_triggers": {
+        "loop_stmt": 2.0,
+        "stream_offset_loop": 1.5,
+        "boundary_cmp": 1.0
+      },
+      "required_signals": [
+        "loop_stmt"
+      ],
+      "source_pair_ids": [
+        "reveal:train:28",
+        "reveal:train:654",
+        "reveal:train:1104",
+        "reveal:train:2175",
+        "reveal:train:6079",
+        "reveal:train:9500",
+        "reveal:train:9636",
+        "reveal:train:11577",
+        "reveal:train:13717",
+        "reveal:train:14527",
+        "reveal:train:15157",
+        "reveal:train:17256",
+        "reveal:train:17668"
+      ],
+      "n_support_pairs": 13,
+      "preview_tokens": 162
+    },
+    {
+      "rule_id": "reveal_error_return_ignored",
+      "dataset": "reveal",
+      "vuln_category": "error_return_check",
+      "cwe_id": "CWE-252/703",
+      "pattern_title": "Unchecked Return Status of Critical Call or Allocation",
+      "risk_trigger": "Calling a fallible helper, parser, allocator, or I/O primitive and continuing execution.",
+      "vulnerable_condition": "Return code (< 0, false, NULL) is ignored, letting subsequent code operate on invalid or uninitialized state.",
+      "safe_guard": "Capture the return status and abort/clean up immediately whenever the call indicates failure.",
+      "abstract_diff": "- setup_buffer(ctx);\n+ if (setup_buffer(ctx) < 0) return ERR_FAIL;\n  process_buffer(ctx);",
+      "structural_triggers": {
+        "error_return_path": 2.0,
+        "alloc_call": 1.0,
+        "ptr_deref": 1.0
+      },
+      "required_signals": [],
+      "source_pair_ids": [
+        "reveal:train:10903",
+        "reveal:train:15317",
+        "reveal:train:15761",
+        "reveal:train:16123"
+      ],
+      "n_support_pairs": 4,
+      "preview_tokens": 140
+    },
+    {
+      "rule_id": "reveal_input_div_zero_or_range",
+      "dataset": "reveal",
+      "vuln_category": "input_or_type_validation",
+      "cwe_id": "CWE-20/843",
+      "pattern_title": "Missing Zero/Range/Domain Validation on Input Parameters",
+      "risk_trigger": "Using external/header parameters directly in division (/ or %), switch/type dispatch, or format dimensions.",
+      "vulnerable_condition": "Zero divisor, invalid enum/type tag, or out-of-domain parameter triggers crash, division by zero, or type confusion.",
+      "safe_guard": "Reject zero divisors and invalid enum/range/type combinations at function entry before computation.",
+      "abstract_diff": "+ if (denom == 0 || fmt_type >= FMT_MAX) return ERR_INVAL;\n  ratio = total / denom;",
+      "structural_triggers": {
+        "div_or_mod": 1.8,
+        "boundary_cmp": 1.5,
+        "int_arith_or_shift": 1.0
+      },
+      "required_signals": [],
+      "source_pair_ids": [
+        "reveal:train:121",
+        "reveal:train:738",
+        "reveal:train:751",
+        "reveal:train:1304",
+        "reveal:train:1845",
+        "reveal:train:2777",
+        "reveal:train:3274",
+        "reveal:train:3625",
+        "reveal:train:4825",
+        "reveal:train:4827",
+        "reveal:train:6450",
+        "reveal:train:6677",
+        "reveal:train:6842",
+        "reveal:train:8499",
+        "reveal:train:8639",
+        "reveal:train:9560",
+        "reveal:train:9797",
+        "reveal:train:10796",
+        "reveal:train:11328",
+        "reveal:train:12071",
+        "reveal:train:12393",
+        "reveal:train:12547",
+        "reveal:train:13020",
+        "reveal:train:13167",
+        "reveal:train:13652",
+        "reveal:train:13897",
+        "reveal:train:14909",
+        "reveal:train:15202"
+      ],
+      "n_support_pairs": 28,
+      "preview_tokens": 146
+    },
+    {
+      "rule_id": "reveal_auth_access_path",
+      "dataset": "reveal",
+      "vuln_category": "auth_access_or_path_validation",
+      "cwe_id": "CWE-22/285/862",
+      "pattern_title": "Missing Authorization, Ownership, or Path Traversal Check",
+      "risk_trigger": "Opening filesystem paths, switching sessions/privileges, or acting on user-supplied IDs/paths.",
+      "vulnerable_condition": "Missing authentication/ownership check or symlink/.. traversal allows unauthorized access outside sandbox.",
+      "safe_guard": "Verify caller authentication/permission and reject '..' or symlink escapes (O_NOFOLLOW) before resource access.",
+      "abstract_diff": "+ if (!session->authenticated || has_dotdot(path))\n+     return ERR_PERM;\n  open_resource(path);",
+      "structural_triggers": {
+        "auth_path_perm": 2.5,
+        "error_return_path": 1.0
+      },
+      "required_signals": [
+        "auth_path_perm"
+      ],
+      "source_pair_ids": [
+        "reveal:train:347",
+        "reveal:train:401",
+        "reveal:train:575",
+        "reveal:train:2711",
+        "reveal:train:3539",
+        "reveal:train:3975",
+        "reveal:train:4145",
+        "reveal:train:4655",
+        "reveal:train:4956",
+        "reveal:train:5413",
+        "reveal:train:7958",
+        "reveal:train:9115",
+        "reveal:train:9185",
+        "reveal:train:11355",
+        "reveal:train:15104"
+      ],
+      "n_support_pairs": 15,
+      "preview_tokens": 144
+    },
+    {
+      "rule_id": "reveal_format_string_injection",
+      "dataset": "reveal",
+      "vuln_category": "format_string_or_injection",
+      "cwe_id": "CWE-134/78/89",
+      "pattern_title": "Uncontrolled Format String or Command/Query Injection",
+      "risk_trigger": "Passing variable string directly to printf-family format argument or concatenating into shell/SQL query.",
+      "vulnerable_condition": "Untrusted string containing '%' specifiers or metacharacters is interpreted as format/command syntax.",
+      "safe_guard": "Use a constant format literal (\"%s\", input) or escape/parameterize untrusted strings before sink calls.",
+      "abstract_diff": "- snprintf(out, sizeof(out), user_str);\n+ snprintf(out, sizeof(out), \"%s\", user_str);",
+      "structural_triggers": {
+        "format_or_sink": 2.5,
+        "copy_or_mem_op": 1.0
+      },
+      "required_signals": [
+        "format_or_sink"
+      ],
+      "source_pair_ids": [
+        "reveal:train:8879",
+        "reveal:train:10655",
+        "reveal:train:10817",
+        "reveal:train:11776",
+        "reveal:train:14936"
+      ],
+      "n_support_pairs": 5,
+      "preview_tokens": 142
+    },
+    {
+      "rule_id": "reveal_concurrency_locking",
+      "dataset": "reveal",
+      "vuln_category": "concurrency_race_or_locking",
+      "cwe_id": "CWE-362/667",
+      "pattern_title": "Missing Lock or Race Condition on Shared State",
+      "risk_trigger": "Reading/modifying shared queues, reference counts, or child/device state across concurrent threads or signals.",
+      "vulnerable_condition": "Shared state is accessed or checked outside the protecting mutex/lock, causing TOCTOU or data race.",
+      "safe_guard": "Acquire the protecting lock before reading/updating shared state and validate invariants inside the critical section.",
+      "abstract_diff": "+ lock(&obj->mutex);\n  update_shared_state(obj);\n+ unlock(&obj->mutex);",
+      "structural_triggers": {
+        "lock_concurrency": 2.5,
+        "ptr_deref": 1.0
+      },
+      "required_signals": [
+        "lock_concurrency"
+      ],
+      "source_pair_ids": [
+        "reveal:train:14543"
+      ],
+      "n_support_pairs": 1,
+      "preview_tokens": 137
+    }
+  ]
+}

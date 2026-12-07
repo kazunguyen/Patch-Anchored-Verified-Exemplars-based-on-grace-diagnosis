@@ -1,0 +1,12 @@
+{
+  "P0-df/devign": 500,
+  "P1-rule/devign": 551,
+  "P2-rule-diff/devign": 551,
+  "P3-rule-rand/devign": 551,
+  "P4-rule-flip/devign": 551,
+  "P0-df/reveal": 500,
+  "P1-rule/reveal": 551,
+  "P2-rule-diff/reveal": 551,
+  "P3-rule-rand/reveal": 551,
+  "P4-rule-flip/reveal": 551
+}

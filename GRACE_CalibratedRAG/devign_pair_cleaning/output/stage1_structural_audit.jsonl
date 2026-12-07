@@ -1,0 +1,192 @@
+{"pair_id": "devign_1057_20829", "reason": "test_harness"}
+{"pair_id": "devign_1276_25221", "reason": "test_harness"}
+{"pair_id": "devign_23728_14409", "reason": "test_harness"}
+{"pair_id": "devign_25891_14286", "reason": "test_harness"}
+{"pair_id": "commit_dac23a6c05e543590508b48b8ed31d89b0c99c61_devign_train_38", "reason": "test_harness"}
+{"pair_id": "commit_b0517467c0b60b9e9e1a660859727e1f512c70d0_devign_train_194", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_100a54da5264436202daeedd68ed5e4a8be41459_devign_train_256", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_21f88d021d0d2b4ecee8f6cd6ca63a943a3ce71d_devign_train_332", "reason": "test_harness"}
+{"pair_id": "commit_fb0c43f34eed8b18678c6e1f481d8564b35c99ed_devign_train_382", "reason": "test_harness"}
+{"pair_id": "commit_0b8b8753e4d94901627b3e86431230f2319215c4_devign_train_517", "reason": "test_harness"}
+{"pair_id": "commit_2a7e8dda090af586f3d0b3d157054a9e18776a52_devign_train_659", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_1ad542f11f4717a9dee19d46f4da5ce3f6beb449_devign_train_676", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_2ad645d2854746b55ddfd1d8e951f689cca5d78f_devign_train_849", "reason": "test_harness"}
+{"pair_id": "commit_f25391c2a6ef1674384204265429520ea50e82bc_devign_train_945", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_d6309c170eb99950c9f1d881a5ff7163ae28d353_devign_train_1057", "reason": "test_harness"}
+{"pair_id": "commit_2a7a1a56d1e30de07cf7d7636a35bf7706b9500e_devign_train_1276", "reason": "test_harness"}
+{"pair_id": "commit_f077e1fb4c912a66ab5d766fd256803821d92c67_devign_train_1342", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_dc491fead04a92a612df93b85b0ebf9dcc3f6684_devign_train_1746", "reason": "test_harness"}
+{"pair_id": "commit_a38648290ee277c7cb8a53eabdcdb08bb7a9f23f_devign_train_2118", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_d6f723b513a0c3c4e58343b7c52a2f9850861fa0_devign_train_2136", "reason": "test_harness"}
+{"pair_id": "commit_8c0a6dc96cd14c48da4a61fe35431f36d6e6e467_devign_train_2337", "reason": "test_harness"}
+{"pair_id": "commit_0b8b8753e4d94901627b3e86431230f2319215c4_devign_train_2383", "reason": "test_harness"}
+{"pair_id": "commit_fc6a3ef40d34ce8443ae57c2452f3f273d7d4891_devign_train_2530", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_0f53994f7ad4d34e0a0a4a10cb71b2f936e25e3f_devign_train_2687", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_cb69166bb8defaaa4b3e0a4e31de693737634a54_devign_train_2706", "reason": "test_harness"}
+{"pair_id": "commit_fe0bd475aa31e60674f7f53b85dc293108026202_devign_train_2775", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_2ad645d2854746b55ddfd1d8e951f689cca5d78f_devign_train_2861", "reason": "test_harness"}
+{"pair_id": "commit_f9a8b5530d438f836f9697639814f585aaec554d_devign_train_2945", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_24d1a6d9d5f5b3da868724dd3c6f56893e0693da_devign_train_3069", "reason": "test_harness"}
+{"pair_id": "commit_3e0f7126b53b395d9e79df57b2e626eb99ad846b_devign_train_3138", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_2e15497c5b8d0d172dece0cf56e2d2e977a6b679_devign_train_3159", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_d6f723b513a0c3c4e58343b7c52a2f9850861fa0_devign_train_3233", "reason": "test_harness"}
+{"pair_id": "commit_a12a5a1a0132527afe87c079e4aae4aad372bd94_devign_train_3687", "reason": "test_harness"}
+{"pair_id": "commit_abc981bf292fb361f8a509c3611ddf2ba2c43360_devign_train_3703", "reason": "test_harness"}
+{"pair_id": "commit_ebf5264cd6bbda6c0c379dfeaaba3b9afc3279a8_devign_train_3981", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_b4ba67d9a702507793c2724e56f98e9b0f7be02b_devign_train_4083", "reason": "test_harness"}
+{"pair_id": "commit_0b8b8753e4d94901627b3e86431230f2319215c4_devign_train_4223", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_ab7a0f0b6dbe8836d490c736803abef6e3695e1f_devign_train_5160", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_3750dabc69d76f0938cc726a64a70e4ae2fe21df_devign_train_5261", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_563890c7c7e977842e2a35afe7a24d06d2103242_devign_train_5323", "reason": "test_harness"}
+{"pair_id": "commit_f8ed85ac992c48814d916d5df4d44f9a971c5de4_devign_train_5597", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_b4ba67d9a702507793c2724e56f98e9b0f7be02b_devign_train_5629", "reason": "test_harness"}
+{"pair_id": "commit_12bdc7b15e4f5a24842b34ba79f59ca869f8f33a_devign_train_5791", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_35ecde26018207fe723bec6efbd340db6e9c2d53_devign_train_5850", "reason": "test_harness"}
+{"pair_id": "commit_096231d497457be9496b0be01ff6da2093186c3c_devign_train_5856", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_7f0317cfc8da620cdb38cb5cfec5f82b8dd05403_devign_train_5927", "reason": "test_harness"}
+{"pair_id": "commit_d6f723b513a0c3c4e58343b7c52a2f9850861fa0_devign_train_5935", "reason": "test_harness"}
+{"pair_id": "commit_e7c8526b2a1482a9b14319fda9f8ad4bfda5b958_devign_train_5987", "reason": "test_harness"}
+{"pair_id": "commit_837cb4325b712ff1aab531bf41668933f61d75d2_devign_train_6136", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_c9c3c80af71dd2b7813d1ada9b14cb51df584221_devign_train_6148", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_d55f295b2b5477528da601dba57880b0d5f24cb1_devign_train_6382", "reason": "test_harness"}
+{"pair_id": "commit_1e2713384c58037ad44f716c31c08daca18862c5_devign_train_6439", "reason": "test_harness"}
+{"pair_id": "commit_dd5ee2c2d3e3a17647ddd9bfa97935b8cb5dfa40_devign_train_6506", "reason": "test_harness"}
+{"pair_id": "commit_1e7398a140f7a6bd9f5a438e7ad0f1ef50990e25_devign_train_6558", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_9036de1a8ad6c565a4e5d8cd124ad8dd05e7d4d4_devign_train_6906", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_6b9e03a4e7598765a6cebb7618f2eeb22e928f6e_devign_train_7049", "reason": "test_harness"}
+{"pair_id": "commit_cae893f692bf848872b2e37be5ddb9d8a24644eb_devign_train_7057", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_7595ed743914b9de1d146213dedc1e007283f723_devign_train_7136", "reason": "test_harness"}
+{"pair_id": "commit_d6f723b513a0c3c4e58343b7c52a2f9850861fa0_devign_train_7270", "reason": "test_harness"}
+{"pair_id": "commit_544a3731591f5d53e15f22de00ce5ac758d490b3_devign_train_7344", "reason": "test_harness"}
+{"pair_id": "commit_f6774f905fb3cfdc319523ac640be30b14c1bc55_devign_train_7523", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_de82815db1c89da058b7fb941dab137d6d9ab738_devign_train_7664", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_35ecde26018207fe723bec6efbd340db6e9c2d53_devign_train_8175", "reason": "test_harness"}
+{"pair_id": "commit_d9c05e507f7a6647cd7b106c8784f1f15a0e4f5c_devign_train_8343", "reason": "test_harness"}
+{"pair_id": "commit_027d9a7d2911e993cdcbd21c7c35d1dd058f05bb_devign_train_8493", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_31bc6b454994d7b7a99a30876c0427c07c5885e3_devign_train_8600", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_b18f1141d0afa00de11a8e079f4f5305c9e36893_devign_train_8692", "reason": "test_harness"}
+{"pair_id": "commit_e23a1b33b53d25510320b26d9f154e19c6c99725_devign_train_8812", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_06ef8604e92964cbf30084b7d31091aa7cbbb62f_devign_train_9166", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_0abe740f1de899737242bcba1fb4a9857f7a3087_devign_train_9410", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_6fea8454acff29735ea46184cb183ca6ff42e514_devign_train_9486", "reason": "test_harness"}
+{"pair_id": "commit_c0644771ebedbd8f47f3c24816445e30111d226b_devign_train_9927", "reason": "test_harness"}
+{"pair_id": "commit_d6f723b513a0c3c4e58343b7c52a2f9850861fa0_devign_train_10168", "reason": "test_harness"}
+{"pair_id": "commit_d00e6923b1e2c1bec7840b0a0706764493648527_devign_train_10423", "reason": "test_harness"}
+{"pair_id": "commit_b4ba67d9a702507793c2724e56f98e9b0f7be02b_devign_train_10874", "reason": "test_harness"}
+{"pair_id": "commit_fce88d52ca0b694a614e2cf030c3f622db65b164_devign_train_10969", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_fd8b90f5f63de12c1ee1ec1cbe99791c5629c582_devign_train_11097", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_a30a8beeb3dc44b666d0e1aefbd823752f321ac1_devign_train_11211", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_8c0a6dc96cd14c48da4a61fe35431f36d6e6e467_devign_train_11223", "reason": "test_harness"}
+{"pair_id": "commit_c0b91348fe4aec7d2245d95ccabb460a6971e361_devign_train_11391", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_b5eff355460643d09e533024360fe0522f368c07_devign_train_11474", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_590fe5722b522e492a9c78adadae4def35b137dd_devign_train_11558", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_0843ddcb91cfd11eeeebbd62cfc4bcd340c1e87d_devign_train_11698", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_15c2f669e3fb2bc97f7b42d1871f595c0ac24af8_devign_train_11724", "reason": "test_harness"}
+{"pair_id": "commit_0b8b8753e4d94901627b3e86431230f2319215c4_devign_train_11726", "reason": "test_harness"}
+{"pair_id": "commit_b5fc09ae52e3d19e01126715c998eb6587795b56_devign_train_11878", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_7bf3f380466eeff24916fd6218aca13e414c6240_devign_train_12167", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_689ed13e73bdb5a5ca3366524475e3065fae854a_devign_train_12204", "reason": "test_harness"}
+{"pair_id": "commit_0184543814354d37eab75132712c3874d71dd776_devign_train_12391", "reason": "test_harness"}
+{"pair_id": "commit_e5c67ab552fb056827b5b40356c0ef235e975e7e_devign_train_12597", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_f3ced3c59287dabc253f83f0c70aa4934470c15e_devign_train_12941", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_38004051b53ddecb518053e6dadafa9adc4fc1b2_devign_train_13123", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_a4273524875a960e8ef22ed676853e5988fefbea_devign_train_13133", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_03bb78ed250874f76e0854aa4d5d95af1e12613e_devign_train_13209", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_e7d4a2a721ae863488f6a3814f9dcdbc6e8f5166_devign_train_13281", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_636ced8e1dc8248a1353b416240b93d70ad03edb_devign_train_13438", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_a12a5a1a0132527afe87c079e4aae4aad372bd94_devign_train_13527", "reason": "test_harness"}
+{"pair_id": "commit_b4ba67d9a702507793c2724e56f98e9b0f7be02b_devign_train_13558", "reason": "test_harness"}
+{"pair_id": "commit_a12a5a1a0132527afe87c079e4aae4aad372bd94_devign_train_13620", "reason": "test_harness"}
+{"pair_id": "commit_09cd058a2cf77bb7a3b10ff93c1f80ed88bca364_devign_train_13684", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_0b8b8753e4d94901627b3e86431230f2319215c4_devign_train_13700", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_7150d34a1d60851d73d6ab6783b12b1d25e68f86_devign_train_13777", "reason": "test_harness"}
+{"pair_id": "commit_1bab33ab4ab4702f53012551cad333beb270f30d_devign_train_13838", "reason": "test_harness"}
+{"pair_id": "commit_0a07f2b346433a9a2677c69c6b29a1a827e39109_devign_train_13862", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_a03a642d5ceb5f2f7c6ebbf56ff365dfbcdb65eb_devign_train_13908", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_8be656b87c6bb1b9f8af3ff78094413d71e4443a_devign_train_13930", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_544a3731591f5d53e15f22de00ce5ac758d490b3_devign_train_14013", "reason": "test_harness"}
+{"pair_id": "commit_441cbac0c7e641780decbc674a9a68c6a5200f71_devign_train_14035", "reason": "test_harness"}
+{"pair_id": "commit_5923f85fb82df7c8c60a89458a5ae856045e5ab1_devign_train_14103", "reason": "test_harness"}
+{"pair_id": "commit_e2f0c49ffae8d3a00272c3cbc68850cc5aafbffa_devign_train_14343", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_2ad645d2854746b55ddfd1d8e951f689cca5d78f_devign_train_14380", "reason": "test_harness"}
+{"pair_id": "commit_2f2cabef9ca3d087588cdaa83f29cf5e34bda03e_devign_train_14458", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_fe6824d12642b005c69123ecf8631f9b13553f8b_devign_train_14655", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_120b38b966b92a50dd36542190d35daba6730eb3_devign_train_15004", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_d9bce9d99f4656ae0b0127f7472db9067b8f84ab_devign_train_15270", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_33876dfad64bc481f59c5e9ccf60db78624c4b93_devign_train_15273", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_456d60692310e7ac25cf822cc1e98192ad636ece_devign_train_15382", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_8da91fffeaffba5f014dfdcc88b672590e83b7fc_devign_train_15756", "reason": "test_harness"}
+{"pair_id": "commit_f5aa4bdc766190b95d18be27d5cdf4d80c35b33c_devign_train_16052", "reason": "test_harness"}
+{"pair_id": "commit_dd369c9adbdd6b5bb306db15dce9ad8d370385fc_devign_train_16123", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_1760048a5d21bacf0e4838da2f61b2d8db7d2866_devign_train_16171", "reason": "test_harness"}
+{"pair_id": "commit_1760048a5d21bacf0e4838da2f61b2d8db7d2866_devign_train_16372", "reason": "test_harness"}
+{"pair_id": "commit_910f738b851a263396fc85b2052e47f884ffead3_devign_train_16423", "reason": "test_harness"}
+{"pair_id": "commit_23c9ebffb5e2e9a525d19a8b9c31879ec7012fc9_devign_train_16447", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_f897bf751fbd95e4015b95d202c706548586813a_devign_train_16469", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_b4ba67d9a702507793c2724e56f98e9b0f7be02b_devign_train_16653", "reason": "test_harness"}
+{"pair_id": "commit_5839e53bbc0fec56021d758aab7610df421ed8c8_devign_train_16707", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_2ba1eeb62c29d23238b95dc7e9ade3444b49f0a1_devign_train_17052", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_2c8f86961b6eaac705be21bc98299f5517eb0b6b_devign_train_17225", "reason": "test_harness"}
+{"pair_id": "commit_a12a5a1a0132527afe87c079e4aae4aad372bd94_devign_train_17333", "reason": "test_harness"}
+{"pair_id": "commit_24d1a6d9d5f5b3da868724dd3c6f56893e0693da_devign_train_17366", "reason": "test_harness"}
+{"pair_id": "commit_8db165b36ef893ac69af0452f20eeb78e7b26b5a_devign_train_17608", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_a12a5a1a0132527afe87c079e4aae4aad372bd94_devign_train_17826", "reason": "test_harness"}
+{"pair_id": "commit_697ab892786d47008807a49f57b2fd86adfcd098_devign_train_18392", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_599d64f6dc10f267a45e7abebfcafd8e7626585b_devign_train_18469", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_4482e05cbbb7e50e476f6a9500cf0b38913bd939_devign_train_18567", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_014058abeaa9da2c107a6348178431ea8c9b0bab_devign_train_18626", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_2958620f67dcfd11476e62b4ca704dae0b978ea3_devign_train_18689", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_e24c31b656254b2516befbde78aeaca0122a6010_devign_train_18845", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_c6d2283068026035a6468aae9dcde953bd7521ac_devign_train_19016", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_857d4f46c31d2f4d57d2f0fad9dfb584262bf9b9_devign_train_19080", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_f28043d0a34aaf4ac7cf25bd0dddd868811c0ab2_devign_train_19364", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_5839e53bbc0fec56021d758aab7610df421ed8c8_devign_train_19433", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_e7843db3df0224cafcc1af9da103a3a7286ae2ba_devign_train_19442", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_40ff6d7e8dceca227e7f8a3e8e0d58b2c66d19b4_devign_train_19449", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_235e76aeb877bd1b23c12e74588e86752e3dfbe7_devign_train_19464", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_8821ae649e61097ec57ca58472c3e4239c82913c_devign_train_19661", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_a9416dc62c36079b93b4951c894a0b15e53bb38c_devign_train_19867", "reason": "test_harness"}
+{"pair_id": "commit_458f3b2c953bdc7110896cb3691251023652523f_devign_train_19982", "reason": "test_harness"}
+{"pair_id": "commit_4691a77db4672026d62d524fd292fb17db6514b4_devign_train_20043", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_ac4b32df71bd932838043a4838b86d11e169707f_devign_train_20645", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_1bab33ab4ab4702f53012551cad333beb270f30d_devign_train_20652", "reason": "test_harness"}
+{"pair_id": "commit_4f4321c11ff6e98583846bfd6f0e81954924b003_devign_train_20861", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_bd9ccd8517e83b7c33a9167815dbfffb30d70b13_devign_train_21152", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_71db86d53b5c6872cea31bf714a1a38ec78feaba_devign_train_21406", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_5e39d89d20b17cf6fb7f09d181d34f17b2ae2160_devign_train_21579", "reason": "test_harness"}
+{"pair_id": "commit_40a1f64b468ee247fca3b237f0b89f066e59626c_devign_train_21763", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_35ecde26018207fe723bec6efbd340db6e9c2d53_devign_train_21893", "reason": "test_harness"}
+{"pair_id": "commit_0426d53c6530606bf7641b83f2b755fe61c280ee_devign_train_21912", "reason": "test_harness"}
+{"pair_id": "commit_544a3731591f5d53e15f22de00ce5ac758d490b3_devign_train_22021", "reason": "test_harness"}
+{"pair_id": "commit_d6f723b513a0c3c4e58343b7c52a2f9850861fa0_devign_train_22227", "reason": "test_harness"}
+{"pair_id": "commit_14324f585d76abd8a609c119d627503e6a0961be_devign_train_22491", "reason": "test_harness"}
+{"pair_id": "commit_a32354e206895400d17c3de9a8df1de96d3df289_devign_train_22623", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_0380aef323154205a7d838fb9953423621290d41_devign_train_22714", "reason": "test_harness"}
+{"pair_id": "commit_b7fcff01790d25f48d81ef6c8c3399577096a555_devign_train_22912", "reason": "test_harness"}
+{"pair_id": "commit_3403e5eb884f3a74c40fe7cccc103f848c040215_devign_train_23192", "reason": "test_harness"}
+{"pair_id": "commit_76f5159d7fc4cdea9574dfbb54307735b280bc66_devign_train_23198", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_59c7615d58b5b7ea9caff2c8c774677973eb4f1c_devign_train_23435", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_d6309c170eb99950c9f1d881a5ff7163ae28d353_devign_train_23728", "reason": "test_harness"}
+{"pair_id": "commit_11b7b07f8a15879134a54e73fade98d5e11e04f8_devign_train_23804", "reason": "test_harness"}
+{"pair_id": "commit_dc491fead04a92a612df93b85b0ebf9dcc3f6684_devign_train_23893", "reason": "test_harness"}
+{"pair_id": "commit_b41d320fef705289d2b73f4949731eb2e189161d_devign_train_23961", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_164a101f28a53cd3db60ed874e7c3630e7988ed8_devign_train_23972", "reason": "test_harness"}
+{"pair_id": "commit_b4ba67d9a702507793c2724e56f98e9b0f7be02b_devign_train_23982", "reason": "test_harness"}
+{"pair_id": "commit_fe0bd475aa31e60674f7f53b85dc293108026202_devign_train_24705", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_91a5bb76d47e1b06f0b7b67cae8497d8efc6ab87_devign_train_24780", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_1662bd350a470f1cbd5c2cc9a0e1bfaa8543033f_devign_train_24793", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_d47e14b53a3908e5bad82e22129bbd175b49e89b_devign_train_24889", "reason": "macro_or_multifunction_extraction"}
+{"pair_id": "commit_d6f723b513a0c3c4e58343b7c52a2f9850861fa0_devign_train_25042", "reason": "test_harness"}
+{"pair_id": "commit_75cdcd1553e74b5edc58aed23e3b2da8dabb1876_devign_train_25078", "reason": "test_harness"}
+{"pair_id": "commit_d6f723b513a0c3c4e58343b7c52a2f9850861fa0_devign_train_25254", "reason": "test_harness"}
+{"pair_id": "commit_35ecde26018207fe723bec6efbd340db6e9c2d53_devign_train_25273", "reason": "test_harness"}
+{"pair_id": "commit_5af2ae2305143f1805a696f9554231e1fc246edc_devign_train_25484", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_019c2ab8623daee210df8b1085a33b1e83c9ee11_devign_train_25587", "reason": "test_harness"}
+{"pair_id": "commit_adb435522b86b3fca2324cb8c94e17b55ae071f1_devign_train_25691", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_089f26bb735fb414b79f5fa3753910d5339d2a1d_devign_train_25891", "reason": "test_harness"}
+{"pair_id": "commit_6da67de6803e93cbb7e93ac3497865832f8c00ea_devign_train_25985", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_2ad645d2854746b55ddfd1d8e951f689cca5d78f_devign_train_26350", "reason": "test_harness"}
+{"pair_id": "commit_33e66b86d89040f0a9e99aa53deb74ce8936a649_devign_train_27140", "reason": "validation_or_test_code_overlap", "before_raw_overlap": false, "after_raw_overlap": false, "before_token_overlap": false, "after_token_overlap": true}
+{"pair_id": "commit_1e2713384c58037ad44f716c31c08daca18862c5_devign_train_27258", "reason": "test_harness"}
+{"pair_id": "commit_6f442fe83821a06c5408056c7879e83a74f2ff32_devign_train_27279", "reason": "test_harness"}
+{"pair_id": "commit_0380aef323154205a7d838fb9953423621290d41_devign_train_27291", "reason": "test_harness"}

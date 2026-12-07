@@ -1,0 +1,25 @@
+{
+  "stats": {
+    "total_vuln_donors": 1522,
+    "reject_edit_budget_exceeded": 141,
+    "reject_no_candidate_ge_085": 435,
+    "reject_test_function": 101,
+    "reject_different_function_name": 31,
+    "reject_identical_after_normalization": 31,
+    "old_accepted_rejected_identical_after_normalization": 31,
+    "old_accepted_rejected_edit_budget_exceeded": 1,
+    "old_accepted_rejected_test_function": 4,
+    "reject_if0_deadcode_masking": 1,
+    "old_accepted_rejected_if0_deadcode_masking": 1,
+    "reject_duplicate_patched_id": 1,
+    "stage1_candidates_total": 781,
+    "stage1_from_old_accepted": 200,
+    "stage1_newly_recovered_or_upgraded": 581,
+    "stage1_repaired_counterpart": 5,
+    "stage1_signature_changed": 168
+  },
+  "num_batches": 23,
+  "batch_size": 35,
+  "old_accepted_total": 237,
+  "old_accepted_accounted_in_stage1_plus_rejects": 237
+}

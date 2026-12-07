@@ -1,0 +1,87 @@
+{
+  "all_5_launched": true,
+  "accounts": {
+    "quang": {
+      "ok": true,
+      "owner": "quangdung1111",
+      "busy": 0,
+      "free": 2
+    },
+    "duchuy": {
+      "ok": true,
+      "owner": "duchuynguyen1802",
+      "busy": 0,
+      "free": 2
+    },
+    "huuhieu": {
+      "ok": true,
+      "owner": "huuhieu3333",
+      "busy": 0,
+      "free": 2
+    },
+    "tomandjerry": {
+      "ok": true,
+      "owner": "tomandjerry223",
+      "busy": 0,
+      "free": 2
+    }
+  },
+  "launched_sessions": [
+    {
+      "arm": "P0-df",
+      "account": "quang",
+      "owner": "quangdung1111",
+      "dataset_ref": "quangdung1111/grace-calrag-p0-df-pilot-inputs",
+      "kernel_ref": "quangdung1111/grace-calrag-p0-df-pilot",
+      "initial_status": "QUEUED",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\pilot\\kaggle\\P0-df\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\pilot\\kaggle\\P0-df\\kernel",
+      "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/quangdung1111/grace-calrag-p0-df-pilot"
+    },
+    {
+      "arm": "P1-rule",
+      "account": "quang",
+      "owner": "quangdung1111",
+      "dataset_ref": "quangdung1111/grace-calrag-p1-rule-pilot-inputs",
+      "kernel_ref": "quangdung1111/grace-calrag-p1-rule-pilot",
+      "initial_status": "QUEUED",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\pilot\\kaggle\\P1-rule\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\pilot\\kaggle\\P1-rule\\kernel",
+      "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/quangdung1111/grace-calrag-p1-rule-pilot"
+    },
+    {
+      "arm": "P2-rule-diff",
+      "account": "duchuy",
+      "owner": "duchuynguyen1802",
+      "dataset_ref": "duchuynguyen1802/grace-calrag-p2-rule-diff-pilot-inputs",
+      "kernel_ref": "duchuynguyen1802/grace-calrag-p2-rule-diff-pilot",
+      "initial_status": "RUNNING",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\pilot\\kaggle\\P2-rule-diff\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\pilot\\kaggle\\P2-rule-diff\\kernel",
+      "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/duchuynguyen1802/grace-calrag-p2-rule-diff-pilot"
+    },
+    {
+      "arm": "P3-rule-rand",
+      "account": "tomandjerry",
+      "owner": "tomandjerry223",
+      "dataset_ref": "tomandjerry223/grace-calrag-p3-rule-rand-pilot-inputs",
+      "kernel_ref": "tomandjerry223/grace-calrag-p3-rule-rand-pilot",
+      "initial_status": "QUEUED",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\pilot\\kaggle\\P3-rule-rand\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\pilot\\kaggle\\P3-rule-rand\\kernel",
+      "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/tomandjerry223/grace-calrag-p3-rule-rand-pilot"
+    },
+    {
+      "arm": "P4-rule-flip",
+      "account": "huuhieu",
+      "owner": "huuhieu3333",
+      "dataset_ref": "huuhieu3333/grace-calrag-p4-rule-flip-pilot-inputs",
+      "kernel_ref": "huuhieu3333/grace-calrag-p4-rule-flip-pilot",
+      "initial_status": "QUEUED",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\pilot\\kaggle\\P4-rule-flip\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\pilot\\kaggle\\P4-rule-flip\\kernel",
+      "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/huuhieu3333/grace-calrag-p4-rule-flip-pilot"
+    }
+  ],
+  "unlaunched_bundles": []
+}
