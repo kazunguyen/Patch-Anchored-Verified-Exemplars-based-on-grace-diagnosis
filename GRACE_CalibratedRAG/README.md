@@ -300,8 +300,14 @@ Tiến độ được cập nhật ngay sau mỗi giai đoạn hoàn tất. Tr�
   - ReVeal (`N = 2.273`): `P0-df` đạt `AUROC = 0,6153`, `AP = 0,1407`, `maxMCC = 0,1271` ($\tau^* = 0{,}25$), vượt `B2` (`0,5544`, `+0,0609`), `B0` (`0,5644`, `+0,0509`), `B2-nocpg` (`0,5443`, `+0,0710`); `P0-df-flip` giảm xuống `0,5691`.
   - Ngưỡng khóa cứng lưu tại `full_validation/output/thresholds_calrag.json` (`devign|P0-df|42 = 0,01`, `reveal|P0-df|42 = 0,25`, `P0-df-flip` kế thừa từ `P0-df`).
 
-### Bước 7 (Đang chạy) — Full Test (`P0-df` & `P0-df-flip`)
-- **Trạng thái: đóng gói và đẩy 4 phiên Test** (`2.732` Devign + `2.274` ReVeal) trong `full_test/`.
+### Bước 7 — Full Test (`P0-df` & `P0-df-flip`)
+- **Trạng thái: hoàn tất 4/4 phiên Test và đánh giá paired group-bootstrap 5.000 lần.** Báo cáo chi tiết tại [full_test/FULL_TEST_REPORT.md](full_test/FULL_TEST_REPORT.md) và `full_test/output/full_test_evaluation.json`:
+  - **Devign Test (`N = 2.732`):** `P0-df` đạt `AUROC = 0,5714`, `AP = 0,5051`, `MCC = 0,1110`, `F1 = 0,5542` ($\tau^* = 0{,}01$), vượt có ý nghĩa thống kê về AUROC so với `B2` (`+0,0409`, `95% CI [+0,0079; +0,0778]`), `B0` (`+0,0309`), `B2-nocpg` (`+0,0383`), `B1` (`+0,0379`) và `B3` (`+0,0363`); `P0-df-flip` tụt xuống `0,4759`.
+  - **ReVeal Test (`N = 2.274`):** `P0-df` đạt `AUROC = 0,6351`, `AP = 0,1594`, `MCC = 0,1407`, `F1 = 0,2377` ($\tau^* = 0{,}25$), vượt có ý nghĩa thống kê trên cả `AUROC`, `AP` và `MCC` so với `B2` (`+0,0689` AUROC, `+0,0373` AP, `+0,0763` MCC) và `B2-nocpg` (`+0,0691` AUROC, `+0,0327` AP, `+0,0916` MCC), đồng thời vượt `B0` (`+0,0611` AUROC, `+0,0334` AP), `B1` và `B3`; `P0-df-flip` tụt xuống `0,5819`.
+
+### Bước 8 (Chuyển hướng nghiên cứu) — Contrastive Clean-Pair Demo-First (`Clean-B3-df`)
+- **Động cơ chuyển hướng:** Nhánh thẻ quy tắc trừu tượng (`P1-rule`, `P2-rule-diff`) thất bại trên Devign do độ chính xác truy xuất CWE Top-1 còn thấp (`23,38%`) và mất ngữ cảnh mã nguồn cụ thể; trong khi `P0-df` thắng rõ ràng nhưng chỉ là đảo vị trí 1-shot demo và bỏ CPG.
+- **Hướng cải tiến mới (`clean_contrastive_df/`):** Kết hợp kho cặp lỗi–vá sạch đã kiểm định Zero-Defect (`325` cặp Devign + `162` cặp ReVeal từ Bước 1) cùng bố cục `Demo-First` không CPG (`Clean-B3-df`), đối chứng 3 biến thể trên tập Pilot (`500` Devign + `500` ReVeal): `CB-df` (cặp before/after sạch + tóm tắt lỗi), `CB-df-diff` (before + diff sửa lỗi + tóm tắt lỗi), và `CB-df-gated` (chỉ chèn cặp đối lập sạch khi vượt ngưỡng tương đồng, ngược lại dùng `P0-df`).
 
 
 

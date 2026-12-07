@@ -1,0 +1,26 @@
+{
+  "arm": "P0-df-flip",
+  "files": {
+    "b3_native_runtime.py": "960d3e35589ebd6dc31f0a70db9f809614afdb92e0132c91e27718383f21386f",
+    "grace_runtime_contract.py": "439d31bfe4324b79d9b119d7178fa290bac651f4be336a1217573bfd86bd5477",
+    "inference_runtime_lock.json": "4c9c3bcff5e9fd32532d7edf85df7a961e45ec9c64bee3df8833d986a2eb276e",
+    "kaggle_run.py": "3838ee8052aa01323b8dbdd0f2ef82c28b6af809eca26d1b6a78e04d79e2196e",
+    "kaggle_setup.py": "5f1233c00de177bae77c6aab9c03ef90be4ff89d0a7ac54e7fffddd2452c62db",
+    "seed_42/reveal/test/prompts.jsonl": "e76761190e11711f9055fa92ef6e386b8672b46f2e3ac4caa5bf28f78fd5aed9",
+    "thresholds.json": "514ae035e58acb9e286886be6af60fb94d2b7a4b35fd59446521b3a59f66e422",
+    "workflow_io.py": "b0f376059fafd96e5a9e7229eee2c96e01561a235c34cdb72b5dd84baf2b29ce"
+  },
+  "groups": {
+    "seed_42/reveal/test": {
+      "count": 2274,
+      "dataset": "reveal",
+      "historical_match": false,
+      "path": "seed_42/reveal/test/prompts.jsonl",
+      "prompt_set_sha256": "6d99c1af93e0c0ff28162873b27146e34d7fe30a9a50017ec5889944962ba929",
+      "seed": 42
+    }
+  },
+  "runtime_sha256": "4c9c3bcff5e9fd32532d7edf85df7a961e45ec9c64bee3df8833d986a2eb276e",
+  "schema": "grace_kaggle_bundle_v1",
+  "split": "test"
+}

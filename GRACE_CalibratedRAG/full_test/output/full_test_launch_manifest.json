@@ -1,0 +1,48 @@
+{
+  "launched_sessions": [
+    {
+      "arm": "P0-df",
+      "dataset": "devign",
+      "account": "quang",
+      "owner": "quangdung1111",
+      "dataset_ref": "quangdung1111/grace-calrag-p0-df-test-devign-inputs",
+      "kernel_ref": "quangdung1111/grace-calrag-p0-df-test-devign",
+      "initial_status": "quangdung1111/grace-calrag-p0-df-test-devign has status \"KernelWorkerStatus.QUEUED\"",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\full_test\\kaggle\\P0-df\\devign\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\full_test\\kaggle\\P0-df\\devign\\kernel"
+    },
+    {
+      "arm": "P0-df",
+      "dataset": "reveal",
+      "account": "duchuy",
+      "owner": "duchuynguyen1802",
+      "dataset_ref": "duchuynguyen1802/grace-calrag-p0-df-test-reveal-inputs",
+      "kernel_ref": "duchuynguyen1802/grace-calrag-p0-df-test-reveal",
+      "initial_status": "duchuynguyen1802/grace-calrag-p0-df-test-reveal has status \"KernelWorkerStatus.QUEUED\"",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\full_test\\kaggle\\P0-df\\reveal\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\full_test\\kaggle\\P0-df\\reveal\\kernel"
+    },
+    {
+      "arm": "P0-df-flip",
+      "dataset": "devign",
+      "account": "huuhieu",
+      "owner": "huuhieu3333",
+      "dataset_ref": "huuhieu3333/grace-calrag-p0-df-flip-test-devign-inputs",
+      "kernel_ref": "huuhieu3333/grace-calrag-p0-df-flip-test-devign",
+      "initial_status": "huuhieu3333/grace-calrag-p0-df-flip-test-devign has status \"KernelWorkerStatus.QUEUED\"",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\full_test\\kaggle\\P0-df-flip\\devign\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\full_test\\kaggle\\P0-df-flip\\devign\\kernel"
+    },
+    {
+      "arm": "P0-df-flip",
+      "dataset": "reveal",
+      "account": "tomandjerry",
+      "owner": "tomandjerry223",
+      "dataset_ref": "tomandjerry223/grace-calrag-p0-df-flip-test-reveal-inputs",
+      "kernel_ref": "tomandjerry223/grace-calrag-p0-df-flip-test-reveal",
+      "initial_status": "tomandjerry223/grace-calrag-p0-df-flip-test-reveal has status \"KernelWorkerStatus.QUEUED\"",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\full_test\\kaggle\\P0-df-flip\\reveal\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\full_test\\kaggle\\P0-df-flip\\reveal\\kernel"
+    }
+  ]
+}
