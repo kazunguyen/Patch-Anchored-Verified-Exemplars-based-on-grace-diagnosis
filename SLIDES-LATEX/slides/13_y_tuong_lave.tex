@@ -1,0 +1,42 @@
+% !TeX root = ../main.tex
+\begin{frame}[t,label=sec3]{Từ kết quả chẩn đoán đến ý tưởng LAVE}
+\vspace{0.3em}
+\begin{center}
+\begin{tikzpicture}
+  % Ba kết luận từ Phần 02 (trái)
+  \node[font=\scriptsize\bfseries, text=titlegray, anchor=south west] at (0,0.05) {Phần 02 cho thấy};
+  \foreach \i/\y/\sty/\col/\sym/\txt in {
+    1/0/redcard/darkred/{$\times$}/{\texttt{B2} không hơn \texttt{B0}, ví dụ chỉ \textbf{dịch chuyển điểm}\src{14}},
+    2/-1.0/greencard/darkgreen/{$\rightleftarrows$}/{\textbf{Đảo nhãn}: \textbf{20,28\%} (D), \textbf{10,69\%} (R) đổi dự đoán, gọi lại: \textbf{0}\src{14}},
+    3/-2.0/bluecard/uetblue/{$\checkmark$}/{Đặc trưng mã (\texttt{SUP-LR}) mạnh nhưng phụ thuộc split train\src{17}}
+  } {
+    \node[\sty, text width=4.0cm, minimum height=0.86cm, inner sep=3pt, anchor=north west] (f\i) at (0.62,\y) {\txt};
+    \node[badge, fill=\col] at (0.27,\y-0.43) {\sym};
+  }
+
+  % RQ6 (giữa)
+  \node[greencard, text width=2.2cm, align=center] (rq) at (6.35,-1.43)
+    {\textbf{\normalsize RQ6}\\[2pt] Độ nhạy của điểm LLM khi sửa prompt có \textbf{dự đoán} được lỗ hổng?};
+  \foreach \i in {1,2,3} { \draw[flow] (f\i.east) -- (rq.west); }
+
+  % Ý tưởng LAVE (phải)
+  \node[bluecard, text width=5.55cm, anchor=west] (lave) at (8.1,-1.43) {%
+    {\small\bfseries\color{uetblue} LAVE}: meta-learner theo stacking\src{9}\\[3pt]
+    \textcolor{uetblue}{$\blacktriangleright$} LLM = \textbf{thiết bị đo}, mỗi arm = một cách đặt\\[1pt]
+    \textcolor{uetblue}{$\blacktriangleright$} Dùng cả \textbf{điểm} lẫn \textbf{mức thay đổi điểm}\\[1pt]
+    \textcolor{uetblue}{$\blacktriangleright$} Gộp với \textbf{đặc trưng mã nguồn}\\[1pt]
+    \textcolor{uetblue}{$\blacktriangleright$} Bỏ tín hiệu LLM $\Rightarrow$ đối chứng \texttt{PQVE}};
+  \draw[flow] (rq.east) -- (lave.west);
+\end{tikzpicture}\\[6pt]
+{\scriptsize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccc@{}}
+  \toprule
+  Hướng tiếp cận & Đặc trưng mã & Điểm LLM & Độ nhạy prompt & Tương tác \\
+  \midrule
+  Mô hình trên mã (\texttt{SUP-LR}, EnStack\src{10}) & \cmark & \xmark & \xmark & \xmark \\
+  GRACE (một prompt) & \xmark & \cmark & \xmark & \xmark \\
+  \textbf{LAVE (đề xuất)} & \cmark & \cmark & \cmark & \cmark \\
+  \bottomrule
+\end{tabular}}
+\end{center}
+\end{frame}

@@ -1,0 +1,39 @@
+% !TeX root = ../main.tex
+\begin{frame}[t]{Giao thức kiểm định: Bootstrap ghép cặp và biên $\delta$}
+\vspace{0.3em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.32\textwidth}
+    \begin{block}{Bootstrap theo nhóm}
+      \small
+      \textbf{5.000 lượt} ghép cặp\\[3pt]
+      2.068 commit (Devign), 646 tệp (ReVeal)\src{14}
+    \end{block}
+  \end{column}
+  \hfill
+  \begin{column}{0.32\textwidth}
+    \begin{block}{Chỉ số đánh giá}
+      \small
+      \textbf{AUROC}, \textbf{AP}: khả năng xếp hạng, không phụ thuộc ngưỡng\\[3pt]
+      \textbf{MCC}: phân loại tại ngưỡng khóa trên validation
+    \end{block}
+  \end{column}
+  \hfill
+  \begin{column}{0.32\textwidth}
+    \begin{block}{Biên đáng kể ($\delta$)}
+      \small
+      $\delta = 0{,}02$ (AUROC)\\[3pt]
+      $\delta = 0{,}03$ (MCC)
+    \end{block}
+  \end{column}
+\end{columns}
+
+\vspace{0.7em}
+\begin{block}{Quy tắc đọc khoảng tin cậy 95\% (CI) cho hiệu số $\Delta = A - B$}
+  \small
+  \begin{itemize}\setlength{\itemsep}{6pt}
+    \item \textcolor{darkgreen}{\textbf{Có bằng chứng lợi ích:}} $\text{CI} > 0$ và $\Delta \ge \delta$
+    \item \textcolor{uetblue}{\textbf{Loại trừ lợi ích đáng kể:}} Cận trên $\text{CI} < \delta$ (ủng hộ không tác dụng)
+    \item \textcolor{darkred}{\textbf{Có bằng chứng bất lợi:}} $\text{CI} < 0$ (thành phần thêm vào làm giảm hiệu năng)
+  \end{itemize}
+\end{block}
+\end{frame}

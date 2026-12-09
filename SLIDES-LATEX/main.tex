@@ -1,0 +1,151 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{fontspec}
+\setsansfont{Segoe UI}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage[vietnamese]{babel}
+
+\usepackage{amsmath,amssymb,array,booktabs,graphicx,tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta,calc,decorations.pathreplacing}
+
+% Bảng màu chuẩn UET-FIT (tham khảo Trần Mạnh Duy, UET-VNU 2026)
+\definecolor{uetblue}{RGB}{38,63,108}
+\definecolor{fitgreen}{RGB}{93,175,70}
+\definecolor{titlegray}{RGB}{105,105,105}
+\definecolor{lightblue}{RGB}{232,240,254}
+\definecolor{softred}{RGB}{253,237,236}
+\definecolor{darkred}{RGB}{169,50,38}
+\definecolor{softgreen}{RGB}{234,247,237}
+\definecolor{darkgreen}{RGB}{28,118,64}
+\definecolor{softgray}{RGB}{245,246,248}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\setbeamercolor{headline}{bg=white}
+\setbeamercolor{frametitle}{bg=white, fg=uetblue}
+\setbeamercolor{footline}{bg=uetblue, fg=white}
+\setbeamercolor{block title}{bg=uetblue, fg=white}
+\setbeamercolor{block body}{bg=lightblue, fg=black}
+\setbeamercolor{block title alerted}{bg=darkred, fg=white}
+\setbeamercolor{block body alerted}{bg=softred, fg=black}
+\setbeamercolor{block title example}{bg=darkgreen, fg=white}
+\setbeamercolor{block body example}{bg=softgreen, fg=black}
+\setbeamercolor{itemize item}{fg=uetblue}
+\setbeamercolor{itemize subitem}{fg=uetblue!75}
+\setbeamercolor{enumerate item}{fg=uetblue}
+
+\setbeamertemplate{headline}{}
+
+% Thẻ và ký hiệu dùng chung cho các slide trực quan (Phần 03 trở đi)
+\tikzset{
+  card/.style={rounded corners=3pt, align=left, inner sep=4pt, font=\scriptsize},
+  bluecard/.style={card, draw=uetblue, fill=lightblue},
+  redcard/.style={card, draw=darkred, fill=softred},
+  greencard/.style={card, draw=darkgreen, fill=softgreen},
+  graycard/.style={card, draw=gray!55, fill=softgray},
+  badge/.style={circle, inner sep=0pt, minimum size=0.5cm, font=\small\bfseries, text=white},
+  flow/.style={-{Stealth[length=1.8mm]}, thick, uetblue},
+}
+\newcommand{\cmark}{\textcolor{darkgreen}{$\checkmark$}}
+\newcommand{\xmark}{\textcolor{darkred}{$\times$}}
+% Trích dẫn nguồn theo số thứ tự ở slide Tài liệu tham khảo (slides/24_tai_lieu_tham_khao.tex)
+\newcommand{\src}[1]{\,{\scriptsize\color{titlegray}[#1]}}
+% Dải kết luận một dòng ở cuối slide
+\newcommand{\takeaway}[1]{%
+  \begin{beamercolorbox}[sep=4pt,rounded=true,wd=\textwidth]{block title}%
+    \footnotesize\centering #1%
+  \end{beamercolorbox}}
+
+% Header chuẩn: Số phần | Tên phần & Tiêu đề khung ở trái, logo UET-FIT ở phải
+\setbeamertemplate{frametitle}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north east, inner sep=0pt] at
+      ([xshift=-0.45cm, yshift=-0.22cm] current page.north east) {%
+        \includegraphics[height=0.65cm]{UET_logo.png}%
+        \hspace{0.15cm}%
+        \includegraphics[height=0.65cm]{FIT_logo.png}%
+    };
+    \node[anchor=north west, inner sep=0pt] at
+      ([xshift=0.55cm, yshift=-0.34cm] current page.north west) {%
+        \color{uetblue}%
+        \begin{tabular}{@{}r@{\hspace{0.22cm}} !{\color{uetblue}\vrule width 1.2pt} @{\hspace{0.22cm}}l@{}}
+          \textbf{\large \ifnum\value{section}<10 0\fi\arabic{section}} & \textbf{\large \insertsection} \\[2pt]
+          & \normalsize \insertframetitle
+        \end{tabular}%
+    };
+  \end{tikzpicture}%
+  \vspace{0.62cm}%
+}
+
+% Footer chuẩn: dành sẵn chiều cao thật 0.62cm để nội dung không bao giờ trôi xuống dưới thanh xanh
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.58cm,dp=0pt]{footline}%
+    \makebox[\paperwidth][s]{%
+      \hspace{0.55cm}\raisebox{0.18cm}{\footnotesize\bfseries VNU-UET -- Khoa Công nghệ Thông tin}%
+      \hfill%
+      \raisebox{0.18cm}{\footnotesize \insertframenumber\,/\,\inserttotalframenumber}\hspace{0.55cm}%
+    }%
+  \end{beamercolorbox}%
+}
+
+\title{Nghiên cứu tái lập và đánh giá về phát hiện lỗ hổng mã nguồn bằng mô hình ngôn ngữ lớn}
+\author{Nguyễn Quang Dũng}
+\institute{Trường Đại học Công nghệ -- Đại học Quốc gia Hà Nội}
+\date{Hà Nội, tháng 12/2026}
+
+\graphicspath{{assets/}{../REPORT-LATEX/images/}{../REPORT-LATEX/}}
+
+\begin{document}
+
+% ==================== PHẦN 0: MỞ ĐẦU BÀI TRÌNH BÀY ====================
+\input{slides/01_title}
+\input{slides/02_toc}
+
+% ==================== PHẦN 1: ĐẶT VẤN ĐỀ ====================
+\section{Đặt vấn đề}
+\input{slides/03_boi_canh}
+\input{slides/04_van_de_rq}
+
+% ==================== PHẦN 2: TÁI LẬP VÀ CHẨN ĐOÁN GRACE ====================
+\section{Tái lập và chẩn đoán GRACE}
+\input{slides/05_thiet_lap_grace}       % Sơ đồ tái lập Qwen3-Coder, dữ liệu sạch, 15 arm
+\input{slides/06_giao_thuc_kiem_dinh}   % Bootstrap ghép cặp 5.000 lượt, delta và quy tắc đọc CI 95%
+\input{slides/07_rq1_tai_lap}           % Bảng đối chiếu RQ1 và so sánh với bộ hằng
+\input{slides/08_rq3_rq4_cpg_shift}     % RQ3 (đồ thị CPG) + biểu đồ TikZ dịch chuyển điểm RQ4
+\input{slides/09_rq2_nhay_nhan}         % 3 thẻ KPI B2-flip/B2-rep + bảng tách mã và nhãn ví dụ (RQ2)
+\input{slides/10_rq5_cap_doi_lap}       % Hình cặp đối lập B3 + kết quả so sánh và tách nguồn tác động (RQ5)
+\input{slides/11_suplr_commit}          % Biểu đồ TikZ đối chứng SUP-LR vs B2 theo nhóm commit trên Devign
+\input{slides/12_tong_ket_chandoan}     % Tổng kết Phần 02 và cầu nối sang Phương pháp LAVE
+
+% ==================== PHẦN 3: PHƯƠNG PHÁP ĐỀ XUẤT LAVE ====================
+\section{Phương pháp đề xuất LAVE}
+\input{slides/13_y_tuong_lave}         % Từ kết quả chẩn đoán sang khai thác độ nhạy prompt thành tín hiệu dự đoán
+\input{slides/14_vi_du_minh_hoa}       % Hình 4.1: hàm mov_update_dts_shift qua hai nhánh, minh họa ý tưởng trước công thức
+\input{slides/15_kien_truc_lave}       % Kiến trúc mô hình cải tiến: pipeline 2 nhánh, 149 biến, công thức độ nhạy, quy trình khóa
+
+% ==================== PHẦN 4: ĐÁNH GIÁ THỰC NGHIỆM ====================
+\section{Đánh giá thực nghiệm}
+\input{slides/16_ket_qua_chinh}        % 2 frame: biểu đồ tổng quan + slide riêng LAVE so với PQVE (bằng chứng hiệu quả)
+\input{slides/17_bo_tich_tuong_tac}    % PQVE, LAVE-47, LAVE đặt cạnh nhau: vì sao vẫn giữ 102 tích tương tác
+\input{slides/18_nham_lan_va_ablation} % 2 frame: ma trận nhầm lẫn PQVE/LAVE + bỏ từng nhóm tín hiệu
+\input{slides/19_chi_phi_do_tin_cay}   % 14 lượt gọi LLM, chồng lấn commit 65%, test đã được xem
+
+% ==================== PHẦN 5: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN ====================
+\section{Kết luận và hướng phát triển}
+\input{slides/20_ket_luan_han_che}     % Đối sánh 2 cột: Trả lời RQ1-RQ6 + 2 đóng góp vs. Hạn chế (test đã được xem, 1 LLM, 14x chi phí)
+\input{slides/21_huong_phat_trien}     % 5 thẻ: PrimeVul, LLM khác, gọi chọn lọc, ngôn ngữ khác, định vị dòng lỗi
+\input{slides/22_cam_on}               % Cảm ơn Hội đồng và mời đặt câu hỏi
+
+% ==================== PHỤ LỤC (dự phòng khi hỏi đáp) ====================
+\section{Phụ lục}
+\input{slides/23_qa_du_phong}          % 3 frame: A bài báo vs mã nguồn vs tái lập, B làm sạch train, C pool B3
+
+% ==================== TÀI LIỆU THAM KHẢO ====================
+\section{Tài liệu tham khảo}
+\input{slides/24_tai_lieu_tham_khao}   % Bài báo, tài nguyên và tệp minh chứng kết quả thực nghiệm [1]--[21]
+
+\end{document}

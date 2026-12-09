@@ -1,0 +1,32 @@
+% !TeX root = ../main.tex
+\begin{frame}[t]{RQ5: Thử nghiệm cặp ví dụ đối lập (\texttt{B3})}
+\vspace{0.05em}
+\begin{center}
+  \includegraphics[width=0.90\textwidth,height=0.15\textheight,keepaspectratio]{grace_b3_demo.pdf}
+\end{center}
+
+\vspace{0.15em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{So với \texttt{B2} (1 ví dụ truy xuất)}
+      \small
+      \begin{itemize}\setlength{\itemsep}{2.5pt}
+        \item Pool duyệt 2 lượt: \textbf{84} cặp (D), \textbf{201} cặp (R)\src{13}.
+        \item \textbf{Devign:} loại trừ lợi ích AUROC ($-0{,}0023$), \textbf{MCC giảm} ($-0{,}0546$).
+        \item \textbf{ReVeal:} $+0{,}0274$ ($[-0{,}0001; +0{,}0545]$), chưa đủ bằng chứng\src{18}.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \hfill
+  \begin{column}{0.49\textwidth}
+    \begin{alertblock}{Tách nguồn tác động}
+      \small
+      \begin{itemize}\setlength{\itemsep}{2.5pt}
+        \item \texttt{B3-flip} (đảo nhãn cặp), \texttt{B3-swap} (đổi thứ tự) đổi dự đoán ngang nhau (\textbf{10,8\%} vs \textbf{10,9\%} D, \textbf{15,5\%} vs \textbf{14,6\%} R).
+        \item Trên ReVeal, \texttt{B3-flip} còn vượt \texttt{B3} ($-0{,}0137$, $\text{CI} < 0$).
+        \item Mô tả chỗ khác nhau (\textit{key difference}): tăng nhẹ trên ReVeal ($+0{,}0170 < \delta$)\src{13, 18}.
+      \end{itemize}
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}

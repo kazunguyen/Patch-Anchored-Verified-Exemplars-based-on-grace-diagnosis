@@ -1,0 +1,55 @@
+% !TeX root = ../main.tex
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0pt] at
+    ([xshift=-0.45cm, yshift=-0.22cm] current page.north east) {%
+      \includegraphics[height=0.72cm]{UET_logo.png}%
+      \hspace{0.15cm}%
+      \includegraphics[height=0.72cm]{FIT_logo.png}%
+  };
+
+  \node[anchor=north, text=uetblue, font=\Large\bfseries] at
+    ([yshift=-0.55cm] current page.north) {Nội dung trình bày};
+
+  \node[anchor=center, text=uetblue] at
+    ([yshift=-0.15cm] current page.center) {%
+    \begin{tabular}{@{}r@{\hspace{0.35cm}} !{\color{uetblue}\vrule width 1.3pt} @{\hspace{0.35cm}}l@{}}
+      \textbf{\color{uetblue!45}\fontsize{18}{20}\selectfont 01} &
+        \begin{tabular}[c]{@{}l@{}}
+          \hyperlink{sec1}{\textbf{\large Đặt vấn đề}} \\[-1pt]
+          {\footnotesize\color{titlegray} Bối cảnh, GRACE gốc, khoảng trống nghiên cứu và 6 câu hỏi RQ1--RQ6}
+        \end{tabular} \\[14pt]
+      \textbf{\color{uetblue!45}\fontsize{18}{20}\selectfont 02} &
+        \begin{tabular}[c]{@{}l@{}}
+          \hyperlink{sec2}{\textbf{\large Tái lập và chẩn đoán GRACE}} \\[-1pt]
+          {\footnotesize\color{titlegray} Tái lập trên Qwen3-Coder với 15 cấu hình prompt, kiểm định bootstrap và kết quả RQ1--RQ5}
+        \end{tabular} \\[14pt]
+      \textbf{\color{uetblue!45}\fontsize{18}{20}\selectfont 03} &
+        \begin{tabular}[c]{@{}l@{}}
+          \hyperlink{sec3}{\textbf{\large Phương pháp đề xuất LAVE}} \\[-1pt]
+          {\footnotesize\color{titlegray} Kết hợp điểm dự đoán của LLM, mức thay đổi điểm khi đổi prompt và đặc trưng mã nguồn}
+        \end{tabular} \\[14pt]
+      \textbf{\color{uetblue!45}\fontsize{18}{20}\selectfont 04} &
+        \begin{tabular}[c]{@{}l@{}}
+          \hyperlink{sec4}{\textbf{\large Đánh giá thực nghiệm}} \\[-1pt]
+          {\footnotesize\color{titlegray} So sánh LAVE với GRACE và các mô hình đối chứng, phân tích đóng góp của các thành phần}
+        \end{tabular} \\[14pt]
+      \textbf{\color{uetblue!45}\fontsize{18}{20}\selectfont 05} &
+        \begin{tabular}[c]{@{}l@{}}
+          \hyperlink{sec5}{\textbf{\large Kết luận và hướng phát triển}} \\[-1pt]
+          {\footnotesize\color{titlegray} Tổng kết đóng góp, các hạn chế chính và hướng nghiên cứu tiếp theo}
+        \end{tabular}
+    \end{tabular}%
+  };
+
+  \fill[uetblue]
+    (current page.south west) rectangle
+    ([yshift=0.58cm] current page.south east);
+  \node[anchor=west, text=white, font=\footnotesize\bfseries] at
+    ([xshift=0.55cm, yshift=0.29cm] current page.south west)
+    {VNU-UET -- Khoa Công nghệ Thông tin};
+  \node[anchor=east, text=white, font=\footnotesize] at
+    ([xshift=-0.55cm, yshift=0.29cm] current page.south east)
+    {\insertframenumber\,/\,\inserttotalframenumber};
+\end{tikzpicture}
+\end{frame}

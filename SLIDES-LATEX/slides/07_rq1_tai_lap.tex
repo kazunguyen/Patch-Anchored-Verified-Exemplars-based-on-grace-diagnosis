@@ -1,0 +1,28 @@
+% !TeX root = ../main.tex
+\begin{frame}[t]{RQ1: Không tái lập được lợi thế của GRACE}
+\vspace{0.5em}
+\begin{center}
+\resizebox{\textwidth}{!}{%
+{\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+So sánh (RQ1) & Gốc ($\Delta$F1: D / R) & Devign ($\Delta$AUROC [CI 95\%]) & ReVeal ($\Delta$AUROC [CI 95\%]) \\
+\midrule
+\texttt{B2 $-$ B2-nocpg} (bỏ CPG) & $+0{,}0856$ / $+0{,}0835$ & $-0{,}0027$ [$-0{,}0166$; $+0{,}0114$] & $+0{,}0001$ [$-0{,}0208$; $+0{,}0210$] \\
+\texttt{B2 $-$ B1} (không ví dụ) & $+0{,}0547$ / $+0{,}1328$ & $-0{,}0030$ [$-0{,}0186$; $+0{,}0122$] & $-0{,}0179$ [$-0{,}0400$; $+0{,}0041$] \\
+\texttt{B2 $-$ B2-rand} (ngẫu nhiên) & $+0{,}0500$ / $+0{,}1498$ & $-0{,}0013$ [$-0{,}0158$; $+0{,}0140$] & $-0{,}0143$ [$-0{,}0352$; $+0{,}0064$] \\
+\texttt{B2 $-$ B0} (chỉ mã nguồn) & --- & $-0{,}0100$ [$-0{,}0280$; $+0{,}0078$] & $-0{,}0079$ [$-0{,}0357$; $+0{,}0183$] \\
+\bottomrule
+\end{tabular}}}\\[1pt]
+{\scriptsize\color{titlegray} D: Devign, R: ReVeal. $\Delta$F1 gốc theo bài báo\src{1}, $\Delta$AUROC của bản tái lập\src{14}}
+\end{center}
+
+\vspace{0.35em}
+\begin{alertblock}{Kết luận RQ1}
+  \small
+  \begin{itemize}\setlength{\itemsep}{4pt}
+    \item \textbf{7/8 phép so sánh} loại trừ lợi ích $\ge 0{,}02$, kể cả khi so với prompt chỉ có mã nguồn (\texttt{B0}).
+    \item So với \textbf{bộ phân loại hằng}: \texttt{B2} vượt AUROC ($+0{,}0305$ D, $+0{,}0662$ R) nhưng F1 trên Devign thấp hơn bộ luôn đoán có lỗi ($-0{,}0811$)\src{15}.
+  \end{itemize}
+\end{alertblock}
+\end{frame}

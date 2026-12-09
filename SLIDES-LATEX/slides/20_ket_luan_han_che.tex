@@ -1,0 +1,46 @@
+% !TeX root = ../main.tex
+\begin{frame}[t,label=sec5]{Kết luận và hạn chế}
+\vspace{0.2em}
+\begin{center}
+\begin{tikzpicture}[
+    rq/.style={rounded corners=2pt, fill=uetblue, text=white, font=\scriptsize\bfseries, minimum width=0.72cm, minimum height=0.36cm, inner sep=1pt},
+    row/.style={anchor=west, font=\scriptsize, inner sep=1pt}
+  ]
+  % Khung hai cột
+  \fill[softgreen, rounded corners=4pt] (0,0) rectangle (7.15,-3.6);
+  \fill[softred, rounded corners=4pt] (7.4,0) rectangle (14.0,-3.6);
+  \node[anchor=north west, font=\small\bfseries, text=darkgreen] at (0.1,-0.05) {Trả lời sáu câu hỏi nghiên cứu};
+  \node[anchor=north west, font=\small\bfseries, text=darkred] at (7.5,-0.05) {Hạn chế};
+
+  % RQ1--RQ6
+  \foreach \i/\sym/\txt in {
+    1/\xmark/{Không tái lập được: \texttt{B2} không hơn \texttt{B0}},
+    2/{\textcolor{uetblue}{$\rightarrow$}}/{Ví dụ tác động qua \textbf{nhãn}, không qua mã},
+    3/\xmark/{CPG không tăng xếp hạng (D), chưa rõ (R)},
+    4/\xmark/{Ví dụ chỉ \textbf{dịch chuyển điểm}},
+    5/\xmark/{Cặp đối lập không hơn một ví dụ truy xuất},
+    6/\cmark/{\textbf{Có}: LAVE $>$ PQVE ở cả Devign và ReVeal}
+  } {
+    \node[rq] at (0.55,-0.33-0.5*\i) {RQ\i};
+    \node[font=\small] at (1.17,-0.33-0.5*\i) {\sym};
+    \node[row] at (1.42,-0.33-0.5*\i) {\txt};
+  }
+
+  % Hạn chế
+  \foreach \i/\txt in {
+    1/{\textbf{Test đã xem} khi thăm dò, có thể lạc quan},
+    2/{\textbf{65\%} hàm test Devign trùng commit train\src{13}},
+    3/{Cặp \texttt{B3} do AI duyệt, ReVeal chưa có vá xác minh},
+    4/{\textbf{Một LLM} (Qwen3-Coder Q4\_K\_M), hai bộ C/C++},
+    5/{Validation nhỏ: 2.732 / 2.273 hàm, 149 biến\src{13}},
+    6/{Chi phí \textbf{14 lượt} gọi LLM mỗi hàm (GRACE: 1)}
+  } {
+    \node[circle, fill=darkred, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=0.34cm] at (7.7,-0.33-0.5*\i) {!};
+    \node[row] at (7.95,-0.33-0.5*\i) {\txt};
+  }
+\end{tikzpicture}
+\end{center}
+
+\vspace{-0.2em}
+\takeaway{\textbf{Hai đóng góp:} (1) tái lập GRACE trên LLM mã nguồn mở kèm đối chứng có kiểm soát $\Rightarrow$ (2) LAVE biến phản ứng của LLM với nhãn ví dụ thành tín hiệu dự đoán}
+\end{frame}

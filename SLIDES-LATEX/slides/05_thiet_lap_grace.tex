@@ -1,0 +1,36 @@
+% !TeX root = ../main.tex
+\begin{frame}[t,label=sec2]{Tái lập GRACE trên Qwen3-Coder}
+\vspace{0.3em}
+\begin{center}
+  \includegraphics[width=0.94\textwidth,height=0.38\textheight,keepaspectratio]{grace_arm_prompt.pdf}
+\end{center}
+
+\vspace{0.15em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.32\textwidth}
+    \begin{block}{Dữ liệu đã làm sạch}
+      \small
+      \textbf{Devign:} 21.691 / 2.732 (45,9\% lỗi)\\[3pt]
+      \textbf{ReVeal:} 17.636 / 2.274 (10,1\% lỗi)\src{5, 6, 13}
+    \end{block}
+  \end{column}
+  \hfill
+  \begin{column}{0.32\textwidth}
+    \begin{block}{Mô hình mở}
+      \small
+      \texttt{Qwen3-Coder-30B-A3B}\src{7}\\[3pt]
+      Điểm liên tục $p = \sigma(z_1 - z_0)$\\[1pt]
+      {\scriptsize $z_0$, $z_1$: logit của đáp án 0 và 1}
+    \end{block}
+  \end{column}
+  \hfill
+  \begin{column}{0.32\textwidth}
+    \begin{block}{15 arm (cấu hình prompt)}
+      \small
+      \texttt{B0}: chỉ mã $\cdot$ \texttt{B1}: +CPG\\[3pt]
+      \texttt{B2}: +1 ví dụ (GRACE đầy đủ)\\[1pt]
+      \texttt{B3}: +cặp đối lập\src{14}
+    \end{block}
+  \end{column}
+\end{columns}
+\end{frame}

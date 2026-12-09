@@ -1,0 +1,71 @@
+% !TeX root = ../main.tex
+\begin{frame}[t]{Kiến trúc mô hình cải tiến: hai nhánh, 149 biến, hồi quy logistic}
+\vspace{0.1em}
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\scriptsize,
+    box/.style={draw=uetblue, fill=lightblue, rounded corners=2pt, align=center, inner sep=3pt, minimum height=0.6cm},
+    vec/.style={draw=uetblue, fill=white, rounded corners=2pt, align=center, inner sep=2.5pt, minimum height=0.6cm},
+    arr/.style={-{Stealth[length=1.6mm]}, uetblue, thick}
+  ]
+  % Đầu vào
+  \node[box, text width=1.45cm] (fn) at (0,0) {\textbf{Hàm đích}\\mã C/C++ thô};
+
+  % Hai nhánh
+  \node[box, text width=2.75cm] (src) at (2.95,1.1) {\textbf{Nhánh mã nguồn}\\26 chỉ số tĩnh $\cdot$ 6 điểm\\phân loại $\cdot$ 2 chắc chắn/bất đồng};
+  \node[box, text width=2.75cm, fill=softred, draw=darkred] (grace) at (2.95,-1.1) {\textbf{Nhánh GRACE}\\14 lượt Qwen3-Coder\\trên các arm \texttt{B0}--\texttt{B3}};
+
+  % Vector đầu vào
+  \node[vec, text width=1.75cm] (h) at (6.05,1.1) {$\mathbf{h}$: SRC-34\\\textbf{34} biến};
+  \node[vec, text width=1.75cm, draw=darkred] (a) at (6.05,-1.1) {$\mathbf{a}$: điểm arm\\\textbf{10} biến};
+  \node[vec, text width=1.75cm, draw=darkred] (q) at (8.45,-0.45) {$\mathbf{q}$: độ nhạy\\\textbf{3} biến};
+  \node[vec, text width=1.75cm, draw=fitgreen] (r) at (8.45,0.45) {$\mathbf{r} = \mathbf{h} \times \mathbf{q}$\\\textbf{102} tích};
+
+  % Thanh chuẩn hóa
+  \node[draw=uetblue, fill=softgray, rounded corners=2pt, minimum width=0.62cm, minimum height=2.95cm] (bus) at (10.35,0) {};
+  \node[rotate=90, font=\scriptsize\bfseries, text=uetblue] at (bus) {Chuẩn hóa (khóa)};
+
+  % Bộ gộp
+  \node[box, text width=2.55cm, fill=uetblue, text=white, draw=uetblue] (lave) at (12.6,-0.35)
+    {\textbf{LAVE}\\Hồi quy logistic L2\\\textbf{149} biến đầu vào\\$P \ge \tau \Rightarrow$ có lỗ hổng};
+  \node[box, text width=2.55cm, dashed, fill=white] (pqve) at (12.6,1.25) {\textbf{PQVE} (đối chứng)\\chỉ dùng $\mathbf{h}$, 34 biến};
+
+  % Mũi tên
+  \draw[arr] (fn.north) |- (src.west);
+  \draw[arr] (fn.south) |- (grace.west);
+  \draw[arr] (src.east) -- (h.west);
+  \draw[arr] (grace.east) -- (a.west);
+  \draw[arr] (a.east) -| (q.south);
+  \draw[arr] (h.east) -| (r.north);
+  \draw[arr] (q.north) -- (r.south);
+  \draw[arr] (h.east) -- (bus.west |- h.east);
+  \draw[arr] (a.east) -- (bus.west |- a.east);
+  \draw[arr] (r.east) -- (bus.west |- r.east);
+  \draw[arr] (q.east) -- (bus.west |- q.east);
+  \draw[arr] (bus.east |- lave.west) -- (lave.west);
+  \draw[arr, dashed, gray] (h.north) -- ++(0,0.38) -| (pqve.north);
+\end{tikzpicture}}
+\end{center}
+
+\vspace{0.15em}
+\begin{tikzpicture}
+  % Công thức độ nhạy (trái)
+  \node[redcard, text width=6.2cm, anchor=north west] (eq) at (0,0) {%
+    \textbf{\color{darkred}Độ nhạy với nhãn ví dụ} (thang log-odds $\ell$)\\[3pt]
+    $q_1 = \ell(p_{\texttt{B2}})$\\[1pt]
+    $q_2 = \ell(p_{\texttt{B2}}) - \ell(p_{\texttt{B2-flip}})$ \hfill \textcolor{titlegray}{đảo nhãn}\\[1pt]
+    $q_3 = \ell(p_{\texttt{B2}}) - \ell(p_{\texttt{B2-nolabel}})$ \hfill \textcolor{titlegray}{bỏ nhãn}};
+
+  % Quy trình khóa (phải)
+  \node[font=\scriptsize\bfseries, text=uetblue, anchor=north west] at (7.0,0.02) {Học trên validation, khóa trước khi chấm test};
+  \node[bluecard, text width=1.85cm, minimum height=1.15cm, anchor=north west] (t1) at (7.0,-0.42)
+    {\textbf{Train}\\5 mô hình nền và cổng của SRC-34};
+  \node[bluecard, text width=1.85cm, minimum height=1.15cm, anchor=north west] (t2) at (9.4,-0.42)
+    {\textbf{Validation}\\$C = 0{,}01$, $\tau$ tối đa MCC\src{13}};
+  \node[greencard, text width=1.85cm, minimum height=1.15cm, anchor=north west] (t3) at (11.8,-0.42)
+    {\textbf{Test}\\chấm \textbf{một lần} sau khi khóa};
+  \draw[flow] (t1.east) -- (t2.west);
+  \draw[flow] (t2.east) -- (t3.west);
+\end{tikzpicture}
+\end{frame}

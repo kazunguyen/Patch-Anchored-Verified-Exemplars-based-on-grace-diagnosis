@@ -1,0 +1,57 @@
+% !TeX root = ../main.tex
+\begin{frame}[t]{Đối chứng SUP-LR và tác động trùng lặp commit}
+\vspace{0.45em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.53\textwidth}
+    \begin{block}{AUROC theo nhóm commit (Devign)}
+      \centering\vspace{3pt}
+      \begin{tikzpicture}[scale=0.80, every node/.style={font=\scriptsize}]
+        \draw[->, gray!70] (0,0) -- (7.0,0);
+        \draw[->, gray!70] (0,0) -- (0,3.45) node[above, text=black] {AUROC};
+        \foreach \y/\lbl in {1.0/0{,}25, 2.0/0{,}50, 3.0/0{,}75} {
+          \draw[dashed, gray!35] (0,\y) -- (6.8,\y);
+          \node[left, text=titlegray] at (0,\y) {\lbl};
+        }
+        % Group 1: All (0.6563, 0.5305)
+        \fill[uetblue] (0.55,0) rectangle (1.25,2.625);
+        \node[above, text=uetblue, font=\scriptsize\bfseries] at (0.90,2.625) {0,656};
+        \fill[darkred] (1.35,0) rectangle (2.05,2.122);
+        \node[above, text=darkred, font=\scriptsize\bfseries] at (1.70,2.122) {0,531};
+        \node[below, align=center, font=\scriptsize\bfseries] at (1.30,-0.08) {Toàn tập};
+
+        % Group 2: Seen commit 65% (0.6841, 0.5128)
+        \fill[uetblue] (2.70,0) rectangle (3.40,2.736);
+        \node[above, text=uetblue, font=\scriptsize\bfseries] at (3.05,2.736) {0,684};
+        \fill[darkred] (3.50,0) rectangle (4.20,2.051);
+        \node[above, text=darkred, font=\scriptsize\bfseries] at (3.85,2.051) {0,513};
+        \node[below, align=center, font=\scriptsize\bfseries] at (3.45,-0.08) {Commit cũ\\(65\%)};
+
+        % Group 3: Unseen commit 35% (0.5880, 0.5453)
+        \fill[uetblue] (4.85,0) rectangle (5.55,2.352);
+        \node[above, text=uetblue, font=\scriptsize\bfseries] at (5.20,2.352) {0,588};
+        \fill[darkred] (5.65,0) rectangle (6.35,2.181);
+        \node[above, text=darkred, font=\scriptsize\bfseries] at (6.00,2.181) {0,545};
+        \node[below, align=center, font=\scriptsize\bfseries] at (5.60,-0.08) {Commit mới\\(35\%)};
+
+        % Legend well above 0,684 label
+        \fill[uetblue] (3.85,3.26) rectangle (4.15,3.44);
+        \node[right] at (4.18,3.35) {\texttt{SUP-LR}};
+        \fill[darkred] (5.45,3.26) rectangle (5.75,3.44);
+        \node[right] at (5.78,3.35) {\texttt{B2}};
+      \end{tikzpicture}\\[4pt]
+      {\scriptsize\color{titlegray} ReVeal: \texttt{SUP-LR} đạt $0{,}7433$ (hơn \texttt{B2} $+0{,}1771$).\src{16, 17}}
+    \end{block}
+  \end{column}
+  \hfill
+  \begin{column}{0.44\textwidth}
+    \begin{alertblock}{Bài học từ đối chứng}
+      \small
+      \begin{itemize}\setlength{\itemsep}{5pt}
+        \item \texttt{SUP-LR} (hồi quy logistic trên vector CodeT5\src{8}, không dùng LLM) vượt mọi arm Qwen trên toàn tập (cao nhất của Qwen là $0{,}6073$).
+        \item Lợi thế tập trung ở \textbf{65,0\%} hàm trùng commit với train ($\Delta\text{AUROC} = +0{,}1713$).
+        \item Trên \textbf{35,0\%} commit mới, \texttt{SUP-LR} giảm mạnh và không còn vượt rõ \texttt{B2} ($\Delta\text{AUROC} = +0{,}0427$, CI chứa $0$)\src{17}.
+      \end{itemize}
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}

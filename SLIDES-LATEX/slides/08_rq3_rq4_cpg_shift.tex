@@ -1,0 +1,52 @@
+% !TeX root = ../main.tex
+\begin{frame}[t]{RQ3 \& RQ4: Đồ thị không tăng xếp hạng, ví dụ chỉ dịch chuyển điểm}
+\vspace{0.5em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.43\textwidth}
+    \begin{block}{RQ3: Vai trò đồ thị CPG}
+      \small
+      \begin{itemize}\setlength{\itemsep}{6pt}
+        \item Thêm CPG (\texttt{B1 $-$ B0}), CPG của hàm khác (\texttt{B1-shuf}), CPG không cắt (\texttt{B1-full}): đều không có $\text{CI} > 0$.
+        \item \textbf{Devign:} loại trừ lợi ích cả 3 cặp (cận trên $\le +0{,}0057$).
+        \item \textbf{ReVeal:} loại trừ đồ thị đầy đủ ($+0{,}0033$), 2 cặp còn lại chưa đủ\src{14}.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \hfill
+  \begin{column}{0.54\textwidth}
+    \begin{alertblock}{RQ4: Tỷ lệ đoán có lỗi tại ngưỡng $0{,}5$}
+      \centering
+      \vspace{2pt}
+      \begin{tikzpicture}[scale=0.86, every node/.style={font=\scriptsize}]
+        \draw[->, gray!70] (0,0) -- (6.3,0);
+        \draw[->, gray!70] (0,0) -- (0,3.4) node[above, text=black] {Tỷ lệ (\%)};
+        \foreach \y/\lbl in {1/25, 2/50, 3/75} {
+          \draw[dashed, gray!35] (0,\y) -- (6.1,\y);
+          \node[left, text=titlegray] at (0,\y) {\lbl};
+        }
+        % Devign bars: B1=46.63 (1.865), B2=65.08 (2.603)
+        \fill[uetblue] (0.7,0) rectangle (1.5,1.865);
+        \node[above, text=uetblue, font=\scriptsize\bfseries] at (1.1,1.865) {46,63\%};
+        \fill[darkred] (1.65,0) rectangle (2.45,2.603);
+        \node[above, text=darkred, font=\scriptsize\bfseries] at (2.05,2.603) {65,08\%};
+        \node[below, font=\footnotesize\bfseries] at (1.575,-0.1) {Devign ($+18{,}45$)};
+
+        % ReVeal bars: B1=27.13 (1.085), B2=46.00 (1.840)
+        \fill[uetblue] (3.6,0) rectangle (4.4,1.085);
+        \node[above, text=uetblue, font=\scriptsize\bfseries] at (4.0,1.085) {27,13\%};
+        \fill[darkred] (4.55,0) rectangle (5.35,1.840);
+        \node[above, text=darkred, font=\scriptsize\bfseries] at (4.95,1.840) {46,00\%};
+        \node[below, font=\footnotesize\bfseries] at (4.475,-0.1) {ReVeal ($+18{,}87$)};
+
+        % Legend cleanly spaced above bars
+        \fill[uetblue] (1.9,3.18) rectangle (2.2,3.36);
+        \node[right] at (2.25,3.27) {\texttt{B1} (0 demo)};
+        \fill[darkred] (4.35,3.18) rectangle (4.65,3.36);
+        \node[right] at (4.70,3.27) {\texttt{B2} (+1 demo)};
+      \end{tikzpicture}\\[4pt]
+      {\raggedright\small
+      Xếp hạng không tăng ($\Delta\text{AUROC} < 0$), ví dụ chỉ \textbf{dịch chuyển điểm} lên vùng dương\src{13, 14}.\par}
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
