@@ -1,0 +1,88 @@
+% !TeX root = ../main.tex
+% Nguồn trích dẫn trên slide, đánh số theo \src{n}. [1]--[12]: bài báo và tài nguyên, [13]--[21]: tệp minh chứng kết quả thực nghiệm, [22]--[23]: bổ sung cho Phần 01, [24]--[45]: nguồn của phần Kiến thức nền, [46]: tệp minh chứng bổ sung cho RQ4
+\begin{frame}[t,label=nen_tltk]{Nguồn trích dẫn trên slide} % lint: ignore S05 S06
+\vspace{0.15em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.58\textwidth}
+    {\scriptsize\bfseries\color{uetblue} Bài báo và tài nguyên\par}
+    \vspace{1pt}
+    {\fontsize{5.9}{6.7}\selectfont\raggedright
+    \begin{enumerate}[{[1]}]\setlength{\itemsep}{0pt}\setlength{\leftmargini}{1.6em}
+      \item G. Lu et al., GRACE: Empowering LLM-based software vulnerability detection with graph structure and in-context learning, \textit{Journal of Systems and Software}, vol.~212, 2024.
+      \item P-E-Vul, GRACE: source code and experimental data, \nolinkurl{github.com/P-E-Vul/GRACE}, 2024.
+      \item Y. Li et al., Vulnerability detection with fine-grained interpretations, \textit{ESEC/FSE}, 2021.
+      \item J. Fan et al., A C/C++ code vulnerability dataset with code changes and CVE summaries, \textit{MSR}, 2020. % lint: ignore W03
+      \item Y. Zhou et al., Devign: Effective vulnerability identification by learning comprehensive program semantics via graph neural networks, \textit{NeurIPS}, 2019.
+      \item S. Chakraborty et al., Deep learning based vulnerability detection: Are we there yet?, \textit{IEEE TSE}, vol.~48, 2022.
+      \item Qwen Team, Qwen3-Coder-30B-A3B-Instruct, \nolinkurl{huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct}, 2025.
+      \item Y. Wang et al., CodeT5: Identifier-aware unified pre-trained encoder-decoder models for code understanding and generation, \textit{EMNLP}, 2021.
+      \item D. H. Wolpert, Stacked generalization, \textit{Neural Networks}, vol.~5, no.~2, 1992.
+      \item S. Z. Ridoy et al., EnStack: An ensemble stacking framework of large language models for enhanced vulnerability detection in source code, \textit{IEEE BigData}, 2024.
+      \item R. Croft et al., Data quality for software vulnerability datasets, \textit{ICSE}, 2023.
+      \item Y. Ding et al., Vulnerability detection with code language models: How far are we?, \textit{ICSE}, 2025.
+      \setcounter{enumi}{21}
+      \item T. B. Brown et al., Language models are few-shot learners, \textit{NeurIPS}, 2020.
+      \item B. Steenhoek et al., To err is machine: Vulnerability detection challenges LLM reasoning, \textit{arXiv:2403.17218}, 2024.
+    \end{enumerate}\par}
+  \end{column}
+  \hfill
+  \begin{column}{0.40\textwidth}
+    {\scriptsize\bfseries\color{uetblue} Minh chứng kết quả thực nghiệm của khóa luận\par}
+    {\fontsize{5.9}{6.7}\selectfont\color{titlegray} Kho mã nguồn \nolinkurl{github.com/kazunguyen/grace-diagnosis-and-lave}, nhánh \texttt{final}\par}
+    \vspace{1pt}
+    {\fontsize{5.9}{6.7}\selectfont\raggedright
+    \begin{enumerate}[{[1]}]\setcounter{enumi}{12}\setlength{\itemsep}{0pt}\setlength{\leftmargini}{1.6em}
+      \item Số liệu dữ liệu, pool \texttt{B3}, mô hình nền và mô hình đã khóa: \nolinkurl{evaluating/results/pen1/report_facts.json}
+      \item Hiệu số giữa các arm GRACE: \nolinkurl{GRACE/benchmarking/output/arm_deltas.json}
+      \item GRACE so với bộ phân loại hằng: \nolinkurl{GRACE/benchmarking/output/constant_nocpg_deltas.json}
+      \item SUP-LR so với \texttt{B2}: \nolinkurl{evaluating/results/pen1/model_comparison/sup_lr_vs_b2.json}
+      \item SUP-LR so với \texttt{B2} theo commit: \nolinkurl{evaluating/results/pen1/model_comparison/sup_lr_vs_b2_by_commit.json}
+      \item Hiệu số của các arm \texttt{B3}: \nolinkurl{GRACE/B3v2/evidence/b3_deltas.json}
+      \item LAVE, PQVE, SUP-LR, \texttt{B2}, \texttt{B0} và bỏ từng nhóm tín hiệu: \nolinkurl{evaluating/results/pen1/benchmark.json}
+      \item Ma trận nhầm lẫn LAVE và PQVE: \nolinkurl{evaluating/results/pen1/confusion_and_flip_summary.json}
+      \item LAVE, LAVE-47 và PQVE: \nolinkurl{LAVE_Ablations/results/pen1/benchmark.json}
+    \end{enumerate}\par}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% Trang 2: nguồn cho phần Kiến thức nền N1-N17
+\begin{frame}[t]{Nguồn trích dẫn (tiếp)} % lint: ignore S05 S06
+\vspace{0.15em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    {\fontsize{5.9}{6.7}\selectfont\raggedright
+    \begin{enumerate}[{[1]}]\setcounter{enumi}{23}\setlength{\itemsep}{0pt}\setlength{\leftmargini}{1.6em}
+      \item J. Liu et al., What makes good in-context examples for GPT-3?, \textit{DeeLIO Workshop}, 2022.
+      \item S. Min et al., Rethinking the role of demonstrations: What makes in-context learning work?, \textit{EMNLP}, 2022.
+      \item J. Wei et al., Larger language models do in-context learning differently, \textit{arXiv:2303.03846}, 2023.
+      \item F. Yamaguchi et al., Modeling and discovering vulnerabilities with code property graphs, \textit{IEEE S\&P}, 2014.
+      \item Joern: The bug hunter's workbench, \nolinkurl{joern.io}.
+      \item P. Jaccard, The distribution of the flora in the alpine zone, \textit{New Phytologist}, vol.~11, no.~2, 1912.
+      \item V. I. Levenshtein, Binary codes capable of correcting deletions, insertions, and reversals, \textit{Soviet Physics Doklady}, vol.~10, no.~8, 1966.
+      \item J. Su et al., Whitening sentence representations for better semantics and faster retrieval, \textit{arXiv:2103.15316}, 2021.
+      \item J. Johnson et al., Billion-scale similarity search with GPUs, \textit{IEEE Trans. Big Data}, vol.~7, no.~3, 2021.
+      \item OpenAI, Deprecations, \nolinkurl{developers.openai.com/api/docs/deprecations}, truy cập 03/12/2026.
+    \end{enumerate}\par}
+  \end{column}
+  \hfill
+  \begin{column}{0.49\textwidth}
+    {\fontsize{5.9}{6.7}\selectfont\raggedright
+    \begin{enumerate}[{[1]}]\setcounter{enumi}{33}\setlength{\itemsep}{0pt}\setlength{\leftmargini}{1.6em}
+      \item G. Salton, C. Buckley, Term-weighting approaches in automatic text retrieval, \textit{Information Processing \& Management}, vol.~24, no.~5, 1988.
+      \item F. Pedregosa et al., Scikit-learn: Machine learning in Python, \textit{JMLR}, vol.~12, 2011.
+      \item T. Hastie, R. Tibshirani, J. Friedman, \textit{The Elements of Statistical Learning}, 2nd ed., Springer, 2009.
+      \item A. E. Hoerl, R. W. Kennard, Ridge regression: Biased estimation for nonorthogonal problems, \textit{Technometrics}, vol.~12, no.~1, 1970.
+      \item H. Zou, T. Hastie, Regularization and variable selection via the elastic net, \textit{J. R. Stat. Soc. B}, vol.~67, no.~2, 2005.
+      \item D. R. Hunter, K. Lange, A tutorial on MM algorithms, \textit{The American Statistician}, vol.~58, no.~1, 2004.
+      \item L. S. Aiken, S. G. West, \textit{Multiple Regression: Testing and Interpreting Interactions}, Sage, 1991.
+      \item K. M. Ting, I. H. Witten, Issues in stacked generalization, \textit{JAIR}, vol.~10, 1999.
+      \item B. Efron, Bootstrap methods: Another look at the jackknife, \textit{The Annals of Statistics}, vol.~7, no.~1, 1979.
+      \item D. Chicco, G. Jurman, The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation, \textit{BMC Genomics}, vol.~21, 2020. % lint: ignore W03
+      \item X. Xu et al., A survey on knowledge distillation of large language models, \textit{arXiv:2402.13116}, 2024.
+      \item TypeSafe AI, Jev: System One decision model trained with RLCD, \nolinkurl{typesafe.ai}, 2026.
+      \item F1, MCC, recall của từng arm GRACE: \nolinkurl{GRACE/benchmarking/output/benchmark_results.json}
+    \end{enumerate}\par}
+  \end{column}
+\end{columns}
+\end{frame}

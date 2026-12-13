@@ -1,0 +1,19 @@
+% !TeX root = ../main.tex
+% Biểu đồ trần bỏ từng nhóm tín hiệu, sau đó lớp phủ kết luận
+\newcommand{\ablationchart}{%
+\begin{center}
+  \includegraphics[width=\textwidth,height=0.64\textheight,keepaspectratio]{ch5_ablation_ci.pdf}\\[2pt]
+  {\scriptsize\color{titlegray} LAVE trừ biến thể bỏ một nhóm tín hiệu, CI 95\% bootstrap\src{19}}
+\end{center}}
+
+\begin{frame}[t]{Bỏ từng nhóm tín hiệu}
+\ablationchart
+\end{frame}
+
+\begin{frame}[t]{Bỏ từng nhóm tín hiệu}
+\ablationchart
+\conclusionoverlay{%
+  Không nhóm đơn lẻ nào vượt $\delta$ ở cả AUROC lẫn MCC\\[8pt]
+  \textbf{Đảo nhãn} rõ nhất: bỏ đi, ReVeal MCC $-0{,}0434$\\[8pt]
+  Xóa nhãn, ví dụ ngẫu nhiên: gần như không đóng góp}
+\end{frame}

@@ -1,0 +1,30 @@
+% !TeX root = ../main.tex
+% Bảng trần RQ1, sau đó cùng bảng với lớp phủ kết luận
+\newcommand{\rqonetable}{%
+\vspace{0.6em}
+\begin{center}
+{\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{7pt}%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+So sánh & \makecell{Bài báo gốc\\$\Delta$F1 (D / R)} & \makecell{Devign\\$\Delta$AUROC [CI 95\%]} & \makecell{ReVeal\\$\Delta$AUROC [CI 95\%]} \\
+\midrule
+\makecell[l]{\texttt{B2 $-$ B2-nocpg}\\ bỏ CPG} & $+0{,}0856$ / $+0{,}0835$ & \ci{$-0{,}0027$}{[$-0{,}0166$; $+0{,}0114$]} & \ci{$+0{,}0001$}{[$-0{,}0208$; $+0{,}0210$]} \\
+\makecell[l]{\texttt{B2 $-$ B1}\\ bỏ ví dụ} & $+0{,}0547$ / $+0{,}1328$ & \ci{$-0{,}0030$}{[$-0{,}0186$; $+0{,}0122$]} & \ci{$-0{,}0179$}{[$-0{,}0400$; $+0{,}0041$]} \\
+\makecell[l]{\texttt{B2 $-$ B2-rand}\\ ví dụ ngẫu nhiên} & $+0{,}0500$ / $+0{,}1498$ & \ci{$-0{,}0013$}{[$-0{,}0158$; $+0{,}0140$]} & \ci{$-0{,}0143$}{[$-0{,}0352$; $+0{,}0064$]} \\
+\makecell[l]{\texttt{B2 $-$ B0}\\ chỉ mã nguồn} & --- & \ci{$-0{,}0100$}{[$-0{,}0280$; $+0{,}0078$]} & \ci{$-0{,}0079$}{[$-0{,}0357$; $+0{,}0183$]} \\
+\bottomrule
+\end{tabular}}\\[4pt]
+{\scriptsize\color{titlegray} D: Devign, R: ReVeal. $\Delta$F1 theo bài báo\src{1}, $\Delta$AUROC của bản tái lập\src{14}}
+\end{center}}
+
+\begin{frame}[t]{RQ1: so với bài báo gốc}
+\rqonetable
+\end{frame}
+
+\begin{frame}[t]{RQ1: so với bài báo gốc}
+\rqonetable
+\conclusionoverlay{%
+  \textbf{7/8} phép so sánh loại trừ lợi ích với biên $ 0{,}02$\\[8pt]
+  GRACE đầy đủ \textbf{không hơn} prompt chỉ có mã\\[8pt]
+  {\large F1 của \texttt{GRACE} trên Devign thấp hơn bộ luôn đoán có lỗi\src{15}}}
+\end{frame}

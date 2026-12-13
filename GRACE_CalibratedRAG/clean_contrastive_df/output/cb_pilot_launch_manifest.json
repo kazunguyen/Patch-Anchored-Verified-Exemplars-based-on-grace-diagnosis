@@ -1,0 +1,34 @@
+{
+  "launched_sessions": [
+    {
+      "arm": "CB-df",
+      "account": "quang",
+      "owner": "quangdung1111",
+      "dataset_ref": "quangdung1111/grace-calrag-cb-df-pilot-inputs",
+      "kernel_ref": "quangdung1111/grace-calrag-cb-df-pilot",
+      "initial_status": "quangdung1111/grace-calrag-cb-df-pilot has status \"KernelWorkerStatus.RUNNING\"",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\clean_contrastive_df\\kaggle\\CB-df\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\clean_contrastive_df\\kaggle\\CB-df\\kernel"
+    },
+    {
+      "arm": "CB-df-diff",
+      "account": "duchuy",
+      "owner": "duchuynguyen1802",
+      "dataset_ref": "duchuynguyen1802/grace-calrag-cb-df-diff-pilot-inputs",
+      "kernel_ref": "duchuynguyen1802/grace-calrag-cb-df-diff-pilot",
+      "initial_status": "duchuynguyen1802/grace-calrag-cb-df-diff-pilot has status \"KernelWorkerStatus.RUNNING\"",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\clean_contrastive_df\\kaggle\\CB-df-diff\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\clean_contrastive_df\\kaggle\\CB-df-diff\\kernel"
+    },
+    {
+      "arm": "CB-df-gated",
+      "account": "huuhieu",
+      "owner": "huuhieu3333",
+      "dataset_ref": "huuhieu3333/grace-calrag-cb-df-gated-pilot-inputs",
+      "kernel_ref": "huuhieu3333/grace-calrag-cb-df-gated-pilot",
+      "initial_status": "huuhieu3333/grace-calrag-cb-df-gated-pilot has status \"KernelWorkerStatus.RUNNING\"",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\clean_contrastive_df\\kaggle\\CB-df-gated\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\clean_contrastive_df\\kaggle\\CB-df-gated\\kernel"
+    }
+  ]
+}

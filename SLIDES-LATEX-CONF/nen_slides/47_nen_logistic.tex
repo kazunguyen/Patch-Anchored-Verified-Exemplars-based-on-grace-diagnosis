@@ -1,0 +1,41 @@
+% !TeX root = ../main.tex
+% N13: hồi quy logistic, từ biến đầu vào đến nhãn qua sigmoid và ngưỡng (Hình 2.5 của khóa luận)
+\begin{frame}[t,label=nen_n13]{N13: hồi quy logistic}
+\begin{center}
+  \includegraphics[width=\textwidth,height=0.3\textheight,keepaspectratio]{logistic_pipeline.pdf}\\[1pt]
+  {\scriptsize\color{titlegray} Hình~2.5 của khóa luận\src{36}}
+\end{center}
+
+\vspace{0.1em}
+{\footnotesize
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.30\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.24cm, y=1.5cm]
+      \draw[gray!60, ->] (-6.5,0) -- (6.9,0) node[right, font=\scriptsize, text=black] {$z$};
+      \draw[gray!60, ->] (0,0) -- (0,1.2) node[above, font=\scriptsize, text=black] {$\sigma(z)$};
+      \draw[gray!50, dashed] (-6.5,1) -- (6.5,1);
+      \node[left, font=\scriptsize] at (-6.5,1) {1};
+      \draw[uetblue, thick, domain=-6.5:6.5, samples=60] plot (\x, {1/(1+exp(-\x))});
+      \pgfmathsetmacro{\yz}{1/(1+exp(0))}
+      \fill[accent] (0,\yz) circle (2pt) node[right, font=\scriptsize, text=accent] {$0{,}5$};
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{2.0cm}
+  \end{column}
+  \begin{column}{0.30\textwidth}
+    {\small\bfseries\color{uetblue} Đọc trọng số}\\[2pt]
+    $w_j > 0$: biến $x_j$ càng lớn thì xác suất càng cao\\[1pt]
+    Nhẹ, ra xác suất, dễ đọc nên hay làm meta-learner
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{2.0cm}
+  \end{column}
+  \begin{column}{0.30\textwidth}
+    {\small\bfseries\color{uetblue} Ngưỡng $\tau$ của LAVE}\\[2pt]
+    Chọn theo MCC trên dự đoán out-of-fold\\[1pt]
+    Devign \textbf{0,42}, ReVeal \textbf{0,20}\src{13}
+  \end{column}
+\end{columns}}
+\end{frame}

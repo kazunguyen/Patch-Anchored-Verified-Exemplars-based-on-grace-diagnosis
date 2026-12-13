@@ -1,0 +1,12 @@
+{
+  "devign": {
+    "n_val": 2732,
+    "gated_use_clean_pair": 983,
+    "gated_rate": 0.359809663250366
+  },
+  "reveal": {
+    "n_val": 2273,
+    "gated_use_clean_pair": 543,
+    "gated_rate": 0.2388913330400352
+  }
+}

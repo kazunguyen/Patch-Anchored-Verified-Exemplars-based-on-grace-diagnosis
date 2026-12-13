@@ -1,0 +1,34 @@
+{
+  "arm": "CB-df-gated",
+  "files": {
+    "b3_native_runtime.py": "960d3e35589ebd6dc31f0a70db9f809614afdb92e0132c91e27718383f21386f",
+    "grace_runtime_contract.py": "439d31bfe4324b79d9b119d7178fa290bac651f4be336a1217573bfd86bd5477",
+    "inference_runtime_lock.json": "4c9c3bcff5e9fd32532d7edf85df7a961e45ec9c64bee3df8833d986a2eb276e",
+    "kaggle_run.py": "3838ee8052aa01323b8dbdd0f2ef82c28b6af809eca26d1b6a78e04d79e2196e",
+    "kaggle_setup.py": "5f1233c00de177bae77c6aab9c03ef90be4ff89d0a7ac54e7fffddd2452c62db",
+    "seed_42/devign/pilot/prompts.jsonl": "0fed54fee44b372e9813a3a192c8a20937e68c7e0cb6652ca06e9f6629c13f79",
+    "seed_42/reveal/pilot/prompts.jsonl": "f95786f2bbaa77c09533072746842a3d20cc4927423ea9eb4f24632fb0ae28b9",
+    "workflow_io.py": "aef2f810e1a611e8852bde4e3d66affce55dd214f17b7c32eae428a53352fe94"
+  },
+  "groups": {
+    "seed_42/devign/pilot": {
+      "count": 500,
+      "dataset": "devign",
+      "historical_match": false,
+      "path": "seed_42/devign/pilot/prompts.jsonl",
+      "prompt_set_sha256": "5e9832b9463dd74f12fedb6f8220b591c7e21b30e483db66b79c8342ec1272ce",
+      "seed": 42
+    },
+    "seed_42/reveal/pilot": {
+      "count": 500,
+      "dataset": "reveal",
+      "historical_match": false,
+      "path": "seed_42/reveal/pilot/prompts.jsonl",
+      "prompt_set_sha256": "ed401ba339e6815862c4982d72bd108946b221f42154eb8456dda81c113f2348",
+      "seed": 42
+    }
+  },
+  "runtime_sha256": "4c9c3bcff5e9fd32532d7edf85df7a961e45ec9c64bee3df8833d986a2eb276e",
+  "schema": "grace_kaggle_bundle_v1",
+  "split": "pilot"
+}

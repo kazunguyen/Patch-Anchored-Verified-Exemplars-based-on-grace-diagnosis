@@ -1,0 +1,38 @@
+% !TeX root = ../main.tex
+% N14: hàm mất mát logistic cộng phạt L2, vì sao L2 thay vì L1, cách chọn C và thuật toán tối ưu (Mục 2.3.2, 4.4.2)
+\begin{frame}[t,label=nen_n14]{N14: hàm phạt L2 và cách chọn $C$}
+\vspace{0.1em}
+\[
+  L = \underbrace{\sum_{i}\Bigl[\ln\bigl(1 + e^{\eta_i}\bigr) - y_i\eta_i\Bigr]}_{\text{mất mát logistic}}
+  \quad + \quad \underbrace{\frac{\|\boldsymbol{\theta}\|_2^2 + \|\boldsymbol{\alpha}\|_2^2 + \|\boldsymbol{\kappa}\|_2^2 + \|\boldsymbol{\gamma}\|_2^2}{2C}}_{\text{phạt L2, không phạt hệ số chặn } b}
+\]
+
+{\footnotesize
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.31\textwidth}
+    {\small\bfseries\color{uetblue} Vì sao L2}\\[2pt]
+    Co hệ số của các biến tương quan về gần nhau, vẫn giữ mọi biến\src{36, 37}\\[1pt]
+    L1 thường chỉ giữ một biến trong nhóm tương quan\src{38}
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{2.3cm}
+  \end{column}
+  \begin{column}{0.31\textwidth}
+    {\small\bfseries\color{uetblue} Chọn $C$}\\[2pt]
+    5 mức từ 0,001 đến 1\\[1pt]
+    3 fold theo nhóm, chọn AP out-of-fold cao nhất\\[1pt]
+    Cả hai bộ: $C = \mathbf{0{,}01}$\src{13}
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{2.3cm}
+  \end{column}
+  \begin{column}{0.31\textwidth}
+    {\small\bfseries\color{uetblue} Điều kiện và tối ưu}\\[2pt]
+    Chuẩn hóa biến về cùng thang trước khi phạt\\[1pt]
+    Majorization-minimization\src{39}, dừng khi chuẩn gradient $< 10^{-8}$
+  \end{column}
+\end{columns}}
+
+\vspace{0.5em}
+\takeaway{$C$ nhỏ là phạt mạnh, hợp với 149 biến trên 2.300 đến 2.700 hàm validation}
+\end{frame}

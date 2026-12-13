@@ -4,6 +4,18 @@ Tài liệu này lưu lại toàn bộ số liệu kỹ thuật, cấu hình chi
 
 ---
 
+## Phần 01: Đặt vấn đề
+
+### Nhóm 1: Vì sao chọn In-context Learning thay vì Fine-tuning, Distillation hay Decision Model (như Jev)? (Slide N0)
+- **Vì sao không dùng Fine-tuning (tinh chỉnh LLM)?** Fine-tuning phải cập nhật tham số của LLM trên tập mã nguồn có nhãn, nên lặp lại nguyên vẹn cả hai hạn chế của học sâu truyền thống đã nêu ở Chương 1: chi phí thời gian/GPU lớn mỗi lần đổi dữ liệu hoặc kiến trúc, và chất lượng phụ thuộc nặng vào quy mô cùng độ sạch của nhãn lỗ hổng (trong khi dữ liệu lỗ hổng vừa khan hiếm vừa có tỷ lệ nhiễu nhãn và trùng lặp cao).
+- **Vì sao không dùng Knowledge Distillation (chưng cất tri thức)?** Distillation đòi hỏi gọi LLM đóng vai mô hình giáo viên trên **toàn bộ tập huấn luyện lớn** để dạy mô hình học sinh nhỏ (thay vì chỉ gọi trên các hàm cần dự đoán). Quan trọng hơn, tín hiệu để chưng cất chỉ có hai nguồn: hoặc dùng nhãn tự gán của chính LLM (vốn còn độ tin cậy thấp ở bài toán phát hiện lỗ hổng, như Ding và cộng sự 2025 đã chỉ ra), hoặc phải dùng nhãn thật do chuyên gia gán (tức quay lại đúng điểm nghẽn khan hiếm nhãn).
+- **Vì sao không dùng các Decision Model (ví dụ Jev của TypeSafe AI, hoặc các bản mở mới như Laya / OpenJev)?**
+  1. *Decision Model hoạt động thế nào?* Thay vì sinh từng token văn bản như LLM hội thoại, mô hình "System One" nhận hai phần cố định: một khối dữ liệu `state` (mã hóa một lần) và danh sách `questions` định kiểu (`Choice`, `Score`, `Noul`), rồi qua **một lần truyền xuôi** trả thẳng xác suất được hiệu chuẩn (RLCD) thay cho văn bản tự do.
+  2. *Có mô hình mở không và có đo được độ nhạy không?* Có một số bản mở xuất hiện sau đó (như `Laya` `421M–0.8B` trên ModernBERT hay `OpenJev` `151M`). Vì mô hình trả về xác suất liên tục $p \in (0,1)$, **về mặt kỹ thuật vẫn đo được độ nhạy** nếu thay đổi ví dụ trong `state` và đo biến thiên $\ell(p)$.
+  3. *Vì sao khóa luận vẫn dùng LLM tự hồi quy mở (`Qwen3-Coder`) + In-context Learning?* **(a)** Mục tiêu Vế 1 (RQ1–RQ5) là **tái lập và chẩn đoán đúng phương pháp GRACE**, vốn được xây trên LLM sinh ngôn ngữ; đổi sang mô hình phi-tự-hồi quy khác họ sẽ không còn kiểm chứng được cơ chế của GRACE. **(b)** Jev gốc là mô hình đóng qua API (lặp lại rủi ro không cố định được phiên bản như GPT-4), còn các bản mở hiện có (`Laya` `421M–0,8B`, `OpenJev` `151M`) dùng encoder cỡ nhỏ cho phân loại/điều hướng tổng quát chứ chưa phải LLM mã nguồn cỡ lớn giàu tri thức C/C++. **(c)** LLM mở cho phép cố định trọng số và đọc trực tiếp logit token $z_0, z_1$ ngay trong cùng pipeline tái lập. *(Lưu ý: LAVE vẫn tiêu tốn token xử lý gấp `14` lần GRACE do gọi 14 lượt prompt/hàm; chọn LLM mở là để tự chủ phiên bản và đọc logit trực tiếp, không phải để giảm chi phí token.)*
+
+---
+
 ## Phần 02: Tái lập và chẩn đoán GRACE
 
 ### Nhóm 1: Khác biệt giữa bài báo gốc và mã nguồn công bố (Bảng 3.2)
@@ -16,6 +28,21 @@ Tài liệu này lưu lại toàn bộ số liệu kỹ thuật, cấu hình chi
 - **Quy trình chuẩn hóa & làm sạch SHA-256:** Tách token C/C++, bỏ chú thích và khoảng trắng định dạng, giữ nguyên chuỗi và ký tự hằng rồi băm SHA-256. Loại khỏi split train các hàm trùng chính xác với validation hoặc test, các nhóm có nhãn mâu thuẫn, và giữ đúng 1 đại diện (ID nhỏ nhất theo thứ tự từ điển) cho nhóm trùng cùng nhãn.
 - **Kết quả sau làm sạch:** Devign giảm từ `21.854` xuống `21.691` hàm (trong đó `9.933` có lỗ hổng), ReVeal giảm từ `18.187` xuống `17.636` hàm (hàm có lỗ hổng giảm từ `1.800` xuống `1.522`). Split validation và test được giữ nguyên hoàn toàn để giữ chuẩn đối sánh.
 - **Khóa ngưỡng:** Mọi chỉ số phân loại (MCC) của từng arm đều dùng ngưỡng tối đa hóa MCC trên validation rồi khóa trước khi tính trên test. Hai chỉ số AUROC và AP độc lập hoàn toàn với ngưỡng.
+
+### Nhóm 2b: Phân biệt rạch ròi `logit`, `logprob`, `điểm dự đoán p` và `log-odds l(p)` (Slide N6b)
+- **1. LLM trực tiếp trả về cái gì? $\rightarrow$ Vector `logit` thô $\mathbf{z} \in \mathbb{R}^{|V|}$:**
+  - Tại vị trí sinh token trả lời đầu tiên, lớp tuyến tính cuối của `Qwen3-Coder` trả về một vector điểm thô chưa chuẩn hóa (`logit`) $z_v \in (-\infty, +\infty)$ cho toàn bộ từ vựng $V$. Ta trích hai phần tử $z_0$ (ứng với token `'0'`) và $z_1$ (ứng với token `'1'`).
+- **2. `Logprob` ($\text{lp}_0, \text{lp}_1 \le 0$) là gì và dùng ở đâu?**
+  - Là kết quả lấy `log_softmax` trên **toàn bộ từ vựng $V$**: $\text{lp}_t = \ln P(t \mid \text{prompt}) = z_t - \ln\sum_{v\in V} e^{z_v} \le 0$.
+  - Trong mã nguồn thực nghiệm, `logprob_0` và `logprob_1` được ghi lại để kiểm tra xem tổng xác suất $e^{\text{lp}_0} + e^{\text{lp}_1}$ có tập trung vào hai chữ số `'0'`, `'1'` hay bị phân tán sang token rác khác.
+  - *Điểm mấu chốt nếu Hội đồng hỏi xoáy:* Hằng số chuẩn hóa $\ln\sum_{v\in V} e^{z_v}$ giống hệt nhau cho mọi token trong cùng một lượt chạy, nên **hiệu hai logprob bằng chính xác hiệu hai logit**: $\text{lp}_1 - \text{lp}_0 = z_1 - z_0$.
+- **3. `Điểm dự đoán` $p \in (0, 1)$ là gì và dùng ở những bước nào?**
+  - Là xác suất có điều kiện LLM chọn `'1'` khi chỉ xét hai đáp án hợp lệ `{'0', '1'}`:
+    $$p = \frac{e^{z_1}}{e^{z_0} + e^{z_1}} = \sigma(z_1 - z_0) = \sigma(\text{lp}_1 - \text{lp}_0) \in (0, 1)$$
+  - *Ba nơi dùng trực tiếp số $p$:* **(i)** Chương 3 (RQ1–RQ5): xếp hạng các hàm để tính **AUROC, AP** và cắt ngưỡng $p \ge \tau$ để tính **MCC, F1**; **(ii)** Chương 4: tạo **10 biến điểm arm $\mathbf{a} \in (0, 1)^{10}$** đưa vào LAVE (với `B1-shuf` và `B2-rand`, lấy trung bình cộng $p$ qua 3 seed 42, 43, 44); **(iii)** đầu ra xác suất cuối cùng của LAVE, PQVE và cổng `p_gate`.
+- **4. `Log-odds` $\ell(p) = \ln\frac{p}{1-p} \in \mathbb{R}$ (cẩn thận bẫy trùng tên "hàm logit" trong thống kê!) dùng ở bước nào?**
+  - Trong thống kê và trong mã Python của LAVE (`def logit(p):`), hàm ngược của sigmoid $\ell(p) = \ln\frac{p}{1-p}$ cũng được gọi là hàm `logit(p)`. Cần phân biệt rõ: *logit token* $z_t$ là đầu ra thô của mạng LLM trên từng token từ vựng, còn *log-odds* $\ell(p)$ là biến đổi thang đo của một xác suất nhị phân $p \in (0,1)$ (sau khi kẹp $p \in [10^{-6}, 1 - 10^{-6}]$). Với arm chạy 1 lượt chưa chạm biên kẹp, $\ell(p) = z_1 - z_0$.
+  - *Hai nơi dùng trực tiếp thang log-odds:* **(i)** Tính **3 biến độ nhạy $\mathbf{q} = (q_1, q_2, q_3)$** của LAVE ($q_1 = \ell(p_{\text{B2}})$, $q_2 = \ell(p_{\text{B2}}) - \ell(p_{\text{B2-flip}})$, $q_3 = \ell(p_{\text{B2}}) - \ell(p_{\text{B2-nolabel}})$) trước khi nhân với `SRC-34` tạo 102 biến tích; **(ii)** lưu đầu ra tuyến tính trước sigmoid của **5 mô hình phân loại nền trên mã** (`logit_semantic_lr`, `logit_semantic_lr_balanced`, `logit_semantic_mlp`, `logit_lexical`, `logit_numeric`) trong `SRC-34`.
 
 ### Nhóm 3: Chi tiết bộ phân loại hằng (RQ1) và bảng số liệu phụ
 - **Đối chứng bộ phân loại hằng (Bảng 3.8):**
@@ -93,7 +120,7 @@ Tài liệu này lưu lại toàn bộ số liệu kỹ thuật, cấu hình chi
 ### Nhóm 3: Ablation chi tiết
 - **LAVE-47 (bỏ 102 tích):** LAVE-47 − PQVE: Devign ΔAP `+0,0187`, ΔAUROC `+0,0147` (CI > 0, chưa tới δ), ΔMCC `+0,0477` (vượt δ). ReVeal ΔAP `+0,0501` (CI > 0), ΔAUROC và ΔMCC CI chứa 0.
 - **LAVE − LAVE-47:** Devign cận trên CI ΔAUROC `0,0186 < δ` ⇒ loại trừ lợi ích xếp hạng của tích. ReVeal ΔAP `+0,0794` [+0,0390; +0,1142], chiếm phần lớn mức `+0,1295` của LAVE so với PQVE.
-- **Ba mô hình đặt cạnh nhau (slide 18):** PQVE (34 biến) AP/AUROC/MCC `0,6849 / 0,7123 / 0,2813` (D), `0,3369 / 0,7839 / 0,3368` (R). LAVE-47 (47 biến) `0,7036 / 0,7270 / 0,3289` (D), `0,3870 / 0,7936 / 0,3642` (R). LAVE (149 biến) `0,6998 / 0,7353 / 0,3425` (D), `0,4664 / 0,8107 / 0,4068` (R). Ngưỡng LAVE-47: `0,47` (D), `0,19` (R).
+- **Ba mô hình đặt cạnh nhau (số liệu nằm trong biểu đồ trang 21, không còn bảng riêng):** PQVE (34 biến) AP/AUROC/MCC `0,6849 / 0,7123 / 0,2813` (D), `0,3369 / 0,7839 / 0,3368` (R). LAVE-47 (47 biến) `0,7036 / 0,7270 / 0,3289` (D), `0,3870 / 0,7936 / 0,3642` (R). LAVE (149 biến) `0,6998 / 0,7353 / 0,3425` (D), `0,4664 / 0,8107 / 0,4068` (R). Ngưỡng LAVE-47: `0,47` (D), `0,19` (R).
 - **"Bỏ 102 tích mà một số chỉ số vẫn tốt, sao vẫn cần 149 đặc trưng?"** (1) 102 tích chỉ là phép nhân trên 47 biến đã có, không thêm lượt gọi LLM nào, nên chi phí suy luận của LAVE và LAVE-47 như nhau. (2) Chỉ LAVE đầy đủ vượt PQVE với CI > 0 ở cả AUROC lẫn MCC trên cả hai bộ. LAVE-47 trên ReVeal chưa đủ bằng chứng về AUROC và MCC. (3) Thừa nhận: tích chủ yếu giúp ReVeal (ΔAP `+0,0794`), trên Devign gần như không thêm, AP của LAVE-47 còn nhỉnh hơn LAVE (`0,7036` so với `0,6998`). Nếu chỉ xét Devign thì LAVE-47 là lựa chọn gọn hơn.
 - **Cách "bỏ" một biến:** thay giá trị ở mọi hàm (cả validation và test) bằng trung bình $\mu_j$ đã khóa ⇒ sau chuẩn hóa bằng 0, các tích của nó cũng bằng 0. Mô hình được huấn luyện lại.
 - **Bỏ nhãn đảo (B2-flip, q₂, 34 tích):** ReVeal ΔAP `+0,0680`, ΔAUROC `+0,0156` [+0,0040; +0,0271], ΔMCC `+0,0434` [+0,0032; +0,0829]. Devign không đáng kể.
@@ -122,7 +149,7 @@ Tài liệu này lưu lại toàn bộ số liệu kỹ thuật, cấu hình chi
 - **"14 lượt có tương xứng với mức cải thiện không?"** Đổi lại so với PQVE: Devign AUROC `+0,0230`, MCC `+0,0613`, F1 `0,606 → 0,656`. ReVeal AUROC `+0,0267`, MCC `+0,0701`, số báo giả `201 → 108`. Trả lời trung thực: mức tăng có bằng chứng nhưng chưa lớn, nên giảm chi phí là hướng ưu tiên (bỏ 4 lượt ngay, gọi chọn lọc theo $p_{gate}$).
 - Mỗi lượt chỉ đọc logit token đầu tiên, không sinh văn bản dài, nên chi phí tuyệt đối mỗi lượt thấp (tỷ lệ so với GRACE cùng cách đọc logit vẫn khoảng 14 lần).
 - 14 lượt độc lập, chạy song song được. Các prompt họ B2 chung phần lớn nội dung nên tận dụng được bộ nhớ đệm prompt. CPG và truy xuất ví dụ chỉ làm 1 lần mỗi hàm.
-- Có thể bỏ ngay 4 lượt (`B2-nolabel` và 3 seed `B2-rand`) vì gần như không đóng góp về xếp hạng.
+- 4 lượt (`B2-nolabel` và 3 seed `B2-rand`) là ứng viên đầu tiên để cắt giảm, vì nhóm tín hiệu tương ứng gần như không đóng góp. Khóa luận chưa chạy lại LAVE sau khi bỏ chúng, nên không khẳng định là bỏ được.
 - Trong bài toán ưu tiên rà soát, chi phí chuyên gia đọc một hàm lớn hơn nhiều so với vài lượt suy luận trên mô hình chạy cục bộ.
 
 ### Nhóm 3: Hướng phát triển (chi tiết thêm)
@@ -130,3 +157,29 @@ Tài liệu này lưu lại toàn bộ số liệu kỹ thuật, cấu hình chi
 - **Ngôn ngữ khác:** khối tín hiệu GRACE gần như không phụ thuộc ngôn ngữ, phần cần thay chủ yếu là 26 chỉ số tĩnh thiết kế cho thao tác bộ nhớ C/C++.
 - **Định vị nguyên nhân:** thay vì đổi nhãn ví dụ, lần lượt sửa từng câu lệnh của hàm và đo thay đổi điểm LLM, rồi so với dòng được sửa trong bản vá (Big-Vul).
 - **Mã nguồn công khai:** `github.com/kazunguyen/grace-diagnosis-and-lave`.
+
+## Kiến thức nền: câu hỏi lý thuyết dễ bị hỏi vặn (tệp riêng `nen.pdf`)
+Trang 1 của `nen.pdf` là mục lục bấm được: N0–N17 ở trang 2–21, bảng bổ sung ở trang 22–29, nguồn trích dẫn ở trang 30–31. Số trang dưới đây là trang trong `nen.pdf`.
+
+| Câu hỏi dễ gặp | Trang |
+| :--- | :--- |
+| In-context Learning là gì, vì sao nhãn của ví dụ lại quan trọng (Min et al. và Wei et al. nói ngược nhau)? | N1, trang 3 |
+| GRACE chọn ví dụ thế nào, $K$ và $\omega$ bằng bao nhiêu, vì sao bản tái lập dùng whitening thay t-SNE? | N2, trang 4 |
+| Công thức Jaccard, Levenshtein, điểm kết hợp `mixed` | N3, trang 5 |
+| CPG là gì, khác AST, CFG, PDG ở đâu? | N4, trang 6 |
+| Joern xuất gì, đồ thị bị cắt ở 40 nút 80 cạnh có làm mất thông tin không? | N5, trang 7 |
+| Vì sao đổi GPT-4 sang Qwen3-Coder, điểm $p$ lấy từ logit thế nào? | N6, trang 8 |
+| Cặp đối lập dựng và duyệt thế nào, cặp ReVeal có phải bản vá thật không? | N7, trang 10 |
+| Vì sao không dùng F1, AUROC, AP, MCC tính thế nào, mức ngẫu nhiên là bao nhiêu? | N8, trang 12 |
+| Bootstrap ghép cặp theo nhóm là gì, vì sao lấy theo commit và tệp? | N9, trang 13 |
+| 26 chỉ số tĩnh gồm những gì, vì sao lấy $\ln(1+n)$? | N10, trang 14 |
+| Năm mô hình nền là gì, vì sao cần chúng khi đã có LLM? | N11, trang 15 |
+| Cổng kết hợp `p_gate` chọn thế nào, độ chắc chắn và độ bất đồng là gì? | N12, trang 16 |
+| Hồi quy logistic, sigmoid, ngưỡng $\tau$ | N13, trang 17 |
+| Vì sao phạt L2 mà không phải L1, chọn $C$ thế nào, tối ưu bằng thuật toán gì? | N14, trang 18 |
+| Vì sao độ nhạy tính trên log-odds, vì sao phải đưa thành biến riêng? | N15, trang 19 |
+| Biến tương tác là gì, vì sao chuẩn hóa hai lần, vì sao chỉ 102 tích? | N16, trang 20 |
+| Stacking, out-of-fold, vì sao LAVE học trên validation, khóa mô hình gồm những gì? | N17, trang 21 |
+| Vì sao chọn In-context Learning thay vì fine-tuning hay các hướng khác? | N0, trang 2 |
+| Logit, logprob, điểm $p$ và log-odds khác nhau thế nào? | N6b, trang 9 |
+| Key difference của cặp đối lập được sinh thế nào? | N7b, trang 11 |

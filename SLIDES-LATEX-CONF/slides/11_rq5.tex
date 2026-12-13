@@ -1,0 +1,22 @@
+% !TeX root = ../main.tex
+% RQ5: khối demo của B3 và kết quả so với B2
+\begin{frame}[t]{RQ5: cặp ví dụ đối lập không hơn một ví dụ}
+\begin{center}
+  \includegraphics[width=0.94\textwidth,height=0.36\textheight,keepaspectratio]{grace_b3_demo.pdf}\\[2pt]
+  % {\small\color{titlegray} Pool đã duyệt: 84 cặp Devign, 201 cặp ReVeal\src{13}}
+\end{center}
+
+\vspace{0.4em}
+\begin{center}
+{\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}lcc@{}}
+  \toprule
+  \texttt{B3} $-$ \texttt{B2} & $\Delta$AUROC & $\Delta$MCC \\
+  \midrule
+  Devign & $-0{,}0023$ \textcolor{uetblue}{(loại trừ)} & \textbf{\color{darkred}$-0{,}0546$} (bất lợi) \\
+  ReVeal & $+0{,}0274$ \textcolor{titlegray}{(chưa đủ)} & $+0{,}0207$ \textcolor{titlegray}{(chưa đủ)} \\
+  \bottomrule
+\end{tabular}}\\[3pt]
+% {\scriptsize\color{titlegray} Nguồn\src{18}}
+\end{center}
+\end{frame}

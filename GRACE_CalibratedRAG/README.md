@@ -305,9 +305,31 @@ Tiến độ được cập nhật ngay sau mỗi giai đoạn hoàn tất. Tr�
   - **Devign Test (`N = 2.732`):** `P0-df` đạt `AUROC = 0,5714`, `AP = 0,5051`, `MCC = 0,1110`, `F1 = 0,5542` ($\tau^* = 0{,}01$), vượt có ý nghĩa thống kê về AUROC so với `B2` (`+0,0409`, `95% CI [+0,0079; +0,0778]`), `B0` (`+0,0309`), `B2-nocpg` (`+0,0383`), `B1` (`+0,0379`) và `B3` (`+0,0363`); `P0-df-flip` tụt xuống `0,4759`.
   - **ReVeal Test (`N = 2.274`):** `P0-df` đạt `AUROC = 0,6351`, `AP = 0,1594`, `MCC = 0,1407`, `F1 = 0,2377` ($\tau^* = 0{,}25$), vượt có ý nghĩa thống kê trên cả `AUROC`, `AP` và `MCC` so với `B2` (`+0,0689` AUROC, `+0,0373` AP, `+0,0763` MCC) và `B2-nocpg` (`+0,0691` AUROC, `+0,0327` AP, `+0,0916` MCC), đồng thời vượt `B0` (`+0,0611` AUROC, `+0,0334` AP), `B1` và `B3`; `P0-df-flip` tụt xuống `0,5819`.
 
-### Bước 8 (Chuyển hướng nghiên cứu) — Contrastive Clean-Pair Demo-First (`Clean-B3-df`)
+### Bước 8 — Chuyển hướng nghiên cứu: Similarity-Gated Clean Contrastive Demo-First (`Clean-B3-df`)
 - **Động cơ chuyển hướng:** Nhánh thẻ quy tắc trừu tượng (`P1-rule`, `P2-rule-diff`) thất bại trên Devign do độ chính xác truy xuất CWE Top-1 còn thấp (`23,38%`) và mất ngữ cảnh mã nguồn cụ thể; trong khi `P0-df` thắng rõ ràng nhưng chỉ là đảo vị trí 1-shot demo và bỏ CPG.
-- **Hướng cải tiến mới (`clean_contrastive_df/`):** Kết hợp kho cặp lỗi–vá sạch đã kiểm định Zero-Defect (`325` cặp Devign + `162` cặp ReVeal từ Bước 1) cùng bố cục `Demo-First` không CPG (`Clean-B3-df`), đối chứng 3 biến thể trên tập Pilot (`500` Devign + `500` ReVeal): `CB-df` (cặp before/after sạch + tóm tắt lỗi), `CB-df-diff` (before + diff sửa lỗi + tóm tắt lỗi), và `CB-df-gated` (chỉ chèn cặp đối lập sạch khi vượt ngưỡng tương đồng, ngược lại dùng `P0-df`).
+- **Trạng thái: đã hoàn tất vòng Pilot 3/3 phiên (`CB-df`, `CB-df-diff`, `CB-df-gated`) trong `clean_contrastive_df/`.** Toàn bộ kết quả đã được tải về `clean_contrastive_df/results/` và đánh giá tại `clean_contrastive_df/output/cb_pilot_evaluation.json` trên cùng tập Pilot `500` Devign + `500` ReVeal (`pilot_manifest.json`):
+  - `CB-df` (cặp `before + after` sạch + `verified_fix_summary`, không gate): Devign `AUROC = 0,5319` (`AP = 0,4590`, `MCC = 0,0705`), ReVeal `AUROC = 0,5554` (`AP = 0,2030`, `MCC = 0,1576`).
+  - `CB-df-diff` (`before + unified_diff + verified_fix_summary`, không gate): Devign `AUROC = 0,5174` (`AP = 0,4526`, `MCC = 0,0724`), ReVeal `AUROC = 0,5867` (`AP = 0,2369`, `MCC = 0,2014`).
+  - **`CB-df-gated` (Similarity-Gated Clean Contrastive Demo-First, `cos >= 0,25` dùng `CB-df-diff`, ngược lại fallback `P0-df`; kích hoạt cặp sạch trên `209/500` Devign và `143/500` ReVeal):**
+    - **Devign Pilot:** `AUROC = 0,5817`, `AP = 0,5018`, `MCC = 0,1771`, `F1 = 0,5248` (vượt `P0-df` trên cả 4 chỉ số: `0,5813` / `0,4990` / `0,1504` / `0,4951`, và vượt xa `B2`: `0,5094` / `0,4565` / `0,0337` / `0,5175`).
+    - **ReVeal Pilot:** `AUROC = 0,7141`, `AP = 0,3260`, `MCC = 0,3238`, `F1 = 0,3929` (vượt trội `P0-df`: `0,6743` / `0,1819` / `0,2527` / `0,3288` và `B2`: `0,5613` / `0,1340` / `0,0944` / `0,2059`).
+- **Bước kế tiếp dự kiến:** Đưa cấu hình **`CB-df-gated`** lên **Full Validation** (`2.732` Devign + `2.273` ReVeal) để khóa ngưỡng $\tau^*$ và chạy **Full Test** đối chứng trực tiếp với `P0-df` và `B2`.
+
+### Bước 9 — Full Validation & Full Test cho `CB-df-gated` (`clean_contrastive_df/full_validation` & `full_test`)
+- **Trạng thái: hoàn tất 2/2 phiên Full Validation và 2/2 phiên Full Test trên Kaggle**, đánh giá bằng `clean_contrastive_df/scripts/evaluate_cb_full_val.py` và `clean_contrastive_df/scripts/evaluate_cb_full_test.py` (5.000 lượt paired group-bootstrap, seed `20261117`).
+- **Full Validation & khóa ngưỡng (`clean_contrastive_df/full_validation/output/cb_full_val_evaluation.json`, `thresholds_cb.json`):**
+  - **Devign Val (`N = 2.732`, cổng mở `983` mẫu):** `CB-df-gated` đạt `AUROC = 0,5977` (`+0,0084` so với `P0-df`), `AP = 0,5060` (`+0,0152`), `val_max_mcc = 0,1352` (`+0,0201`), khóa ngưỡng $\tau^* = 0{,}04$.
+  - **ReVeal Val (`N = 2.273`, cổng mở `543` mẫu):** `CB-df-gated` đạt `AUROC = 0,6379` (`+0,0225` so với `P0-df`), `AP = 0,1885` (`+0,0478`), `val_max_mcc = 0,1673` (`+0,0401`), khóa ngưỡng $\tau^* = 0{,}37$.
+- **Full Test đối chứng (`clean_contrastive_df/full_test/output/cb_full_test_evaluation.json`):**
+  - **Devign Test (`N = 2.732`, `1.255` mẫu dương, cổng mở `941` theo cosine / `910` mẫu khác `demo_ids` với `P0-df`):**
+    - `CB-df-gated` đạt `AUROC = 0,5704`, `AP = 0,5207`, `MCC = 0,0860`, `F1 = 0,5178` ($\tau^* = 0{,}04$).
+    - So với `B2`: vượt có ý nghĩa thống kê cả `AUROC` (`+0,0399`, `95% CI [+0,0104; +0,0707]`) và `AP` (`+0,0351`, `95% CI [+0,0054; +0,0642]`).
+    - So với `P0-df` (`AUROC = 0,5714`, `AP = 0,5051`): `AUROC` tương đương (`-0,0011`, `95% CI [-0,0173; +0,0146]`), `AP` nhỉnh hơn (`+0,0156`, `95% CI [-0,0048; +0,0338]`).
+  - **ReVeal Test (`N = 2.274`, `230` mẫu dương, cổng mở `538` theo cosine / `529` mẫu khác `demo_ids` với `P0-df`):**
+    - `CB-df-gated` đạt `AUROC = 0,6611`, `AP = 0,1990`, `MCC = 0,1610`, `F1 = 0,2556` ($\tau^* = 0{,}37$).
+    - **Vượt có ý nghĩa thống kê chính `P0-df`** về cả `AUROC` (`+0,0260`, `95% CI [+0,0052; +0,0482]`) lẫn `AP` (`+0,0396`, `95% CI [+0,0123; +0,0675]`).
+    - **Vượt có ý nghĩa thống kê `B2` trên cả 4 chỉ số:** `AUROC` `+0,0950` (`[+0,0576; +0,1340]`), `AP` `+0,0769` (`[+0,0453; +0,1086]`), `MCC` `+0,0965` (`[+0,0367; +0,1578]`), `F1` `+0,0551` (`[+0,0087; +0,1003]`).
+    - Trên nhóm cổng mở (`n = 529`, `54` mẫu dương), `AUROC` tăng từ `0,5390` (`P0-df`) lên `0,6729` (`CB-df-gated`) và `AP` tăng hơn gấp đôi từ `0,1448` lên `0,3133` (trong khi nhóm fallback `n = 1.745` giữ nguyên `AUROC` `0,6626` so với `0,6621`).
 
 
 

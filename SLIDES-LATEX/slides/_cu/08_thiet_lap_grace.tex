@@ -1,0 +1,42 @@
+% !TeX root = ../main.tex
+% ---------- Bản đồ tiến độ: chặng 2 ----------
+\begin{frame}[t]{Phần 02: Tái lập và chẩn đoán (GRACE)}
+\vspace{1.4cm}
+\begin{center}
+  \roadmap{2}
+\end{center}
+\end{frame}
+
+% ---------- Thiết lập tái lập ----------
+\begin{frame}[t]{Tái lập GRACE trên Qwen3-Coder}
+\begin{center}
+  \includegraphics[width=0.94\textwidth,height=0.4\textheight,keepaspectratio]{grace_arm_prompt.pdf}
+\end{center}
+
+\vspace{0.2em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.30\textwidth}
+    {\bfseries\color{uetblue} Dữ liệu đã làm sạch}\\[3pt]
+    Devign: 21.691 train, 2.732 test\\
+    ReVeal: 17.636 train, 2.274 test\src{5, 6, 13}
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{1.7cm}
+  \end{column}
+  \begin{column}{0.30\textwidth}
+    {\bfseries\color{uetblue} LLM mã nguồn mở}\\[3pt]
+    Qwen3-Coder-30B-A3B\src{7}\\
+    Điểm liên tục $p = \sigma(z_1 - z_0)$\\
+    {\scriptsize $z_0, z_1$: logit của đáp án 0 và 1}
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{1.7cm}
+  \end{column}
+  \begin{column}{0.30\textwidth}
+    {\bfseries\color{uetblue} 15 arm (cấu hình prompt)}\\[3pt]
+    \texttt{B0}: chỉ mã \quad \texttt{B1}: + CPG\\
+    \texttt{B2}: + 1 ví dụ (GRACE)\\
+    \texttt{B3}: + cặp đối lập\src{14}
+  \end{column}
+\end{columns}
+\end{frame}

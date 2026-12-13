@@ -1,0 +1,34 @@
+% !TeX root = ../main.tex
+% N10: 26 chỉ số tĩnh của SRC-34 (Bảng 4.2 của khóa luận)
+\begin{frame}[t,label=nen_n10]{N10: 26 chỉ số tĩnh, đếm trực tiếp trên mã}
+\vspace{0.3em}
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{7.4cm}l@{}}
+  \toprule
+  Loại & Số & Các chỉ số & Giá trị \\
+  \midrule
+  Kích thước & 3 & số byte, số dòng, số token & $\ln(1+n)$ \\
+  Cú pháp & 17 & \texttt{if}, \texttt{else}, \texttt{for}, \texttt{while}, \texttt{switch}, \texttt{case}, \texttt{return}, \texttt{goto}, \texttt{break}, \texttt{sizeof}, \texttt{NULL}, dấu sao, \texttt{->}, ngoặc vuông, nhóm so sánh, logic, số học & số đếm \\
+  Thao tác nhạy cảm & 6 & cấp phát, giải phóng, sao chép, đọc đầu vào, xử lý lỗi, \texttt{assert} & số đếm \\
+  \bottomrule
+\end{tabular}}\\[3pt]
+{\scriptsize\color{titlegray} Nguồn\src{13}}
+\end{center}
+
+\vspace{0.2em}
+{\footnotesize
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    {\small\bfseries\color{uetblue} Vì sao $\ln(1+n)$}\\[2pt]
+    Nén hàm rất dài để không lấn át các hàm khác, vẫn xác định khi $n = 0$
+  \end{column}
+  \begin{column}{0.04\textwidth}
+    \centering\dashsep{1.3cm}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\small\bfseries\color{uetblue} Vai trò trong LAVE}\\[2pt]
+    Tự thân là tín hiệu yếu, chủ yếu cho biết \textbf{loại hàm} để ghép với độ nhạy qua tích tương tác
+  \end{column}
+\end{columns}}
+\end{frame}

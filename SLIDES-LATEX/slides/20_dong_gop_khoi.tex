@@ -1,0 +1,39 @@
+% !TeX root = ../main.tex
+% Chuỗi PQVE -> LAVE-47 -> LAVE: mỗi bước thêm đúng một khối đầu vào, hiệu số kèm CI 95%
+% Ô hiệu số: xanh lá = CI trên 0, xanh dương = loại trừ lợi ích từ delta, xám = chưa đủ bằng chứng
+\newcommand{\dgG}[2]{\ci{\textbf{\color{darkgreen}#1}}{#2}}
+\newcommand{\dgB}[2]{\ci{\textbf{\color{uetblue}#1}}{#2}}
+\newcommand{\dgX}[2]{\ci{\textcolor{titlegray}{#1}}{#2}}
+\begin{frame}[t]{Đóng góp của các khối đầu vào}
+\vspace{-0.3em}
+\begin{center}
+\begin{tikzpicture}[
+    m/.style={rounded corners=3pt, draw=uetblue, fill=lightblue, align=center, text width=1.9cm, minimum height=0.75cm, font=\footnotesize},
+    arr/.style={-{Stealth[length=1.6mm]}, thick, accent}]
+  \node[m] (p) at (0,0) {\textbf{PQVE}\\34 biến mã};
+  \node[m] (l47) at (5.6,0) {\textbf{LAVE-47}\\47 biến};
+  \node[m, fill=uetblue, text=white] (l) at (11.2,0) {\textbf{LAVE}\\149 biến};
+  \draw[arr] (p) -- node[above, font=\footnotesize, text=black] {+ 10 điểm, 3 độ nhạy} (l47);
+  \draw[arr] (l47) -- node[above, font=\footnotesize, text=black] {+ 102 tích tương tác} (l);
+\end{tikzpicture}
+\end{center}
+
+\vspace{-0.6em}
+\begin{center}
+{\small\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{9pt}%
+\begin{tabular}{@{}llccc@{}}
+  \toprule
+  Khối thêm vào & & $\Delta$AUROC & $\Delta$MCC & $\Delta$AP \\
+  \midrule
+  Điểm và độ nhạy & Devign & \dgG{$+0{,}0147$}{[$+0{,}0062$; $+0{,}0230$]} & \dgG{$+0{,}0477$}{[$+0{,}0203$; $+0{,}0741$]} & \dgG{$+0{,}0187$}{[$+0{,}0086$; $+0{,}0287$]} \\
+  (LAVE-47 $-$ PQVE) & ReVeal & \dgX{$+0{,}0097$}{[$-0{,}0018$; $+0{,}0214$]} & \dgX{$+0{,}0274$}{[$-0{,}0061$; $+0{,}0603$]} & \dgG{$+0{,}0501$}{[$+0{,}0324$; $+0{,}0692$]} \\
+  \midrule
+  Tích tương tác & Devign & \dgB{$+0{,}0083$}{[$-0{,}0022$; $+0{,}0186$]} & \dgX{$+0{,}0136$}{[$-0{,}0163$; $+0{,}0428$]} & \dgX{$-0{,}0038$}{[$-0{,}0192$; $+0{,}0117$]} \\
+  (LAVE $-$ LAVE-47) & ReVeal & \dgX{$+0{,}0171$}{[$-0{,}0034$; $+0{,}0375$]} & \dgX{$+0{,}0426$}{[$-0{,}0008$; $+0{,}0867$]} & \dgG{$+0{,}0794$}{[$+0{,}0390$; $+0{,}1142$]} \\
+  \bottomrule
+\end{tabular}}\\[2pt]
+{\scriptsize\color{titlegray} xanh lá: CI trên 0 \quad xanh dương: loại trừ lợi ích từ $\delta$ \quad xám: chưa đủ bằng chứng\src{19}}
+\end{center}
+\vspace{-0.3em}
+\takeaway{Devign: cải thiện chủ yếu từ điểm và độ nhạy LLM \quad ReVeal: hai khối cùng đóng góp}
+\end{frame}

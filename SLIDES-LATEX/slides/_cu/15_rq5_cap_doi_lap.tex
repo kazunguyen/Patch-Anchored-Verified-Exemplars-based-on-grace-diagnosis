@@ -1,0 +1,26 @@
+% !TeX root = ../main.tex
+% RQ5: hình cặp đối lập ở trên, hai nửa chia nét đứt ở dưới
+\begin{frame}[t]{RQ5: cặp ví dụ đối lập (\texttt{B3})}
+\begin{center}
+  \includegraphics[width=0.94\textwidth,height=0.3\textheight,keepaspectratio]{grace_b3_demo.pdf}
+\end{center}
+
+\vspace{0.3em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.46\textwidth}
+    {\bfseries\color{uetblue} So với \texttt{B2} (1 ví dụ truy xuất)}\\[4pt]
+    Pool duyệt 2 lượt: \textbf{84} cặp (D), \textbf{201} cặp (R)\src{13}\\[3pt]
+    Devign: AUROC $-0{,}0023$ (loại trừ), \textbf{MCC $-0{,}0546$}\\[3pt]
+    ReVeal: AUROC $+0{,}0274$, chưa đủ bằng chứng\src{18}
+  \end{column}
+  \begin{column}{0.05\textwidth}
+    \centering\dashsep{2.2cm}
+  \end{column}
+  \begin{column}{0.46\textwidth}
+    {\bfseries\color{uetblue} Tách nguồn tác động}\\[4pt]
+    Tỷ lệ hàm đổi dự đoán:\\[3pt]
+    \texttt{B3-flip} (đảo nhãn) $\approx$ \texttt{B3-swap} (đổi thứ tự)\\[3pt]
+    \textbf{10,8\%} và \textbf{10,9\%} (D), \textbf{15,5\%} và \textbf{14,6\%} (R)\src{13, 18}
+  \end{column}
+\end{columns}
+\end{frame}

@@ -1,0 +1,38 @@
+% !TeX root = ../main.tex
+% ---------- Bản đồ tiến độ: chặng 3 ----------
+\begin{frame}[t]{Phần 03: Phương pháp đề xuất (LAVE)}
+\vspace{1.4cm}
+\begin{center}
+  \roadmap{3}
+\end{center}
+\end{frame}
+
+% ---------- Từ quan sát đảo nhãn đến ý tưởng ----------
+\begin{frame}[t]{Từ quan sát đến ý tưởng LAVE}
+\vspace{0.8em}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \matrix (m) [anchor=north west, row sep=0.3cm] at (0,1.7) {
+    \node (o1) [anchor=west, text width=4.4cm, align=left, font=\footnotesize] {\textcolor{darkred}{\xmark} Đồ thị, ví dụ: \textbf{không} tăng xếp hạng\src{14}}; \\
+    \node (o2) [anchor=west, text width=4.4cm, align=left, font=\footnotesize] {\textcolor{accent}{\bfseries $\rightleftarrows$} Đảo nhãn: \textbf{20,28\%} (D), \textbf{10,69\%} (R) đổi dự đoán\src{14}}; \\
+    \node (o3) [anchor=west, text width=4.4cm, align=left, font=\footnotesize] {\textcolor{uetblue}{$\checkmark$} Đặc trưng mã nguồn giúp dự đoán lỗ hổng nhưng phụ thuộc vào phân phối của tập train\src{17}}; \\
+  };
+  \node[draw=accent, line width=1pt, rounded corners=4pt, text width=2.6cm, align=center, inner sep=6pt] (q) at (6.4,-0.2)
+    {\textbf{RQ6}\\[2pt] Mức thay đổi điểm có \textbf{dự đoán} được lỗ hổng?};
+  % Ba quan sát gộp vào một trục đứng tại x = 4,8 rồi đi thẳng vào RQ6
+  \foreach \i in {1,2,3} { \draw[uetblue!70, thick] (o\i.east) -| (4.8,-0.2); }
+  \draw[flow] (4.8,-0.2) -- (q.west);
+  \node[anchor=west, text width=4.6cm, align=left] (l) at (8.6,-0.2) {%
+    {\large\bfseries\color{uetblue} LAVE - LLM-Augmented Vulnerability Evaluator}\\[4pt]
+    LLM như \textbf{thiết bị đo}, mỗi arm là một cách đặt\\[3pt]
+    Dùng cả \textbf{điểm} lẫn \textbf{mức thay đổi điểm}\\[3pt]
+    Gộp với \textbf{đặc trưng mã}, meta-learner theo stacking\src{9}};
+  \draw[flow] (q.east) -- (l.west);
+\end{tikzpicture}
+\end{center}
+
+\vspace{1.0em}
+\begin{center}
+  {\color{titlegray} Bỏ phần tín hiệu LLM, chỉ giữ đặc trưng mã: mô hình đối chứng \textbf{PQVE (Post-Query Vulnerability Evaluator)}}
+\end{center}
+\end{frame}

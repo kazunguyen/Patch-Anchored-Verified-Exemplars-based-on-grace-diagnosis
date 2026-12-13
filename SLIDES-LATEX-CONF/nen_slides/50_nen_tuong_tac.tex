@@ -1,0 +1,40 @@
+% !TeX root = ../main.tex
+% N16: biến tương tác, vì sao căn giữa và chuẩn hóa hai lần, vì sao chỉ 102 tích (Mục 2.3.3, 4.4.2 của khóa luận)
+\begin{frame}[t,label=nen_n16]{N16: biến tương tác}
+\vspace{0.1em}
+\[
+  z = b + w_1 x_1 + w_2 x_2 + \textcolor{accent}{w_{12}\, x_1 x_2}
+  \qquad\Longrightarrow\qquad
+  \frac{\partial z}{\partial x_1} = w_1 + \textcolor{accent}{w_{12}\, x_2}
+\]
+\begin{center}
+  {\footnotesize\color{titlegray} Tác động của $x_1$ đổi theo $x_2$, mô hình vẫn tuyến tính theo trọng số\src{40}}
+\end{center}
+
+{\footnotesize
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.31\textwidth}
+    {\small\bfseries\color{uetblue} Trong LAVE}\\[2pt]
+    $x_1$: độ nhạy $q_k$, $x_2$: đặc trưng mã $h_j$\\[1pt]
+    $34 \times 3 = \mathbf{102}$ tích
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{2.0cm}
+  \end{column}
+  \begin{column}{0.31\textwidth}
+    {\small\bfseries\color{uetblue} Chuẩn hóa hai lần}\\[2pt]
+    Trước khi nhân: giảm tương quan giữa tích và biến gốc\src{40}\\[1pt]
+    Sau khi nhân: để phạt L2 tác động đều
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{2.0cm}
+  \end{column}
+  \begin{column}{0.31\textwidth}
+    {\small\bfseries\color{uetblue} Không nhân cả 10 điểm}\\[2pt]
+    $13 \times 34 = 442$ tích, quá nhiều so với 2.300 đến 2.700 hàm validation
+  \end{column}
+\end{columns}}
+
+\vspace{0.6em}
+\takeaway{Cùng một mức đổi điểm khi đảo nhãn có thể đáng tin hơn ở hàm mà bộ phân loại trên mã còn phân vân}
+\end{frame}

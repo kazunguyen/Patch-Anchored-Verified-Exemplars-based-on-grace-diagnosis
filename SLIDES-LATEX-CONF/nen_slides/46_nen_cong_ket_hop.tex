@@ -1,0 +1,40 @@
+% !TeX root = ../main.tex
+% N12: cổng kết hợp p_gate, độ chắc chắn và độ bất đồng (Mục 4.4.1 của khóa luận)
+\begin{frame}[t,label=nen_n12]{N12: cổng kết hợp \texttt{p\_gate}}
+\vspace{0.2em}
+\begin{center}
+\begin{tikzpicture}[
+    o/.style={rounded corners=3pt, draw=gray!60, fill=softgray, align=center, text width=4.2cm, minimum height=0.55cm, font=\footnotesize},
+    s/.style={rounded corners=4pt, draw=uetblue, fill=lightblue, align=center, text width=3.3cm, minimum height=1.25cm, font=\footnotesize}]
+  \node[font=\scriptsize, text=titlegray] at (0,1.5) {6 phương án};
+  \node[o] (o1) at (0,0.7) {4 mô hình nền dùng riêng};
+  \node[o] (o2) at (0,0) {LR gộp biến 3, 4};
+  \node[o] (o3) at (0,-0.7) {LR gộp biến 1, 3, 4, 5};
+  \node[s] (cv) at (5.0,0) {Kiểm tra chéo theo nhóm trên \textbf{train}, chọn MCC cao nhất};
+  \node[s, draw=accent, fill=white, line width=1pt, text width=3.6cm] (g) at (9.5,0) {$p_{\text{gate}}$\\[1pt] Devign: LR gộp 1, 3, 4, 5\\ ReVeal: mô hình TF-IDF};
+  \foreach \n in {o1,o2,o3} { \draw[flow] (\n.east) -- (cv.west); }
+  \draw[flow] (cv.east) -- (g.west);
+\end{tikzpicture}\\[1pt]
+{\scriptsize\color{titlegray} Nguồn\src{13}}
+\end{center}
+
+\vspace{0.1em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \centering
+    {\bfseries\color{uetblue} Độ chắc chắn}\quad $|p_{\text{gate}} - 0{,}5|$\\[2pt]
+    {\footnotesize cổng tự tin đến đâu}
+  \end{column}
+  \begin{column}{0.04\textwidth}
+    \centering\dashsep{1.0cm}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \centering
+    {\bfseries\color{uetblue} Độ bất đồng}\quad $|p_{\text{mlp}} - p_{\text{lexical}}|$\\[2pt]
+    {\footnotesize góc nhìn ngữ nghĩa và từ vựng lệch nhau đến đâu}
+  \end{column}
+\end{columns}
+
+\vspace{0.5em}
+\takeaway{LAVE nhận cả cổng lẫn 5 mô hình nền, để tự học lại trọng số trên validation}
+\end{frame}

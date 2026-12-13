@@ -1,0 +1,54 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Bản kiểu hội nghị (CVPR): 20 trang, kết thúc ở trang Cảm ơn. Slide phụ và nguồn trích dẫn nằm trong nen.tex
+\input{preamble}
+\graphicspath{{assets/}{../REPORT-LATEX/images/}{../REPORT-LATEX/}}
+
+% Trang mục lục đầu mỗi phần: phần được tô màu, các phần còn lại mờ đi (dùng \roadmap trong preamble)
+\newcommand{\partmap}[1]{%
+  \begin{frame}[t]{Nội dung trình bày}
+    \vspace{1.4cm}
+    \begin{center}
+      \roadmap{#1}
+    \end{center}
+  \end{frame}}
+
+\begin{document}
+
+\input{slides/01_title}                 % Tên đề tài cỡ lớn
+\input{slides/01b_teaser}               % Teaser: hai đóng góp trên một trang
+
+% ==================== ĐẶT VẤN ĐỀ ====================
+\section{Đặt vấn đề}
+\input{slides/02_bai_toan}              % Bài toán, ICL, GRACE và F1 công bố
+\input{slides/04_van_de}                % Khoảng trống của bài báo gốc -> RQ1-RQ6
+
+% ==================== TÁI LẬP VÀ CHẨN ĐOÁN ====================
+\section{Tái lập và chẩn đoán}
+\input{slides/06_tai_lap}               % Qwen3-Coder, 15 cấu hình prompt, điểm từ logit
+\input{slides/07_cach_doc}              % Hiệu số ghép cặp, CI 95%, biên delta, bốn mức đọc
+\input{slides/08_rq1_rq3}               % Đồ thị và ví dụ không làm xếp hạng tốt hơn
+\input{slides/09_rq4}                   % Ví dụ chỉ dịch chuyển điểm
+\input{slides/10_rq2}                   % LLM phản ứng mạnh với nhãn của ví dụ
+\input{slides/11_rq5}                   % Cặp ví dụ đối lập không hơn một ví dụ
+\input{slides/12_suplr}                 % Bộ phân loại trên mã phụ thuộc trùng lặp commit
+
+% ==================== PHƯƠNG PHÁP LAVE ====================
+\section{Phương pháp đề xuất}
+\input{slides/14_grace_vs_lave}         % Khác biệt của LAVE so với GRACE
+\input{slides/15_kien_truc}             % Kiến trúc 149 biến
+\input{slides/16_do_nhay}               % Nhánh GRACE và tích tương tác
+\input{slides/17_vi_du}                 % Một hàm cụ thể qua LAVE
+
+% ==================== ĐÁNH GIÁ ====================
+\section{Đánh giá}
+\input{slides/18_ket_qua}               % Bảng kết quả chính, dòng LAVE - PQVE
+\input{slides/20_dong_gop_khoi}         % Ablation: thêm từng khối, bỏ từng tín hiệu
+
+% ==================== KẾT LUẬN ====================
+\section{Kết luận}
+\input{slides/22_ket_luan}              % Trả lời RQ1-RQ6
+\input{slides/23_han_che_huong}         % Hạn chế và hướng phát triển
+\input{slides/24_cam_on}                % Cảm ơn Hội đồng
+
+\end{document}

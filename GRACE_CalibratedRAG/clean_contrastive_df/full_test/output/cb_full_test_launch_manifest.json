@@ -1,0 +1,26 @@
+{
+  "launched_sessions": [
+    {
+      "arm": "CB-df-gated",
+      "dataset": "devign",
+      "account": "huuhieu",
+      "owner": "huuhieu3333",
+      "dataset_ref": "huuhieu3333/grace-calrag-cb-df-gated-test-devign-inputs",
+      "kernel_ref": "huuhieu3333/grace-calrag-cb-df-gated-test-devign",
+      "initial_status": "huuhieu3333/grace-calrag-cb-df-gated-test-devign has status \"KernelWorkerStatus.RUNNING\"",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\clean_contrastive_df\\full_test\\kaggle\\CB-df-gated\\devign\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\clean_contrastive_df\\full_test\\kaggle\\CB-df-gated\\devign\\kernel"
+    },
+    {
+      "arm": "CB-df-gated",
+      "dataset": "reveal",
+      "account": "quang",
+      "owner": "quangdung1111",
+      "dataset_ref": "quangdung1111/grace-calrag-cb-df-gated-test-reveal-inputs",
+      "kernel_ref": "quangdung1111/grace-calrag-cb-df-gated-test-reveal",
+      "initial_status": "RUNNING",
+      "dataset_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\clean_contrastive_df\\full_test\\kaggle\\CB-df-gated\\reveal\\dataset",
+      "kernel_dir": "C:\\MY-FILES\\LAB-THAY-THO\\Graduation-Project\\GRACE_CalibratedRAG\\clean_contrastive_df\\full_test\\kaggle\\CB-df-gated\\reveal\\kernel"
+    }
+  ]
+}

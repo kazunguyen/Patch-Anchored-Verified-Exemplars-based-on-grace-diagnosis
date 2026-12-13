@@ -1,0 +1,15 @@
+{
+  "arm": "CB-df-gated",
+  "bundle_manifest_sha256": "6248ae363572c11d47d597e6787264404e26d15b4d12a5990d65a4ec61b8a1fd",
+  "count": 500,
+  "dataset": "devign",
+  "model_sha256": "f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335",
+  "prompt_set_sha256": "5e9832b9463dd74f12fedb6f8220b591c7e21b30e483db66b79c8342ec1272ce",
+  "records_sha256": "14d94a389d21fae1ccabde5402fb2657bf50280868e4bf637cce99172e99a13e",
+  "runtime_contract_sha256": "4c9c3bcff5e9fd32532d7edf85df7a961e45ec9c64bee3df8833d986a2eb276e",
+  "scoring_policy": "unconstrained_first_token_logits_v1",
+  "seed": 42,
+  "split": "pilot",
+  "threshold_lock_sha256": null,
+  "tokenizer_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120"
+}

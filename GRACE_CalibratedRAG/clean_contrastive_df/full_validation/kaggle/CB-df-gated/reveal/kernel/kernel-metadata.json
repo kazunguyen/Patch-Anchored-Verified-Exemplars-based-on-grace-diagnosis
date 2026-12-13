@@ -1,0 +1,18 @@
+{
+  "code_file": "02_validation.ipynb",
+  "competition_sources": [],
+  "dataset_sources": [
+    "duchuynguyen1802/grace-calrag-cb-df-gated-val-reveal-inputs"
+  ],
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "id": "duchuynguyen1802/grace-calrag-cb-df-gated-val-reveal",
+  "is_private": "true",
+  "kernel_sources": [
+    "quangdung1111/qwen3coder30b-prepare-notebook"
+  ],
+  "kernel_type": "notebook",
+  "language": "python",
+  "model_sources": [],
+  "title": "grace-calrag-cb-df-gated-val-reveal"
+}

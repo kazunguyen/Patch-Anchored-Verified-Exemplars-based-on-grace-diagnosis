@@ -1,0 +1,21 @@
+% !TeX root = ../main.tex
+% RQ2: tách mã và nhãn của ví dụ, một bảng ngắn và một dòng kết luận
+\begin{frame}[t]{RQ2: tác động đi qua nhãn, không qua mã}
+\vspace{1.0em}
+\begin{center}
+{\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lcc@{}}
+  \toprule
+  So sánh ($\Delta$AUROC) & Devign & ReVeal \\
+  \midrule
+  Chỉ mã của ví dụ (\texttt{B2-nolabel $-$ B1}) & $-0{,}0066$ & $-0{,}0120$ \\
+  Chỉ nhãn của ví dụ (\texttt{B2-labelonly $-$ B1}) & $+0{,}0128^{*}$ & $+0{,}0165^{*}$ \\
+  Bỏ mã khỏi GRACE (\texttt{B2-labelonly $-$ B2}) & $+0{,}0158$ & $\mathbf{+0{,}0344}$ \\
+  \bottomrule
+\end{tabular}}\\[4pt]
+{\scriptsize\color{titlegray} $^{*}$CI 95\% nằm trên 0 nhưng chưa tới $\delta = 0{,}02$. Dòng đầu loại trừ lợi ích\src{14}}
+\end{center}
+
+\vspace{1.2em}
+\takeaway{Mã của ví dụ không giúp xếp hạng. Trên ReVeal, \textbf{bỏ mã} của ví dụ còn tốt hơn GRACE đầy đủ}
+\end{frame}

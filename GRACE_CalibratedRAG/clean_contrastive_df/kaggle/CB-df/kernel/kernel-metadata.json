@@ -1,0 +1,18 @@
+{
+  "code_file": "02_pilot.ipynb",
+  "competition_sources": [],
+  "dataset_sources": [
+    "quangdung1111/grace-calrag-cb-df-pilot-inputs"
+  ],
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "id": "quangdung1111/grace-calrag-cb-df-pilot",
+  "is_private": "true",
+  "kernel_sources": [
+    "quangdung1111/qwen3coder30b-prepare-notebook"
+  ],
+  "kernel_type": "notebook",
+  "language": "python",
+  "model_sources": [],
+  "title": "grace-calrag-cb-df-pilot"
+}

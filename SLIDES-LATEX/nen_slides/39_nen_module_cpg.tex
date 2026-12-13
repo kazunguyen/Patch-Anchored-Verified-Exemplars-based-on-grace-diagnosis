@@ -1,0 +1,28 @@
+% !TeX root = ../main.tex
+% N5: module trích xuất CPG của GRACE, đầu ra dạng văn bản và giới hạn độ dài (Hình 2.2, Bảng 2.1 của khóa luận)
+\begin{frame}[t,label=nen_n5]{N5: module trích xuất CPG của GRACE}
+\begin{center}
+  \includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{grace_module_cpg.pdf}\\[1pt]
+  {\scriptsize\color{titlegray} Theo mô tả của bài báo\src{1}}
+\end{center}
+
+{\footnotesize
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    {\bfseries\color{uetblue} 12 kiểu cạnh, phần lớn từ ba đồ thị gốc\src{1}}\\[2pt]
+    Cha và con (AST): \texttt{IS\_AST\_PARENT}\\[1pt]
+    Thứ tự thực thi (CFG): \texttt{FLOWS\_TO}\\[1pt]
+    Định nghĩa, dùng biến, điều kiện (PDG): \texttt{DEF}, \texttt{USE}, \texttt{CONTROLS}
+  \end{column}
+  \begin{column}{0.04\textwidth}
+    \centering\dashsep{2.0cm}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\bfseries\color{uetblue} Đưa nguyên văn bản vào prompt}\\[2pt]
+    Danh sách nút và cạnh, không vector hóa\\[1pt]
+    Bài báo: cắt khi prompt vượt 8.192 token\\[1pt]
+    Mã nguồn công bố: giữ 2.000 ký tự đầu\src{2}\\[1pt]
+    Bản tái lập: tối đa \textbf{40 nút}, \textbf{80 cạnh}
+  \end{column}
+\end{columns}}
+\end{frame}

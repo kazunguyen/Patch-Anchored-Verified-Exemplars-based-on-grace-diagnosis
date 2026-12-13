@@ -1,0 +1,42 @@
+% !TeX root = ../main.tex
+% N15: vì sao độ nhạy tính trên thang log-odds và phải đưa vào như biến riêng (Mục 4.4.1 của khóa luận)
+\begin{frame}[t,label=nen_n15]{N15: vì sao đo độ nhạy trên thang log-odds}
+\vspace{0.6em}
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % Thang xác suất [0, 1] dài 11 cm
+  \node[anchor=east, font=\small\bfseries, text=uetblue] at (-0.3,1.2) {Xác suất $p$};
+  \draw[gray!70, thick] (0,1.2) -- (11,1.2);
+  \foreach \t/\lab in {0/0, 0.5/{$0{,}5$}, 1/1} { \draw[gray!70] ({11*\t},1.1) -- ({11*\t},1.3) node[above, font=\scriptsize, text=black] {\lab}; }
+  \pgfmathsetmacro{\pa}{11*0.001}
+  \pgfmathsetmacro{\pb}{11*0.016}
+  \fill[darkred] (\pa,1.2) circle (2.5pt);
+  \fill[accent] (\pb,1.2) circle (2.5pt);
+  \node[anchor=west, font=\footnotesize] at (0.45,0.85) {0,001 và 0,016 gần như trùng nhau};
+  % Thang log-odds [-8, 8] dài 11 cm
+  \node[anchor=east, font=\small\bfseries, text=uetblue] at (-0.3,-0.6) {$\ell(p) = \ln\frac{p}{1-p}$};
+  \draw[gray!70, thick] (0,-0.6) -- (11,-0.6);
+  \foreach \t in {-8, -4, 0, 4, 8} { \draw[gray!70] ({11*(\t+8)/16},-0.7) -- ({11*(\t+8)/16},-0.5) node[above, font=\scriptsize, text=black] {\t}; }
+  \pgfmathsetmacro{\la}{11*(ln(0.001/0.999)+8)/16}
+  \pgfmathsetmacro{\lb}{11*(ln(0.016/0.984)+8)/16}
+  \fill[darkred] (\la,-0.6) circle (2.5pt) node[below=3pt, font=\scriptsize, text=darkred] {$-6{,}91$};
+  \fill[accent] (\lb,-0.6) circle (2.5pt) node[below=3pt, font=\scriptsize, text=accent] {$-4{,}12$};
+  \draw[<->, thick, uetblue] (\la,-1.25) -- node[below, font=\footnotesize, text=uetblue] {cách nhau $\approx 2{,}8$} (\lb,-1.25);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.1em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    {\bfseries\color{uetblue} Chênh lệch ở hai đầu thang}\\[3pt]
+    Xác suất che mất chênh lệch khi LLM rất chắc, log-odds giữ lại, $p$ được chặn trong $[10^{-6},\, 1-10^{-6}]$
+  \end{column}
+  \begin{column}{0.04\textwidth}
+    \centering\dashsep{1.8cm}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\bfseries\color{uetblue} Vì sao cần biến riêng}\\[3pt]
+    Hồi quy logistic chỉ cộng có trọng số, không tự tạo được hiệu $\ell(p_{\texttt{B2}}) - \ell(p_{\texttt{B2-flip}})$ từ hai xác suất\src{13}
+  \end{column}
+\end{columns}
+\end{frame}

@@ -1,0 +1,15 @@
+{
+  "arm": "CB-df-gated",
+  "bundle_manifest_sha256": "c910c307f7d5e2aefff8e07c963f98e4bfae56e2001b914a9f2ff0efe589bc67",
+  "count": 2274,
+  "dataset": "reveal",
+  "model_sha256": "f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335",
+  "prompt_set_sha256": "19bb3b1a92d80f2d07c3054de04c3f7604103967645b78ad1d7e9674025f68d6",
+  "records_sha256": "bf3c05945d09955efdba0ca2a314a81455f80fd2c68ad1b0a3d153e63a691d5e",
+  "runtime_contract_sha256": "4c9c3bcff5e9fd32532d7edf85df7a961e45ec9c64bee3df8833d986a2eb276e",
+  "scoring_policy": "unconstrained_first_token_logits_v1",
+  "seed": 42,
+  "split": "test",
+  "threshold_lock_sha256": "149db3cd1fd510f0481f21aad9cb1bff452ac259b5587d7697cf5d121f1f3b9e",
+  "tokenizer_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120"
+}

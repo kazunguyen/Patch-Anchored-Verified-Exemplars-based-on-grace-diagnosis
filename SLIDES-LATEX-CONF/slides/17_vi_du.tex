@@ -1,0 +1,31 @@
+% !TeX root = ../main.tex
+% Case study: biểu đồ tuần tự luồng hoạt động của LAVE (Hình 4.3 khóa luận), số liệu của một hàm cụ thể ghi cạnh từng bước
+\begin{frame}[t]{Một hàm cụ thể: \texttt{mov\_update\_dts\_shift}}
+\vspace{-0.6em}
+\begin{center}
+\begin{tikzpicture}[
+    ann/.style={anchor=west, align=left, text width=5.3cm, font=\footnotesize, inner sep=2pt},
+    lk/.style={gray!60, thin, densely dashed}]
+  \node[inner sep=0, anchor=south west] (img) at (0,0) {\includegraphics[height=6.75cm]{lave_runtime_sequence.pdf}};
+  % tọa độ theo tỉ lệ trên ảnh: (x, y) với y tính từ đáy
+  \coordinate (k1) at ($(img.south west)!0.515!(img.south east) + (0,{0.622*6.75cm})$);
+  \coordinate (k2) at ($(img.south west)!0.71!(img.south east) + (0,{0.423*6.75cm})$);
+  \coordinate (k3) at ($(img.south west)!0.90!(img.south east) + (0,{0.143*6.75cm})$);
+  \coordinate (c1) at ($(img.south east) + (0.2,{0.80*6.75cm})$);
+  \coordinate (c2) at ($(img.south east) + (0.2,{0.48*6.75cm})$);
+  \coordinate (c3) at ($(img.south east) + (0.2,{0.16*6.75cm})$);
+  \node[ann] (a1) at (c1) {{\bfseries\color{uetblue} Nhánh SRC-34}\\
+    $p_{\mathrm{gate}}$ = 0,453, gần 0,5 nên chưa chắc\\
+    PQVE: 0,437 $<$ 0,46 $\Rightarrow$ \textcolor{darkred}{\textbf{sai}}};
+  \node[ann] (a2) at (c2) {{\bfseries\color{accent} Qwen3-Coder}\\
+    nhãn thật 0,0156, \textbf{đảo nhãn 0,9992}\\
+    bỏ nhãn 0,239 $\Rightarrow$ $q_2 \approx -11{,}27$};
+  \node[ann] (a3) at (c3) {{\bfseries\color{uetblue} Bộ gộp LAVE}\\
+    0,632 $>$ 0,42 $\Rightarrow$ \textcolor{darkgreen}{\textbf{đúng}}};
+  \node[anchor=north west, font=\scriptsize, text=titlegray] at ($(a3.south west)+(0,-0.15)$) {Hàm có lỗ hổng trong test Devign\src{13}};
+  \fill[uetblue] (k1) circle (1.6pt); \draw[lk] (k1) -- (a1.west);
+  \fill[accent] (k2) circle (1.6pt); \draw[lk] (k2) -- (a2.west);
+  \fill[uetblue] (k3) circle (1.6pt); \draw[lk] (k3) -- (a3.west);
+\end{tikzpicture}
+\end{center}
+\end{frame}

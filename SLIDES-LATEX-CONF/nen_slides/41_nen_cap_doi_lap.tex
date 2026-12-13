@@ -1,0 +1,37 @@
+% !TeX root = ../main.tex
+% N7: cách dựng, duyệt và truy xuất cặp ví dụ đối lập cho B3 (Mục 3.1.3, Bảng 3.3 của khóa luận)
+\begin{frame}[t,label=nen_n7]{N7: dựng và truy xuất cặp ví dụ đối lập}
+\vspace{0.3em}
+{\footnotesize
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.54\textwidth}
+    {\small\bfseries\color{uetblue} Vế không có lỗ hổng}\\[2pt]
+    Devign: dựng lại bản sau vá từ commit FFmpeg, QEMU, chỉ giữ khi trùng một hàm train\\[1pt]
+    ReVeal: không có commit, lấy hàm tương đồng nhất mang nhãn ngược\\[5pt]
+    {\small\bfseries\color{uetblue} Hai lượt duyệt độc lập}\\[2pt]
+    Cùng tên hàm, độ giống token $\ge 0{,}85$, không quá 6 thay đổi\\[1pt]
+    Thay đổi thuộc một kiểu sửa lỗi an ninh nhận ra được\\[5pt]
+    {\small\bfseries\color{uetblue} Chọn cặp cho hàm đích $x$}\\[2pt]
+    Cặp có $\tfrac{1}{2}\bigl(J(T_x,T_v) + J(T_x,T_n)\bigr)$ cao nhất mà vẫn vừa giới hạn token
+  \end{column}
+  \begin{column}{0.04\textwidth}
+    \centering\dashsep{4.6cm}
+  \end{column}
+  \begin{column}{0.42\textwidth}
+    \vspace{0.2em}
+    {\small\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+    \begin{tabular}{@{}lrr@{}}
+      \toprule
+       & Devign & ReVeal \\
+      \midrule
+      Cặp ứng viên & 219 & 1.522 \\
+      Qua cả hai lượt & 91 & 241 \\
+      Pool sau lọc độ dài & \textbf{84} & \textbf{201} \\
+      Dùng ở test & 79 & 145 \\
+      \bottomrule
+    \end{tabular}}\\[3pt]
+    {\scriptsize\color{titlegray} Nguồn\src{13}}\\[8pt]
+    Cặp ReVeal chỉ là hai hàm rất giống nhau mang nhãn ngược, \textbf{không} phải bản vá đã xác minh
+  \end{column}
+\end{columns}}
+\end{frame}

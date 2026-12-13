@@ -1,0 +1,42 @@
+% !TeX root = ../main.tex
+% Thiết lập tái lập: hình pipeline các arm và bốn điều chỉnh chính (dữ liệu, LLM, điểm dự đoán, cấu hình prompt)
+\begin{frame}[t]{Tái lập GRACE trên môi trường thực nghiệm cá nhân}
+\begin{center}
+  \includegraphics[width=0.96\textwidth,height=0.44\textheight,keepaspectratio]{grace_arm_prompt.pdf}
+\end{center}
+
+\vspace{0.3em}
+{\small
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.225\textwidth}
+    \centering
+    {\bfseries\color{uetblue} Devign, ReVeal}\\[3pt]
+    train đã làm sạch\src{5, 6, 13}
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{1.2cm}
+  \end{column}
+  \begin{column}{0.225\textwidth}
+    \centering
+    {\bfseries\color{uetblue} Qwen3-Coder}\\[3pt]
+    thay GPT-4, mã nguồn mở\src{7}
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{1.2cm}
+  \end{column}
+  \begin{column}{0.225\textwidth}
+    \centering
+    {\bfseries\color{uetblue} Điểm dự đoán}\\[3pt]
+    $p = \sigma(z_1 - z_0)$\\[2pt]
+    $p$ so với ngưỡng $\tau$ $\to$ nhãn
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{1.2cm}
+  \end{column}
+  \begin{column}{0.225\textwidth}
+    \centering
+    {\bfseries\color{uetblue} 15 cấu hình}\\[3pt]
+    \texttt{B0} mã hàm đích, \texttt{B1} +CPG, \texttt{B2} GRACE, \texttt{B3} +cặp\src{14}
+  \end{column}
+\end{columns}}
+\end{frame}

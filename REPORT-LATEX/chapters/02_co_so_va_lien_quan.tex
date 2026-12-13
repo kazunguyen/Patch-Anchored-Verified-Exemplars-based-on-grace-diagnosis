@@ -191,7 +191,7 @@ Module gọi LLM ghép các thông tin do hai module trước tạo ra thành m�
 \label{fig:grace_prompt}
 \end{figure}
 
-\paragraph{Cách ghép prompt:} Prompt của GRACE gồm mã nguồn của hàm cần kiểm tra, danh sách nút và danh sách cạnh của CPG, một ví dụ minh họa kèm nhãn, cùng phần câu lệnh cố định, gọi là prompt cơ bản, yêu cầu LLM trả lời ``Vulnerable'' hoặc ``Non-vulnerable'' \cite{Lu2024GRACE}. Prompt cơ bản gồm câu định danh ($P_i$), giao cho LLM vai trò người phát hiện lỗ hổng, và câu lĩnh vực ($P_d$), cung cấp tri thức về lĩnh vực lỗ hổng.
+\paragraph{Cách ghép prompt:} Prompt của GRACE gồm mã nguồn của hàm cần kiểm tra, danh sách nút và danh sách cạnh của CPG, một ví dụ minh họa kèm nhãn, cùng phần câu lệnh cố định, gọi là prompt cơ bản, yêu cầu LLM trả lời ``Vulnerable'' hoặc ``Non-vulnerable'' \cite{Lu2024GRACE}. Prompt cơ bản gồm câu yêu cầu phân loại ($P_b$), câu định danh ($P_i$) giao cho LLM vai trò lập trình viên xuất sắc, và câu lĩnh vực ($P_d$) xác định nhiệm vụ phát hiện lỗ hổng cấp hàm cho ngôn ngữ C/C++.
 
 \paragraph{Cắt bỏ thông tin khi prompt quá dài:} Cửa sổ ngữ cảnh của GPT-4 trong bài báo là 8.192 token. Bài báo nói khi nội dung vượt quá 8.192 token thì phần còn lại bị cắt bỏ \cite{Lu2024GRACE}, nhưng không nói phần nào bị cắt và không thống kê có bao nhiêu prompt bị cắt. 
 

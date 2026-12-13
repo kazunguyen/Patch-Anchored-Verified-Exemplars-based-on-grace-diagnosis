@@ -1,0 +1,21 @@
+% !TeX root = ../main.tex
+% RQ3: ba phép so sánh về đồ thị CPG, chỉ một bảng ngắn và một dòng kết luận
+\begin{frame}[t]{RQ3: đồ thị CPG không giúp xếp hạng}
+\vspace{0.3em}
+\begin{center}
+{\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}lcc@{}}
+  \toprule
+  So sánh ($\Delta$AUROC [CI 95\%]) & Devign & ReVeal \\
+  \midrule
+  \makecell[l]{Thêm CPG\\ \texttt{B1 $-$ B0}} & \ci{$-0{,}0070$}{[$-0{,}0197$; $+0{,}0057$]} & \ci{$+0{,}0101$}{[$-0{,}0092$; $+0{,}0287$]} \\
+  \makecell[l]{CPG thật so với CPG hàm khác\\ \texttt{B1 $-$ B1-shuf}} & \ci{$-0{,}0096$}{[$-0{,}0233$; $+0{,}0041$]} & \ci{$+0{,}0064$}{[$-0{,}0161$; $+0{,}0296$]} \\
+  \makecell[l]{CPG không cắt\\ \texttt{B1-full $-$ B1}} & \ci{$-0{,}0024$}{[$-0{,}0087$; $+0{,}0039$]} & \ci{$-0{,}0059$}{[$-0{,}0146$; $+0{,}0033$]} \\
+  \bottomrule
+\end{tabular}}\\[4pt]
+{\scriptsize\color{titlegray} Nguồn\src{14}}
+\end{center}
+
+\vspace{0.8em}
+\takeaway{Devign: loại trừ lợi ích ở cả 3 phép so sánh \quad ReVeal: loại trừ với CPG không cắt, 2 phép còn lại chưa đủ bằng chứng}
+\end{frame}

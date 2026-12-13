@@ -1,0 +1,38 @@
+% !TeX root = ../main.tex
+% Trang liên kết sang tệp nen.pdf: mỗi mục mở thẳng trang tương ứng (hai PDF phải nằm cùng thư mục)
+\newcommand{\nenlink}[2]{\href{nen.pdf\##1}{#2}}
+\begin{frame}[t]{Kiến thức nền}
+\vspace{0.2em}
+\begin{center}
+\begin{tikzpicture}[
+    grp/.style={rounded corners=4pt, draw=uetblue, fill=uetblue, text=white, font=\small\bfseries, minimum width=4.3cm, minimum height=0.7cm},
+    it/.style={anchor=north west, align=left, text width=4.5cm, inner sep=1pt, font=\footnotesize}]
+  \node[grp] (g1) at (0,0) {GRACE gốc};
+  \node[grp] (g2) at (4.65,0) {Đánh giá};
+  \node[grp, fill=accent, draw=accent] (g3) at (9.3,0) {Thành phần của LAVE};
+  \node[it] at ([yshift=-0.2cm]g1.south west) {%
+    \nenlink{nen_n0}{N0\enspace Vì sao chọn ICL (so 3 hướng khác)}\\[1pt]
+    \nenlink{nen_n1}{N1\enspace In-context Learning, nhãn}\\[1pt]
+    \nenlink{nen_n2}{N2\enspace Module truy xuất ví dụ}\\[1pt]
+    \nenlink{nen_n3}{N3\enspace Ba độ tương đồng}\\[1pt]
+    \nenlink{nen_n4}{N4\enspace AST, CFG, PDG và CPG}\\[1pt]
+    \nenlink{nen_n5}{N5\enspace Module trích xuất CPG}\\[1pt]
+    \nenlink{nen_n6}{N6\enspace Prompt và điểm từ logit}\\[1pt]
+    \nenlink{nen_n6b}{N6b\enspace Logit, logprob, điểm $p$, log-odds}\\[1pt]
+    \nenlink{nen_n7}{N7\enspace Dựng cặp ví dụ đối lập}\\[1pt]
+    \nenlink{nen_n7b}{N7b\enspace Sinh tự động Key difference}};
+  \node[it] at ([yshift=-0.2cm]g2.south west) {%
+    \nenlink{nen_n8}{N8\enspace AUROC, AP, MCC}\\[1.5pt]
+    \nenlink{nen_n9}{N9\enspace Bootstrap ghép cặp theo nhóm}};
+  \node[it] at ([yshift=-0.2cm]g3.south west) {%
+    \nenlink{nen_n10}{N10\enspace 26 chỉ số tĩnh}\\[1.5pt]
+    \nenlink{nen_n11}{N11\enspace Bộ phân loại có giám sát}\\[1.5pt]
+    \nenlink{nen_n12}{N12\enspace Cổng kết hợp \texttt{p\_gate}}\\[1.5pt]
+    \nenlink{nen_n13}{N13\enspace Hồi quy logistic}\\[1.5pt]
+    \nenlink{nen_n14}{N14\enspace Hàm phạt L2 và chọn $C$}\\[1.5pt]
+    \nenlink{nen_n15}{N15\enspace Thang log-odds}\\[1.5pt]
+    \nenlink{nen_n16}{N16\enspace Biến tương tác}\\[1.5pt]
+    \nenlink{nen_n17}{N17\enspace Stacking và khóa mô hình}};
+\end{tikzpicture}
+\end{center}
+\end{frame}

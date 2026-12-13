@@ -1,0 +1,34 @@
+% !TeX root = ../main.tex
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0pt] at
+    ([xshift=-0.45cm, yshift=-0.22cm] current page.north east) {%
+      \includegraphics[height=0.72cm]{UET_logo.png}%
+      \hspace{0.15cm}%
+      \includegraphics[height=0.72cm]{FIT_logo.png}%
+  };
+
+  \fill[uetblue]
+    (current page.south west) rectangle
+    ([yshift=0.58cm] current page.south east);
+  \node[anchor=west, text=white, font=\footnotesize\bfseries] at
+    ([xshift=0.55cm, yshift=0.29cm] current page.south west)
+    {VNU-UET -- Khoa Công nghệ Thông tin};
+  \node[anchor=east, text=white, font=\footnotesize] at
+    ([xshift=-0.55cm, yshift=0.29cm] current page.south east)
+    {\insertframenumber\,/\,\inserttotalframenumber};
+\end{tikzpicture}
+
+\vfill
+\begin{center}
+  {\fontsize{26}{30}\selectfont\bfseries\color{uetblue} Em xin chân thành cảm ơn!\par}
+  \vspace{0.6em}
+  \textcolor{uetblue}{\rule{9cm}{0.9pt}}\\[0.7em]
+  {\large\color{titlegray} Kính mời Hội đồng đặt câu hỏi và góp ý\par}
+  \vspace{1.6em}
+  {\footnotesize\color{titlegray}
+    Mã nguồn, kết quả và manifest SHA-256:\\[2pt]
+    \texttt{github.com/kazunguyen/grace-diagnosis-and-lave}\par}
+\end{center}
+\vfill
+\end{frame}

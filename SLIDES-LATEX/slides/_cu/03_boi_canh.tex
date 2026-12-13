@@ -1,0 +1,51 @@
+% !TeX root = ../main.tex
+% ---------- Bản đồ tiến độ: chặng 1 ----------
+\begin{frame}[t]{Phần 01: Đặt vấn đề}
+\vspace{1.4cm}
+\begin{center}
+  \roadmap{1}
+\end{center}
+\end{frame}
+
+% Slide 1 nội dung của Phần 01: bài toán, điểm yếu của học sâu, điểm mạnh của In-context Learning
+\begin{frame}[t]{Bài toán: phát hiện lỗ hổng ở cấp hàm}
+\vspace{0.15em}
+\begin{center}
+  {\large Cho mã nguồn một hàm C/C++, xác định hàm đó \textbf{có lỗ hổng} hay không}
+\end{center}
+
+\vspace{0.45em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.59\textwidth}
+    \centering
+    {\large\bfseries\color{darkred} Học sâu: điểm yếu}\\[6pt]
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.48\textwidth}
+        \raggedright\footnotesize
+        \textbf{\color{darkred}Lý do}\\[4pt]
+        \textbf{1.} Tiền xử lý đồ thị và huấn luyện tốn rất nhiều thời gian.\\[10pt]
+        \textbf{2.} Phụ thuộc nặng vào dữ liệu gán nhãn sạch, vốn khan hiếm và dễ nhiễu.
+      \end{column}
+      \begin{column}{0.49\textwidth}
+        \centering\footnotesize
+        \textbf{\color{darkred}Ví dụ (IVDetect)}\\[4pt]
+        {\fontsize{18}{21}\selectfont\bfseries\color{darkred} 9 ngày 23 giờ}\\[2pt]
+        xử lý dữ liệu và huấn luyện trên Big-Vul\src{1, 3, 4}\\[6pt]
+        {\fontsize{18}{21}\selectfont\bfseries\color{darkred} 69\% $\rightarrow$ 90\%}\\[2pt]
+        AUC tăng theo lượng dữ liệu có nhãn\src{1, 3}
+      \end{column}
+    \end{columns}
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{4.4cm}
+  \end{column}
+  \begin{column}{0.36\textwidth}
+    \centering
+    {\large\bfseries\color{darkgreen} In-context Learning: điểm mạnh}\\[6pt]
+    {\fontsize{19}{22}\selectfont\bfseries\color{darkgreen} 0}\\[2pt]
+    {\footnotesize lần cập nhật tham số: chỉ đưa ví dụ và dữ kiện vào prompt\src{22}}\\[8pt]
+    {\fontsize{19}{22}\selectfont\bfseries\color{darkgreen} Tri thức nền}\\[2pt]
+    {\footnotesize LLM đã học sẵn thư viện, định dạng tệp và CWE từ ngữ liệu lớn}
+  \end{column}
+\end{columns}
+\end{frame}

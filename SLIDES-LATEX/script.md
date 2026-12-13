@@ -1,121 +1,200 @@
 # Kịch bản trình bày bảo vệ KLTN (Script)
 
-Tài liệu này lưu lời dẫn cho từng slide, biên soạn ngắn gọn theo đúng nhịp chuyển trang (tốc độ nói học thuật khoảng `130–150` từ/phút). Khi thuyết trình không đọc lại chữ trên slide mà dẫn mắt hội đồng vào sơ đồ, con số và biểu đồ.
+
+
+---
+## Phần 1: Đặt vấn đề (trang 1–6, ~2 phút)
+
+### Trang 1 -- Tiêu đề (~45 từ)
+
+> "Em kính chào các thầy cô trong Hội đồng. Em là Nguyễn Quang Dũng. Hôm nay em xin trình bày khóa luận của em , với chủ đề: Nghiên cứu tái lập và đánh giá về phát hiện lỗ hổng mã nguồn bằng mô hình ngôn ngữ lớn"
+
+### Trang 2 -- Mục lục: Phần 1 Đặt vấn đề (~25 từ)
+
+> "Bài trình bày gồm năm phần. Phần đầu tiên là đặt vấn đề: bài toán, bài báo GRACE và các câu hỏi nghiên cứu."
+
+### Trang 3 -- Phát hiện lỗ hổng ở cấp hàm (~70 từ)
+
+> "Trong bối cảnh các hệ thống phần mềm ngày càng được mở rộng, đi kèm với đó là nguy cơ xuất hiện các lỗ hổng bảo mật trong mã nguồn
+> "Điều đó đưa em đến bài toán: cho mã nguồn một hàm C/C++, xác định hàm đó có lỗ hổng hay không. 
+> Một hướng rất phổ biến hiện nay là học sâu thì lại vô cùng tốn kém về thời gian và tài nguyên, ví dụ như một giải pháp tên là IVDetect mất gần mười ngày xử lý dữ liệu và huấn luyện trên Big-Vul; và giải pháp này cũng cần rất nhiều dữ liệu gán nhãn sạch. 
+> Giải pháp thứ hai là In-context Learning có thể tránh được cả hai điểm yếu: không cập nhật tham số nào, chỉ đưa ví dụ và dữ kiện vào prompt."
+
+### Trang 4 -- GRACE (~70 từ)
+
+> "Và GRACE là một trong những phương pháp tiêu biểu của hướng In-context Learning này. Tên đầy đủ bằng tiếng Anh là "Empowering LLM-based software vulnerability detection with graph structure and in-context learning". Nó đã được trích dẫn bởi hơn 300 bài báo khác nhau. 
+> Về mặt bản chất, GRACE là một phương pháp ứng dụng In-context Learning, với mỗi hàm đích cần dự đoán, nó truy xuất một ví dụ tương đồng kèm nhãn, dựng đồ thị thuộc tính mã nguồn, đưa prompt rồi nhờ GPT-4 phân loại. 
+> Theo kết quả được các tác giả công bố, GRACE có kết quả F1 tốt hơn so với các phương pháp học sâu được so sánh trên ba bộ dữ liệu. Và việc bỏ đồ thị hay bỏ ví dụ đều làm F1 giảm đã chứng minh rằng cả 2 thông tin đều đóng góp vào kết quả của mô hình"
+
+### Trang 5 -- Những điều bài báo gốc còn bỏ ngỏ (~150 từ)
+
+> "Tuy vậy, bài báo gốc còn bỏ ngỏ năm điều. 
+> Thứ nhất, GRACE được các tác giả xây dựng trên nền tảng với GPT-4, một mô hình đóng, và không còn được Open-AI hỗ trợ truy cập. Sự phụ thuộc vào nhà cung cấp của các mô hình ngôn ngữ đóng là một trong các lý do khiến em phải đặt câu hỏi là liệu giải pháp GRACE này có thể mang lại hiệu quả như các tác giả đã trình bày trên nền tảng mô hình LLM mở không.
+> Thứ hai, GRACE chỉ đọc nhãn rời được LLM trả về, nên lúc đánh giá, ta không thể biết LLM nghiêng về kết luận nào với xác suất bao nhiêu, cũng không thể thấy được LLM phản ứng thế nào khi prompt thay đổi. 
+> Thứ ba, bài báo chỉ đánh giá mô hình dựa trên điểm F1. Tuy nhiên, điểm F1 cao chưa chắc mô hình đã tốt, vì trên Devign một bộ luôn đoán có lỗ hổng đã đạt F1 62,95%. 
+> Thứ tư, bài báo chưa tách được lợi ích của ví dụ tương đồng đến từ nhãn hay từ mã nguồn ví dụ. 
+> Thứ năm, với đồ thị cấu trúc mã nguồn, bài báo chỉ kiểm tra lợi ích của đồ thị so với khi không có đồ thị, chứ chưa chưa phân tích được xem LLM thật sự khai thác cấu trúc của hàm, hay chỉ cần trong prompt có một khối đồ thị là kết quả đã khác."
+
+### Trang 6 -- Sáu câu hỏi nghiên cứu (~75 từ)
+
+> "Để bắt đầu đi vào nghiên cứu phương pháp GRACE này, em đã đặt ra sáu câu hỏi nghiên cứu. 
+> Với những vấn đề đối với phương pháp gốc, em đặt ra những câu hỏi, như: Lợi thế của GRACE có tái lập được trên một mô hình khác, đặc biệt là một LLM mã nguồn mở không, 
+> Ví dụ tương đồng tác động đến kết quả dự đoán qua mã nguồn hay qua nhãn của nó, 
+> LLM có dùng đến các thông tin trong đồ thị không, 
+> thông tin bổ sung bởi GRACE có giúp mô hình phân biệt tốt hơn hay chỉ làm mô hình đoán có lỗ hổng nhiều hơn
+> Ngoài ra, em còn một nhóm Nghiên cứu mở rộng gồm hai câu hỏi. Thứ nhất, nếu chỉ một ví dụ tương đồng có khả năng khiến mô hình bị ảnh hưởng bởi nhãn thô, thì liệu một cặp ví dụ có nhãn đối lập có giúp LLM phân biệt tốt hơn không? Và thứ hai, mức thay đổi điểm khi các thông tin được đưa vào prompt thay đổi có chứa thông tin hữu ích giúp dự đoán lỗ hổng không?
 
 ---
 
-## Phần 01: Đặt vấn đề (Slides 01–04, dự kiến ~2 phút)
+## Phần 2: Tái lập và chẩn đoán GRACE (trang 7–14, ~3,5 phút)
 
-### Slide 01 -- Trang bìa (~50 từ)
+### Trang 7 -- Mục lục: Phần 2 Tái lập và chẩn đoán (~25 từ)
 
-> "Em kính chào các thầy cô trong Hội đồng. Em là Nguyễn Quang Dũng, sinh viên ngành Khoa học máy tính, lớp QH-2023-I/CQ-I-CS3. Hôm nay em xin trình bày khóa luận tốt nghiệp với đề tài Nghiên cứu tái lập và đánh giá về phát hiện lỗ hổng mã nguồn bằng mô hình ngôn ngữ lớn, dưới sự hướng dẫn của TS. Nguyễn Đại Thọ."
+> "Bước thứ hai là tái lập và chẩn đoán GRACE trên môi trường thực nghiệm cá nhân"
 
-### Slide 02 -- Nội dung trình bày (~50 từ)
+### Trang 8 -- Tái lập GRACE trên Qwen3-Coder (~65 từ)
 
-> "Bài trình bày của em gồm năm phần. Đầu tiên em nêu bối cảnh, phương pháp GRACE và sáu câu hỏi nghiên cứu. Phần hai trình bày việc tái lập và chẩn đoán GRACE. Từ kết quả đó, phần ba đề xuất phương pháp LAVE, phần bốn đánh giá thực nghiệm, cuối cùng là kết luận và hướng phát triển."
+> "Về cơ bản, toàn bộ các thành phần và luồng hoạt động của GRACE gốc đều được em tái lập đầy đủ theo một sự kết hợp giữa bài báo và mã nguồn được các tác giả công bố
+> Tuy vậy, để phù hợp với quy mô thực nghiệm và điều kiện thực tế, em đã có một số điều chỉnh nhỏ. Đầu tiên là về tập dữ liệu, do sự hạn chế về tài nguyên tính toán, nên các thực nghiệm chỉ được thực hiện trên 2 bộ dữ liệu Devign và ReVeal, sau khi làm sạch split train.
+> Về mô hình LLM, do GPT-4 đã bị ngừng cung cấp, em dùng Qwen3-Coder mã nguồn mở.
+> Về phương pháp lấy phân loại của LLM, thay vì dùng nhãn thô trả về từ phản hồi của LLM, em hướng dẫn LLM chỉ trả về token 1 nếu dự đoán có lỗ hổng và 0 nếu ngược lại, rồi đọc giá trị logit của 2 token từ mô hình, từ đó tính ra điểm dự đoán mà mô hình gắn cho hàm đích. Để ra được phân loại cuối cùng, em so với một ngưỡng cố định, nếu điểm phân loại vượt ngưỡng thì kết quả cuối cùng là có lỗ hổng, còn không thì ngược lại
+> Và cuối cùng, nhằm kiểm chứng các câu hỏi nghiên cứu ở phía trên , em thử nghiệm GRACE với 15 cấu hình prompt, được chia thành 4 nhóm: B0 chỉ có mã, B1 thêm CPG, B2 thêm một ví dụ, tức GRACE đầy đủ, và B3 thay ví dụ bằng cặp đối lập."
 
-### Slide 03 -- Bối cảnh và phương pháp GRACE gốc (~80 từ)
+### Trang 9 -- Đánh giá: đo gì và so sánh thế nào (~230 từ)
+> Thay vì chỉ đánh giá phương pháp dựa trên câu hỏi: Mô hình phân loại đúng hay sai, em quan tâm thêm đến một câu hỏi khác: Nếu dùng điểm dự đoán của mô hình để xếp hạng các hàm đích có xác suất có lỗ hổng từ cao đến thấp, thì mô hình xếp hạng tốt đến đâu? Xác suất để mô hình xếp các hàm thực sự có lỗ hổng cao hơn các hàm thực sự không có lỗ hổng càng lớn, thì mô hình phân loại càng tốt. 
+> Vì 2 câu hỏi đó, các đánh giá của em dựa trên 3 cách tính điểm: AUROC và AP thể hiện khả năng xếp hạng của mô hình, và MCC thể hiện khả năng phân loại của mô hình
+> Để so sánh hai cấu hình A và B, em không chỉ đặt hai con số trên toàn bộ tập test cạnh nhau, mà tính hiệu số giữa điểm của A và điểm của B trên cùng các hàm, rồi lấy mẫu lại có ghép cặp 5.000 lần để có khoảng tin cậy 95% cho hiệu số đó. Khoảng tin cậy cho biết hiệu số thật có thể nằm trong vùng nào, nên em đặt nó cạnh hai mốc. Mốc 0 trả lời câu hỏi A có khác B hay không. Mốc δ là mức chênh nhỏ nhất em coi là đáng kể, trả lời câu hỏi nếu A hơn thì có hơn đáng kể không.
+> Từ hai mốc đó có thế chia ra được 4 cách kết luận. Nếu cả khoảng nằm trên 0 và trung bình đạt δ thì A có lợi ích. Nếu cả khoảng nằm dưới 0 thì A bất lợi. Nếu cận trên chưa tới δ nghĩa là dù A có hơn thì cũng không đáng kể, em gọi là loại trừ lợi ích. Còn nếu khoảng vừa chứa 0 vừa vươn tới δ thì chưa đủ bằng chứng để kết luận."
 
-> "Bài toán em quan tâm là phát hiện và xếp hạng lỗ hổng mã C/C++ ở cấp hàm. Các mô hình học sâu cho bài toán này tốn nhiều chi phí huấn luyện, chẳng hạn IVDetect mất gần mười ngày trên Big-Vul, đồng thời phụ thuộc vào dữ liệu gán nhãn vốn khan hiếm và nhiễu. GRACE, công bố trên tạp chí Journal of Systems and Software năm 2024, tránh huấn luyện bằng cách đưa đồ thị thuộc tính mã, gọi tắt là CPG, và một ví dụ truy xuất vào prompt của GPT-4, và báo cáo F1 vượt sáu mô hình học sâu đối chứng."
+### Trang 10 -- RQ1, RQ3: đồ thị và ví dụ không làm xếp hạng tốt hơn (~85 từ)
 
-### Slide 04 -- Khoảng trống nghiên cứu và sáu câu hỏi (~90 từ)
+> "Với phương thức đánh giá được trình bày ở trên đó, em trả lời câu hỏi đầu tiên: lợi thế của GRACE có tái lập được trên Qwen không. Câu trả lời là không. Bài báo thấy bỏ đồ thị hay bỏ ví dụ đều làm F1 giảm, nhưng trên bản tái lập, gần như mọi hiệu số AUROC đều rơi vào vùng loại trừ lợi ích hoặc chưa đủ bằng chứng kết luận lợi thế. Với đồ thị thuộc tính mã nguồn, điểm số khi tái lập cũng chưa cho thấy mô hình LLM mới khai thác được cấu trúc trong đồ thị. Và ngay cả GRACE đầy đủ cũng không xếp hạng tốt hơn prompt chỉ có mã nguồn hàm đích."
 
-> "Tuy vậy, GRACE gốc còn ba khoảng trống. Thứ nhất, nghiên cứu chỉ thử một LLM đóng là GPT-4, và thí nghiệm bỏ thành phần chỉ chạy trên 30% split test. Thứ hai, kết quả chỉ đo bằng F1 trên nhãn rời, nên không tách được khả năng xếp hạng khỏi việc đoán dương nhiều hơn: một bộ luôn đoán có lỗ hổng đã đạt F1 62,95% trên Devign. Thứ ba, còn thiếu các đối chứng cơ chế như prompt chỉ có mã nguồn. Từ đó em đặt năm câu hỏi chẩn đoán GRACE, và câu hỏi thứ sáu về việc khai thác chính phản ứng của LLM."
+### Trang 11 -- RQ4: ví dụ chỉ dịch chuyển điểm (~130 từ)
+> "Nếu xếp hạng không tốt hơn, vậy việc thêm ví dụ thực chất có ảnh hưởng thế nào đến dự đoán của mô hình? Đó là câu hỏi thứ tư.
+> Trên bản tái lập, thêm ví dụ cũng làm F1 tăng, đúng như bài báo, trên Devign tăng tới 20 điểm. Nhưng AUROC gần như đứng yên, còn MCC không tăng: trên Devign MCC còn giảm, trên ReVeal chưa đủ bằng chứng.
+> Lý do nằm ở recall: recall tăng từ khoảng 0,26 lên 0,63, tức mô hình đoán có lỗ hổng nhiều hơn hẳn, trong khi precision lại giảm. Biểu đồ bên trái cho thấy cùng điều đó: tỷ lệ hàm bị đoán có lỗ hổng tăng gần 19 điểm phần trăm trên cả hai bộ.
+> Vậy ví dụ chỉ đẩy điểm về phía có lỗ hổng. F1 tăng theo, nhưng mô hình không phân biệt hàm có lỗ hổng với hàm không có lỗ hổng tốt hơn."
 
----
+### Trang 12 -- RQ2: LLM phản ứng mạnh với nhãn của ví dụ (~85 từ)
 
-## Phần 02: Tái lập và chẩn đoán GRACE (Slides 05–12, dự kiến ~3,5–4 phút)
+> "Vậy ví dụ tương đồng đang tác động đến khả năng phân loại của mô hình qua kênh nào, qua mã hay qua nhãn? Để tách hai kênh, em thực hiện thực nghiệm giữ nguyên mã nguồn hàm đích và mã nguồn của ví dụ trong prompt, chỉ đảo nhãn của ví dụ. Khoảng một phần năm số hàm Devign và một phần mười số hàm ReVeal đổi dự đoán, trong khi gọi lại đúng prompt cũ thì không hàm nào đổi. Điều đó cho thấy mô hình LLM trong thực nghiệm hiện tại đang phản ứng rất mạnh với nhãn. Còn mã nguồn của ví dụ thì không mang lại lợi ích. Nhãn mới là kênh tác động chính."
 
-### Slide 05 -- Tái lập GRACE trên Qwen3-Coder (~75 từ)
+### Trang 13 -- RQ5: cặp ví dụ đối lập (~60 từ)
 
-> "Bước sang phần hai, để kiểm định nhóm câu hỏi RQ1 đến RQ5, em tái lập GRACE trên hai bộ dữ liệu Devign và ReVeal sau khi làm sạch tập huấn luyện để tránh trùng lặp với kiểm thử. Thay cho GPT-4 đã ngừng API, em dùng mô hình mở Qwen3-Coder-30B-A3B và trích trực tiếp hiệu logit tại token trả lời để thu được điểm xác suất liên tục trên toàn bộ 15 cấu hình prompt, gọi là arm. Bốn arm chính là B0 chỉ có mã nguồn, B1 thêm CPG, B2 thêm một ví dụ, tức GRACE đầy đủ, và B3 thay ví dụ bằng cặp đối lập."
+> "Từ phát hiện trên, em đã đặt ra một câu hỏi, nếu nhãn của ví dụ có khả năng làm mô hình thiên lệch, thì nếu đưa 2 ví dụ đối lập có khắc phục không? Câu trả lời cũng là không. Trên Devign, cặp đối lập loại trừ lợi ích về AUROC và còn làm MCC giảm, trên ReVeal thì chưa đủ bằng chứng."
 
-### Slide 06 -- Giao thức kiểm định: Bootstrap ghép cặp và biên delta (~70 từ)
+### Trang 14 -- Bộ phân loại trên mã phụ thuộc trùng lặp commit (~150 từ)
 
-> "Vì các hàm cùng commit hay cùng tệp không độc lập, em áp dụng bootstrap ghép cặp 5.000 lượt theo nhóm để ước lượng khoảng tin cậy 95% cho hiệu số giữa hai cấu hình. AUROC và AP đo khả năng xếp hạng hàm có lỗ hổng lên trên, không phụ thuộc ngưỡng, còn MCC đo chất lượng phân loại tại ngưỡng khóa trên validation. Em đặt trước biên lợi ích đáng kể là 0,02 cho AUROC và 0,03 cho MCC: khi cận trên khoảng tin cậy nhỏ hơn biên này, ta đủ bằng chứng loại trừ lợi ích đáng kể thay vì chỉ nói chưa kết luận được."
-
-### Slide 07 -- RQ1: Không tái lập được lợi thế của GRACE (~80 từ)
-
-> "Kết quả câu hỏi RQ1 cho thấy một sự đối lập rõ rệt. Trong bài báo gốc, việc giữ đủ đồ thị và ví dụ giúp F1 tăng dương đều đặn. Nhưng trên bản tái lập đo bằng AUROC, bảy trên tám phép so sánh loại trừ lợi ích đáng kể từ 0,02 trở lên, kể cả khi so với prompt chỉ đưa mã nguồn B0. Ngay cả khi xét lại F1 trên Devign, B2 vẫn thấp hơn bộ phân loại luôn đoán có lỗ hổng."
-
-### Slide 08 -- RQ3 & RQ4: Đồ thị không tăng xếp hạng, ví dụ chỉ dịch chuyển điểm (~80 từ)
-
-> "Tách riêng đồ thị CPG ở câu hỏi RQ3 cũng không đem lại cải thiện xếp hạng nào. Câu trả lời cho nghịch lý F1 nằm ở biểu đồ cột bên phải của RQ4: khi thêm một ví dụ vào prompt, tỷ lệ dự đoán có lỗ hổng tại ngưỡng 0,5 tăng gần 19 điểm phần trăm trên cả hai bộ dữ liệu. Tức là ví dụ chỉ đẩy điểm số dịch chuyển sang vùng dương chứ không giúp mô hình phân biệt lỗi tốt hơn."
-
-### Slide 09 -- RQ2: LLM phản ứng theo nhãn ví dụ, không theo mã ví dụ (~80 từ)
-
-> "Câu hỏi RQ2 bóc tách nguồn tác động của ví dụ truy xuất. Chỉ riêng việc đảo nhãn hiển thị ở arm B2-flip đã khiến 20,28% hàm trên Devign và 10,69% trên ReVeal đổi nhãn dự đoán, trong khi gọi lại cùng một prompt hoàn toàn tất định với 0 mẫu thay đổi. Bảng dưới cho thấy giữ mã bỏ nhãn không tăng AUROC, còn bỏ mã chỉ giữ nhãn lại cải thiện và trên ReVeal vượt cả GRACE đầy đủ."
-
-### Slide 10 -- RQ5: Thử nghiệm cặp ví dụ đối lập (B3) (~75 từ)
-
-> "Nhằm khử thiên lệch một nhãn, em thử nghiệm cặp ví dụ đối lập đã vá kèm phần mô tả khác biệt bảo mật ở nhóm B3. Kết quả cho thấy B3 không cải thiện AUROC trên Devign và làm MCC giảm, còn trên ReVeal chưa đủ bằng chứng. Đáng chú ý, việc đảo nhãn và đổi thứ tự cặp gây ra tỷ lệ đổi dự đoán gần tương đương nhau, nên không có bằng chứng mô hình học được cặp tương phản."
-
-### Slide 11 -- Đối chứng SUP-LR và tác động trùng lặp commit (~80 từ)
-
-> "Ở biểu đồ đối chứng bên trái, một bộ hồi quy logistic đơn giản trên vector mã nguồn CodeT5, gọi là SUP-LR, đạt AUROC vượt xa GRACE trên toàn tập. Tuy nhiên khi tách theo mã commit trên Devign, lợi thế này chủ yếu đến từ 65% hàm trùng commit với tập huấn luyện. Sang 35% hàm thuộc commit hoàn toàn mới, AUROC của SUP-LR giảm mạnh xuống 0,588 và không còn vượt rõ B2 nữa."
-
-### Slide 12 -- Tổng kết Phần 02: Cầu nối sang Phương pháp LAVE (~65 từ)
-
-> "Từ chuỗi kết quả chẩn đoán này, em rút ra hai điểm cốt lõi: chỉnh sửa prompt đơn lẻ không cứu được xếp hạng của GRACE, còn mô hình chỉ dùng mã lại dễ suy giảm trên commit mới. Ngược lại, điểm logit của Qwen phản ứng tất định và mạnh trước biến đổi prompt. Đó chính là cơ sở để phần ba đề xuất phương pháp kết hợp LAVE."
+> "Những kết quả vừa rồi đã cho thấy rằng, trên môi trường thực nghiệm hiện tại, không thành phần nào của GRACE giúp LLM xếp hạng tốt hơn, và AUROC của GRACE trên Devign chỉ khoảng 0,53, sát mức đoán ngẫu nhiên. Vậy thay vì phải tốn tài nguyên cho LLM, liệu một bộ phân loại đơn giản hơn có thể đạt được kết quả như GRACE không?
+> GRACE vốn đã tính vector CodeT5 cho mọi hàm trong split train, nhưng chỉ dùng để tìm một ví dụ. Vì vậy em thử dùng chính các vector đó cùng toàn bộ nhãn của split train để huấn luyện nên một hồi quy logistic đơn giản, gọi là SUP-LR. Kết quả của phương pháp này đang có kết quả tốt hơn mọi cấu hình prompt được tái lập trên cả 2 bộ dữ liệu.
+> Đến đây, chúng ta có thể đặt ra câu hỏi rằng, tại sao lại phải dùng đến LLM, trong khi một bộ phân loại đơn giản lại có kết quả tốt hơn. Câu trả lời là không thể thay thế LLM bằng bộ phân loại này được, vì trên tập dữ liệu Devign, các mã nguồn được thu thập theo từng commit của hai dự án FFmpeg và QEMU, các mã nguồn có cùng commit thì được gắn chung nhãn, và trên cả 3 split, đều có những commit mà mã nguồn của nó xuất hiện. Khi các mã nguồn được thu thập chung theo commit, các mã nguồn có ngữ nghĩa tương đồng nhau, và mô hình SUP_LR có thể học được sự tương đồng này
+> Điều đó được minh chứng qua việc: khi tách theo commit, phần lớn lợi thế đến từ khoảng 65% hàm test Devign thuộc commit đã có trong train. Trên các commit mới, khoảng cách với GRACE không còn đủ bằng chứng, còn GRACE thì không bị giảm. Tức là đặc trưng mã mạnh nhưng phụ thuộc vào dữ liệu train, còn LLM thì không. Hai phương pháp này có thể bù trừ cho nhau"
 
 ---
 
-## Phần 03: Phương pháp đề xuất LAVE (Slides 13–15, dự kiến ~2,5 phút)
+## Phần 3: Phương pháp đề xuất LAVE (trang 15–20, ~3 phút)
 
-### Slide 13 -- Từ kết quả chẩn đoán đến ý tưởng LAVE (~85 từ)
+### Trang 15 -- Mục lục: Phần 3 Phương pháp đề xuất (~20 từ)
 
-> "Ba kết luận ở phần hai dẫn tới câu hỏi RQ6. Thêm đồ thị và ví dụ không giúp Qwen phân biệt hàm có lỗ hổng tốt hơn. Nhưng chỉ cần đảo nhãn của ví dụ, giữ nguyên mã nguồn, dự đoán của Qwen đã đổi ở 20,28% hàm Devign và 10,69% hàm ReVeal. Từ quan sát này, em đề xuất khai thác cả điểm dự đoán của LLM lẫn mức thay đổi của điểm khi thông tin trong prompt thay đổi, gộp cùng đặc trưng mã nguồn. Đó là LAVE."
+> "Từ những quan sát như trên, em xin được đề xuất phương pháp LAVE."
 
-### Slide 14 -- Ý tưởng LAVE qua một hàm cụ thể (Hình 4.1) (~85 từ)
+### Trang 16 -- Từ chẩn đoán đến ý tưởng LAVE (~85 từ)
 
-> "Trước khi vào công thức, em minh họa bằng một hàm có lỗ hổng trong tập test Devign. Các bộ phân loại trên mã không thống nhất, xác suất cổng chỉ 0,453, nên PQVE dự đoán sai. GRACE với prompt đầy đủ cho điểm 0,0156, cũng bỏ sót. Nhưng chỉ đảo nhãn ví dụ, điểm nhảy lên 0,9992. LAVE đọc được cú nhảy này qua các độ nhạy, cho xác suất 0,632, vượt ngưỡng 0,42 và dự đoán đúng."
+> Ý tưởng để em đưa ra giải pháp này xuất phát từ câu hỏi: nếu đồ thị và ví dụ chỉ làm thay đổi điểm dự đoán chứ không giúp mô hình phân biệt tốt hơn, dự đoán của mô hình chịu tác động mạnh và tất định bởi nhãn của ví dụ, thì liệu những mức thay đổi điểm dự đoán đó có ẩn chứa thông tin giúp dự đoán hàm có lỗ hổng hay không?
+> Điều đó gợi ý rằng thay vì dùng LLM như một bộ phân loại, ta có thể dùng nó như một thiết bị đo: xem điểm thay đổi thế nào khi prompt thay đổi có kiểm soát, rồi kết hợp với các đặc trưng mã. Đó chính là nền tảng của LAVE.
+> LAVE là một mô hình theo phương pháp stacking, với thành phần chính là một meta-learner hồi quy logistic, nhận đầu ra của các mô hình thuộc hai nhóm bên dưới, là các bộ phân loại trên đặc trưng mã nguồn và các lượt gọi LLM với những cấu hình prompt khác nhau, kết hợp chúng thành xác suất hàm có lỗ hổng.
 
-### Slide 15 -- Kiến trúc mô hình cải tiến: hai nhánh, 149 biến, hồi quy logistic (~85 từ)
+### Trang 17 -- Khác biệt của LAVE so với GRACE (~110 từ)
 
-> "Về kiến trúc, mỗi hàm đi qua hai nhánh độc lập. Nhánh mã nguồn tạo 34 đặc trưng nền SRC-34 từ chỉ số tĩnh và các bộ phân loại đã khóa. Nhánh GRACE gọi Qwen 14 lượt, rút gọn thành 10 điểm, rồi tính ba độ nhạy trên thang log-odds khi đảo hoặc bỏ nhãn ví dụ. Độ nhạy được nhân với SRC-34 thành 102 biến tương tác. Tổng 149 biến đi vào hồi quy logistic, huấn luyện trên validation và khóa trước khi chấm test. Bỏ nhánh GRACE thì còn mô hình đối chứng PQVE."
+> "LAVE khác biệt với GRACE ở cách dùng LLM. GRACE đưa hàm qua một prompt duy nhất và lấy nhãn dự đoán. LAVE đưa cùng một hàm qua bốn nhóm prompt, đúng là các cấu hình em đã dùng khi chẩn đoán: chỉ có mã hàm đích, thêm đồ thị, thêm ví dụ với nhãn thật, đảo nhãn, bỏ nhãn hay ví dụ ngẫu nhiên, và cặp ví dụ đối lập. Từ đó LAVE lấy được mười điểm liên tục thay cho một nhãn rời. Riêng hai cặp chỉ khác nhau ở nhãn của ví dụ, là đảo nhãn và bỏ nhãn, cho thêm ba độ nhạy, tức mức điểm thay đổi khi nhãn thay đổi. Cuối cùng, hồi quy logistic học cách kết hợp các tín hiệu này với đặc trưng mã."
+
+### Trang 18 -- Kiến trúc LAVE (~120 từ)
+
+> "Cụ thể, mỗi hàm đi qua hai nhánh. Nhánh mã nguồn tạo 34 đặc trưng nền, gọi là SRC-34, gồm bốn phần. 
+ > Thứ nhất là 26 chỉ số tĩnh đếm trực tiếp trên mã, như kích thước hàm, số câu lệnh rẽ nhánh hay số thao tác con trỏ. 
+ > Thứ hai là 6 điểm phân loại, gồm năm bộ phân loại học trên split train, ba bộ đọc vector CodeT5, một bộ đọc TF-IDF và một bộ đọc 26 chỉ số tĩnh, cùng một cổng gộp điểm của chúng. 
+ > Hai phần còn lại là độ chắc chắn của cổng gộp và độ bất đồng giữa các bộ phân loại. Mục đích em đưa độ chắc chắn và độ bất đồng vào mô hình LAVE là để báo cho LAVE biết khi nào các bộ phân loại trên mã không chắc chắn hoặc không thống nhất với nhau, vì đó chính là những hàm mà tín hiệu từ LLM có thể giúp ích nhiều nhất.
+
+> Nhánh GRACE gọi mô hình LLM nhiều lượt, mỗi lượt với mỗi cấu hình prompt khác nhau. Sau đó kết quả từ những lượt gọi trên được đưa thành 10 điểm dự đoán và 3 thông số thể hiện độ nhạy của LLM với nhãn của ví dụ tương đồng. 
+> Sau khi đã có đầu vào từ 2 nhánh trên, em tính thêm 102 tích tương tác giữa 3 độ nhạy và 34 đặc trưng mã nguồn, tổng cộng 149 biến đi vào một hồi quy logistic. 
+> Nếu chỉ giữ nhánh mã nguồn, ta có mô hình đối chứng PQVE, và đây là mốc so sánh chính ở phần sau."
+
+### Trang 19 -- Nhánh GRACE và tích tương tác (~110 từ)
+
+> "Nhánh GRACE cho hai loại tín hiệu. Loại thứ nhất là 10 điểm dự đoán của Qwen theo bốn nhóm prompt: một điểm khi chỉ có mã, ba điểm từ nhóm đồ thị, năm điểm từ nhóm ví dụ và một điểm từ cặp đối lập. Hai điểm trung bình theo ba seed cần ba lượt mỗi điểm, nên tổng cộng là 14 lượt gọi.
+> Loại thứ hai là 3 độ nhạy, tính trên thang log-odds: điểm của GRACE đầy đủ, mức thay đổi khi đảo nhãn và mức thay đổi khi bỏ nhãn. Việc đưa độ nhạy vào như biến riêng theo em là có ích, dù đã có đầu vào là các điểm dự đoán của mô hình trên các cấu hình prompt khác nhau, vì hồi quy logistic chỉ cộng các điểm theo trọng số nên không tự tạo ra được hiệu, do đó không thể học được độ nhạy. Lý do là độ nhạy là hiệu giữa hai điểm trên thang log-odds, mà phép đổi từ xác suất sang log-odds là phi tuyến. Chẳng hạn, hai điểm 0,016 và 0,001 gần như bằng nhau trên thang xác suất, nhưng trên thang log-odds chúng cách nhau khoảng 2,8.
+> Cuối cùng, 102 tích tương tác nhân từng độ nhạy với từng đặc trưng mã. Trong hồi quy logistic, mỗi biến tác động lên kết quả theo một mức cố định. Thêm tích của hai biến là cách thường dùng để tác động của một biến thay đổi theo giá trị của biến kia, mà vẫn giữ mô hình tuyến tính và dễ diễn giải. Ở đây, nhờ các tích này, cùng một mức thay đổi điểm được đọc khác nhau tùy đặc trưng mã của từng hàm.
+> Toàn bộ mô hình được học trên validation, khóa lại, rồi mới chấm test đúng một lần."
+
+### Trang 20 -- Một hàm cụ thể (~110 từ)
+
+> "Để thấy LAVE hoạt động thế nào, em đưa một hàm có lỗ hổng trong test Devign đi theo luồng trên biểu đồ.
+> Đầu tiên, bước tiền xử lý trích xuất CodeT5, TF-IDF, CPG và ví dụ một lần, dùng chung cho mọi bước sau. 
+> Nhánh SRC-34 tính 34 đặc trưng nền. Với hàm này, cổng gộp cho 0,453, rất gần 0,5, tức các bộ phân loại trên đặc trưng mã chưa chắc chắn. PQVE, chỉ dùng nhánh này, cho 0,437, thấp hơn ngưỡng 0,46 nên đoán sai.
+> Tiếp theo là vòng lặp 14 lượt gọi Qwen. Với prompt GRACE đầy đủ, điểm chỉ là 0,0156, nên GRACE bỏ sót hàm này. Nhưng khi chỉ đảo nhãn của ví dụ, điểm nhảy lên 0,9992, nên độ nhạy khi đảo nhãn rất lớn, khoảng âm 11.
+> Cuối cùng, bộ gộp LAVE nhận 47 biến, tạo thêm 102 tích, cho xác suất 0,632, cao hơn ngưỡng 0,42, nên dự đoán đúng."
 
 ---
 
-## Phần 04: Đánh giá thực nghiệm (Slides 16–21, dự kiến ~4 phút)
+## Phần 4: Đánh giá (trang 21–25, ~2 phút)
 
-### Slide 16 -- Kết quả chính trên split test (~50 từ)
+### Trang 21 -- Mục lục: Phần 4 Đánh giá (~20 từ)
 
-> "Bước sang phần bốn, biểu đồ cho thấy trên split test của cả Devign và ReVeal, LAVE đạt AP, AUROC và MCC cao nhất, AUROC 0,7353 và 0,8107. Ngưỡng của mọi mô hình đều được khóa trên validation. Tuy vậy, phép so sánh quyết định là ở slide tiếp theo."
+> "Một hàm thì chưa đủ để kết luận, vì vậy phần thứ tư sẽ giúp em đánh giá được phương pháp LAVE trên toàn bộ tập test."
 
-### Slide 17 -- Bằng chứng hiệu quả: LAVE so với PQVE (~90 từ)
+### Trang 22 -- Kết quả chính trên split test (~25 từ)
 
-> "Phép so sánh quan trọng nhất là LAVE với PQVE, vì cả hai dùng cùng 34 đặc trưng nền của mã nguồn, LAVE chỉ thêm tín hiệu từ Qwen và các tích tương tác. Trên Devign, AUROC tăng 0,0230 và MCC tăng 0,0613. Trên ReVeal, AUROC tăng 0,0267 và MCC tăng 0,0701. Cả bốn khoảng tin cậy 95% đều nằm trên 0. Với AP, mức tăng 0,1295 trên ReVeal có khoảng tin cậy hỗ trợ, còn trên Devign tăng 0,0149 nhưng khoảng tin cậy vẫn chứa 0, nên em chưa khẳng định."
+> "Trên tập test, so với GRACE, SUP-LR và PQVE, LAVE cao nhất ở cả ba chỉ số, trên cả 2 bộ dữ liệu Devign và ReVeal."
 
-### Slide 18 -- Khi bỏ 102 tích tương tác: PQVE, LAVE-47, LAVE (~90 từ)
+### Trang 23 -- Đóng góp của nhánh LLM: LAVE so với PQVE (~75 từ)
 
-> "Để tách đóng góp, em đặt ba mô hình cạnh nhau: PQVE 34 đặc trưng, LAVE-47 thêm 10 điểm và 3 độ nhạy của Qwen, và LAVE đầy đủ thêm 102 tích tương tác. LAVE-47 đã tốt hơn PQVE về MCC trên Devign và AP trên cả hai bộ. Nhưng chỉ LAVE đầy đủ vượt PQVE ở cả AUROC lẫn MCC trên cả hai bộ. Các tích không tốn thêm lượt gọi LLM nào. Em cũng thừa nhận chúng chủ yếu giúp ReVeal, AP tăng 0,0794, còn trên Devign gần như không thêm."
+> "Ở những bước trước em đã trình bày về PQVE, đây là một mô hình tương tự LAVE, nhưng chỉ nhận đầu vào là những đặc trưng mã nguồn. 
+> Kết quả đối chứng cho thấy điểm số của LAVE đang vượt trội so với PQVE, minh chứng ở việc các phép so sánh hiệu số đều cho kết luận có lợi cho LAVE. Điều đó đã chứng minh được rằng phần tín hiệu thêm từ LLM thật sự có ích cho việc phân loại các hàm có lỗ hổng."
 
-### Slide 19a -- Ma trận nhầm lẫn: LAVE sửa được gì so với PQVE (~75 từ)
+### Trang 24 -- Đóng góp của các khối đầu vào (~80 từ)
 
-> "Xét ở mức từng hàm tại ngưỡng đã khóa, LAVE tác động khác nhau trên hai bộ. Trên Devign, LAVE chủ yếu tăng phát hiện: sửa 308 ca sai của PQVE, làm sai thêm 234, ròng tăng 74 ca đúng và F1 lên 0,656. Trên ReVeal, nơi hàm lỗi chỉ chiếm khoảng 10%, LAVE chủ yếu xóa cảnh báo giả, số báo giả giảm từ 201 xuống 108 và Precision tăng từ 0,36 lên 0,49."
+> "Để biết mỗi khối đầu vào đóng góp bao nhiêu vào kết quả chung của phương pháp, em dựng thêm mô hình trung gian LAVE-47, tức LAVE bỏ 102 tích tương tác. Ba mô hình PQVE, LAVE-47 và LAVE tạo thành một chuỗi, mỗi bước chỉ thêm đúng một khối.
+> Trên Devign, chỉ cần thêm điểm và độ nhạy từ LLM là mô hình đã tốt hơn rõ, còn thêm tích tương tác gần như không thêm gì. Trên ReVeal thì ngược lại, tách riêng từng khối thì chưa khối nào đủ bằng chứng, nhưng gộp cả hai thì LAVE tốt hơn PQVE rõ rệt.
+> Như vậy, trên Devign, mức cải thiện của LAVE chủ yếu đến từ điểm và độ nhạy của LLM, còn trên ReVeal, hai khối cùng đóng góp và không tách rời được."
 
-### Slide 19b -- Phân tích đóng góp của các thành phần: đảo nhãn rõ nhất (~80 từ)
+> *Nếu Hội đồng hỏi LAVE sửa được gì ở mức từng hàm: mở `nen.pdf`, trang "LAVE sửa được gì so với PQVE".*
 
-> "Để biết lợi ích đến từ đâu, em bỏ lần lượt từng khối và từng nhóm tín hiệu. Không khối nào riêng lẻ đạt biên ở cả AUROC lẫn MCC, nên lợi ích của LAVE là cộng dồn. Trong các tín hiệu GRACE, phản ứng khi nhãn ví dụ bị đảo đóng góp rõ nhất: trên ReVeal, bỏ nó làm MCC giảm 0,043, vượt biên. Ngược lại, xóa nhãn và ví dụ ngẫu nhiên gần như không đóng góp về xếp hạng."
+### Trang 25 -- Đóng góp của từng tín hiệu từ LLM (~75 từ)
 
-### Slide 21 -- Chi phí và độ tin cậy: ba câu hỏi cần trả lời thẳng (~95 từ)
-
-> "Em xin chủ động trả lời ba câu hỏi. Về chi phí, LAVE cần 14 lượt gọi Qwen, gấp 14 lần GRACE, nhưng mỗi lượt chỉ đọc logit token đầu và chạy song song được, và bốn lượt gần như không đóng góp có thể bỏ. Về chồng lấn, 65% hàm test Devign thuộc commit đã có trong train. Việc LAVE và PQVE cùng đặc trưng nền làm phép so sánh công bằng hơn, nhưng chưa đủ để khẳng định chồng lấn không ảnh hưởng mức chênh. Cuối cùng, test đã được xem khi thăm dò, nên kết quả có thể lạc quan."
+> "Đi sâu hơn vào nhánh LLM, em lần lượt bỏ từng tín hiệu khỏi LAVE rồi huấn luyện lại. 
+> Hai tín hiệu đóng góp đáng kể là phản ứng khi đảo nhãn và CPG trong prompt GRACE, nhưng chỉ trên ReVeal. Bỏ một trong hai, LAVE phân loại kém đi rõ rệt, còn khả năng xếp hạng chỉ giảm nhẹ. Phản ứng khi bỏ nhãn và ví dụ ngẫu nhiên thì gần như không đóng góp, cả về phân loại lẫn xếp hạng. Trên Devign, bỏ riêng từng tín hiệu đều không làm LAVE giảm đáng kể.
+> Điều này khớp với RQ2: chính nhãn của ví dụ, thứ làm GRACE dao động, lại là nguồn tín hiệu có ích nhất khi được đo đúng cách."
 
 ---
 
-## Phần 05: Kết luận và hướng phát triển (Slides 22–24, dự kiến ~2 phút)
+## Phần 5: Kết luận (trang 26–29, ~1,5 phút)
 
-### Slide 22 -- Kết luận và hạn chế (~85 từ)
+### Trang 26 -- Mục lục: Phần 5 Kết luận (~10 từ)
 
-> "Tóm lại, năm câu hỏi đầu cho thấy trên bản tái lập, đồ thị và ví dụ không giúp LLM xếp hạng tốt hơn, ví dụ chỉ dịch chuyển điểm và LLM phản ứng theo nhãn ví dụ. Câu hỏi thứ sáu trả lời có: LAVE biến chính phản ứng đó thành tín hiệu và vượt PQVE trên cả hai bộ dữ liệu. Em cũng nhận thức các hạn chế, quan trọng nhất là split test đã được xem trong giai đoạn thăm dò, mới thử một LLM, và chi phí 14 lượt gọi cho mỗi hàm."
+<!-- > "Cuối cùng là phần kết luận." -->
+> Và cuối cùng, em xin phép được tổng kết lại những ý chính được em rút ra trong toàn bộ quá trình nghiên cứu
 
-### Slide 23 -- Hướng phát triển (~70 từ)
+### Trang 27 -- Trả lời sáu câu hỏi (~80 từ)
 
-> "Từ các hạn chế đó, em đề xuất năm hướng. Ưu tiên trước nhất là chạy lại LAVE đã khóa trên dữ liệu chưa từng xem như PrimeVul, rồi lặp lại trên nhiều LLM. Để giảm chi phí, có thể bỏ bốn lượt gọi gần như không đóng góp hoặc chỉ gọi LLM cho các hàm mà bộ phân loại trên mã chưa chắc chắn. Xa hơn là mở rộng sang ngôn ngữ khác và định vị dòng gây lỗi."
+<!-- > "Tóm lại, trên bản tái lập, đồ thị và ví dụ không giúp Qwen xếp hạng tốt hơn. Ví dụ chỉ dịch chuyển điểm và tác động qua nhãn, cặp đối lập cũng không giúp. Câu thứ sáu thì trả lời là có: mức thay đổi điểm khi đổi prompt là tín hiệu có ích, LAVE vượt PQVE ở AUROC và MCC trên cả hai bộ. Khóa luận có hai đóng góp: bản tái lập có đối chứng của GRACE và phương pháp LAVE." -->
+> Xét trên môi trường thực nghiệm hiện tại, em nhận thấy rằng lợi ích từ các thành phần như ví dụ tương đồng và Đồ thị thuộc tính mã nguồn đến kết quả chung của GRACE đang chưa được tái lập, khi mà ví dụ tương đồng chỉ dịch chuyển điểm dự đoán chứ không giúp mô hình phân biệt tốt hơn, tác động của ví dụ đến từ nhãn chứ không đến từ mã nguồn của ví dụ, còn đồ thị thuộc tính mã nguồn chưa được LLM tận dụng để xếp hạng tốt hơn. Ngay cả cải tiến đưa cặp ví dụ đối lập cũng không thể nâng khả năng xếp hạng của phương pháp.
+> Tuy vậy, từ phát hiện rằng mức thay đổi điểm dự đoán khi prompt thay đổi có chứa thông tin giúp phân loại, em đã đưa ra được cải tiến LAVE. LAVE dùng cả điểm dự đoán lẫn mức thay đổi điểm giữa các cấu hình prompt, kết hợp với đặc trưng mã nguồn. Kết quả là LAVE tốt hơn PQVE, mô hình chỉ dùng đặc trưng mã nguồn, cả về AUROC lẫn MCC trên cả hai bộ dữ liệu, và phản ứng của LLM khi đảo nhãn là tín hiệu đóng góp rõ nhất, nhất là trên ReVeal.
 
-### Slide 24 -- Cảm ơn (~20 từ)
+### Trang 28 -- Hạn chế và hướng phát triển (~150 từ)
 
-> "Phần trình bày của em đến đây là kết thúc. Em xin chân thành cảm ơn Hội đồng đã lắng nghe và kính mời Hội đồng đặt câu hỏi."
+> "Tuy vậy, nghiên cứu của em vẫn còn những hạn chế phải thừa nhận.
+> Về những hạn chế của việc tái lập và thực nghiệm. Split test đã được xem trong giai đoạn thăm dò. Với bộ dữ liệu Devign, 65% hàm test thuộc commit đã có trong train, và điều đó ảnh hưởng lớn đến kết quả của các bộ phân loại trên đặc trưng mã, nên khoảng cách giữa LAVE, PQVE với GRACE trên Devign có thể lớn hơn so với khi gặp mã từ commit mới. Và hạn chế thứ ba là việc điều kiện thực nghiệm tương đối hẹp, khi mới thực nghiệm được trên một LLM và trên hai bộ dữ liệu C/C++. 
+    > Vì vậy, những kết luận em đưa ra chỉ đúng trong điều kiện thực nghiệm này. 
+    > Để khắc phục, em sẽ chạy lại LAVE đã khóa trên một bộ dữ liệu khác PrimeVul, lặp lại với một mô hình LLM và ngôn ngữ lập trình khác để có thể mở rộng được phạm vi kết luận
+> Ngoài ra, trong phương pháp đề xuất của em vẫn còn một số hạn chế. 
+    > Thứ nhất là việc tiêu tốn nhiều tài nguyên LLM cho mỗi hàm 
+    > các đặc trưng mã nguồn phụ thuộc split train
+> Để có thể khắc phục được những hạn chế trên, em cần phải 
+    > giảm số lượt gọi LLM, bằng cách lược bỏ những cấu hình prompt gần như không đóng góp, như cấu hình ví dụ không kèm nhãn và cấu hình ví dụ ngẫu nhiên, và chỉ gọi LLM khi bộ phân loại trên mã chưa chắc chắn, 
+    > kiểm chứng trên dữ liệu chia theo commit
 
-> *Slide 25–27 (Phụ lục A, B, C) chỉ mở khi Hội đồng hỏi về khác biệt giữa bài báo và mã nguồn GRACE (A), quy trình làm sạch train (B) hoặc pool cặp đối lập B3 (C).*
+### Trang 29 -- Cảm ơn (~20 từ)
+
+> "Phần trình bày của em đến đây là kết thúc. Em xin cảm ơn Hội đồng đã lắng nghe và kính mời Hội đồng đặt câu hỏi."
+

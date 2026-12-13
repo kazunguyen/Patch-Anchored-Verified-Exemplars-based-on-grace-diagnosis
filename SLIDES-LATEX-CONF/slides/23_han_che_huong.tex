@@ -1,0 +1,28 @@
+% !TeX root = ../main.tex
+% Hai khối hạn chế: của tái lập và thực nghiệm (kèm hướng khắc phục), của phương pháp LAVE (kèm hướng cải tiến)
+\newcommand{\hcitem}[2]{\item[\textcolor{darkred}{$\bullet$}] #1\\[-1pt]{\color{darkgreen}$\Rightarrow$ #2}}
+\begin{frame}[t]{Hạn chế và hướng phát triển}
+\vspace{0.4em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    {\bfseries\color{uetblue} Tái lập và thực nghiệm}
+    \begin{itemize}\setlength{\itemsep}{5pt}
+      \hcitem{Test đã được xem, 65\% hàm test Devign trùng commit train\src{13}}{Chạy lại LAVE đã khóa trên \textbf{PrimeVul}\src{12}}
+      \hcitem{Một LLM, hai bộ dữ liệu C/C++}{Thêm LLM và ngôn ngữ khác}
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{3.4cm}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\bfseries\color{accent} Phương pháp LAVE}
+    \begin{itemize}\setlength{\itemsep}{5pt}
+      \hcitem{14 lượt gọi LLM cho mỗi hàm}{Bỏ cấu hình prompt không đóng góp, chỉ gọi LLM khi $p_{\mathrm{gate}}$ gần 0,5}
+      \hcitem{Đặc trưng mã phụ thuộc split train}{Kiểm chứng trên dữ liệu chia theo commit}
+    \end{itemize}
+  \end{column}
+\end{columns}
+
+\vspace{0.3em}
+\takeaway{Kết luận chỉ đúng trong điều kiện thực nghiệm: Qwen3-Coder, Devign và ReVeal}
+\end{frame}

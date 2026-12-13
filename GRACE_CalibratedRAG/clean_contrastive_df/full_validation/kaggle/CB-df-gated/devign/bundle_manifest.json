@@ -1,0 +1,25 @@
+{
+  "arm": "CB-df-gated",
+  "files": {
+    "b3_native_runtime.py": "960d3e35589ebd6dc31f0a70db9f809614afdb92e0132c91e27718383f21386f",
+    "grace_runtime_contract.py": "439d31bfe4324b79d9b119d7178fa290bac651f4be336a1217573bfd86bd5477",
+    "inference_runtime_lock.json": "4c9c3bcff5e9fd32532d7edf85df7a961e45ec9c64bee3df8833d986a2eb276e",
+    "kaggle_run.py": "3838ee8052aa01323b8dbdd0f2ef82c28b6af809eca26d1b6a78e04d79e2196e",
+    "kaggle_setup.py": "5f1233c00de177bae77c6aab9c03ef90be4ff89d0a7ac54e7fffddd2452c62db",
+    "seed_42/devign/validation/prompts.jsonl": "88c2fd7535c12556e2f33a94d3834ceef24920707e388a0e0937d4b1fa9a1d42",
+    "workflow_io.py": "7cfbaeedf565fe0dcde4dba95a27c7ed388e02a1f64a3406b54d171f85a25751"
+  },
+  "groups": {
+    "seed_42/devign/validation": {
+      "count": 2732,
+      "dataset": "devign",
+      "historical_match": false,
+      "path": "seed_42/devign/validation/prompts.jsonl",
+      "prompt_set_sha256": "2f55e3103831d54ef8eb1404342e238bf9fca6ffca4ca7b86a799bdcfc355390",
+      "seed": 42
+    }
+  },
+  "runtime_sha256": "4c9c3bcff5e9fd32532d7edf85df7a961e45ec9c64bee3df8833d986a2eb276e",
+  "schema": "grace_kaggle_bundle_v1",
+  "split": "validation"
+}

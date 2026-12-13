@@ -1,0 +1,15 @@
+% !TeX root = ../main.tex
+% Slide 4 của Phần 01: năm khoảng trống của bài báo gốc, diễn đạt theo Mục 1.2 của báo cáo
+\begin{frame}[t]{Khoảng trống của thực nghiệm gốc}
+\vspace{0.1em}
+{\small
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \item \textbf{Tái lập?} GRACE có tái lập được trên LLM khác, đặc biệt LLM mã nguồn mở, không? \src{1}
+  \item \textbf{Nghiêng bao nhiêu?} Mô hình nghiêng về kết luận nào, và nghiêng bao nhiêu? GRACE chỉ đọc nhãn rời trong phản hồi của LLM. Để biết điều đó, ta cần \textbf{điểm dự đoán}.
+  \item \textbf{Tác động thế nào?} Thông tin bổ sung tác động đến điểm dự đoán của LLM như thế nào? Ví dụ kèm \textbf{nhãn} nên đổi nhãn có thể đổi dự đoán.
+  \item \textbf{Phân loại tốt hơn hay dự đoán nhiều hơn?} F1 cao chưa đủ để kết luận mô hình phân biệt tốt. Bộ luôn đoán có lỗ hổng đạt \textbf{62,95\%} F1 trên Devign.\src{15}
+  \item \textbf{Mức thay đổi điểm dự đoán có tín hiệu không?} Những thay đổi về điểm dự đoán khi thay đổi prompt có cung cấp thêm tín hiệu giúp phân loại không.
+\end{enumerate}
+}
+\end{frame}

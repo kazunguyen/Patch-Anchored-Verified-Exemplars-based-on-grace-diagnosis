@@ -1,0 +1,327 @@
+\chapter{Đánh giá và kết luận}
+
+Chương này trình bày kết quả của phương pháp đề xuất theo ba vòng đánh giá đã mô tả ở Mục~\ref{sec:cbdf_danhgia}: vòng Pilot trên 500 hàm validation của mỗi bộ dữ liệu, vòng Full Validation để khóa ngưỡng, và vòng Test chạy đúng một lần trên split test. Chỉ số và cách đọc kết quả giống Chương~3. AUROC đo khả năng xếp hạng và không phụ thuộc ngưỡng. AP (average precision, độ chính xác trung bình) cũng chỉ phụ thuộc thứ tự các hàm, nhưng thưởng nhiều hơn khi hàm có lỗ hổng nằm ở đầu danh sách, nên nhạy hơn AUROC trên bộ dữ liệu lệch lớp như ReVeal. MCC đo tương quan giữa nhãn dự đoán và nhãn thật tại một ngưỡng. Hiệu số giữa hai cấu hình được tính bằng bootstrap ghép cặp theo nhóm với 5.000 lượt và đọc theo Bảng~\ref{tab:tieuchi}.
+
+Toàn bộ mã nguồn tái lập và chẩn đoán GRACE, quy trình làm sạch kho cặp lỗi--vá, mã dựng prompt và đánh giá của phương pháp đề xuất, các bản ghi kết quả và manifest kiểm chứng (SHA-256) được lưu trong kho mã nguồn của khóa luận, thư mục \texttt{GRACE\_CalibratedRAG} trên nhánh \texttt{exp/calibrated-rule-rag}.
+
+\section{Kết quả trên tập Pilot}\label{sec:kq_pilot}
+
+\subsection{So sánh các cấu hình}
+
+Bảng~\ref{tab:kq_pilot} nêu chỉ số của mọi cấu hình trên cùng tập Pilot. Hai thẻ quy tắc P1-rule và P2-rule-diff được ghi ở dạng đã hiệu chuẩn ($\lambda = 1$), là dạng cho AUROC cao hơn trên ReVeal. Như đã nêu ở Mục~\ref{sec:cbdf_danhgia}, MCC và F1 trên Pilot được tính tại ngưỡng tốt nhất trên chính tập Pilot nên chỉ mang tính tham khảo.
+
+{\footnotesize
+\singlespacing
+\setlength{\tabcolsep}{2.6pt}
+\begin{longtable}{@{}lcccccccc@{}}
+\caption[Chỉ số của các cấu hình trên tập Pilot (500 hàm validation mỗi bộ dữ liệu).]{Chỉ số của các cấu hình trên tập Pilot (500 hàm validation mỗi bộ dữ liệu). MCC và F1 tính tại ngưỡng tốt nhất trên chính tập Pilot \cite{KQPilotEval,KQCBPilot}.}\label{tab:kq_pilot}\\
+\toprule
+ & \multicolumn{4}{c}{Devign (217 hàm có lỗ hổng)} & \multicolumn{4}{c}{ReVeal (47 hàm có lỗ hổng)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Cấu hình & AUROC & AP & MCC & F1 & AUROC & AP & MCC & F1 \\
+\midrule
+\endfirsthead
+\toprule
+ & \multicolumn{4}{c}{Devign (217 hàm có lỗ hổng)} & \multicolumn{4}{c}{ReVeal (47 hàm có lỗ hổng)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Cấu hình & AUROC & AP & MCC & F1 & AUROC & AP & MCC & F1 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+B0 & 0,5072 & 0,4622 & 0,0714 & 0,2904 & 0,6046 & 0,1629 & 0,1781 & 0,2655 \\*
+B2 (GRACE) & 0,5094 & 0,4565 & 0,0337 & 0,5175 & 0,5613 & 0,1340 & 0,0944 & 0,2059 \\*
+B2-nocpg & 0,5477 & 0,4699 & 0,1014 & 0,5585 & 0,5905 & 0,1637 & 0,1352 & 0,2336 \\
+\midrule
+P1-rule & 0,4860 & 0,4289 & $-0{,}0024$ & 0,4527 & 0,6243 & 0,1612 & 0,1546 & 0,2475 \\*
+P2-rule-diff & 0,4806 & 0,4221 & $-0{,}0010$ & 0,4930 & 0,6295 & 0,1658 & 0,1497 & 0,2469 \\
+\midrule
+P0-df & 0,5813 & 0,4990 & 0,1504 & 0,4951 & 0,6743 & 0,1819 & 0,2527 & 0,3288 \\*
+CB-df & 0,5319 & 0,4590 & 0,0705 & 0,4011 & 0,5554 & 0,2030 & 0,1576 & 0,2299 \\*
+CB-df-diff & 0,5174 & 0,4526 & 0,0724 & 0,3444 & 0,5867 & 0,2369 & 0,2014 & 0,2564 \\*
+\textbf{CB-df-gated} & \textbf{0,5817} & \textbf{0,5018} & \textbf{0,1771} & \textbf{0,5248} & \textbf{0,7141} & \textbf{0,3260} & \textbf{0,3238} & \textbf{0,3929} \\
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/ch5_pilot_auroc.pdf}
+\caption[AUROC và AP của các cấu hình trên tập Pilot.]{AUROC và AP của các cấu hình trên tập Pilot \cite{KQPilotEval,KQCBPilot}.}
+\label{fig:ch5_pilot_auroc}
+\end{figure}
+
+Bảng~\ref{tab:kq_pilot} và Hình~\ref{fig:ch5_pilot_auroc} cho thấy bốn quan sát.
+
+\textbf{Vị trí của ví dụ là can thiệp có tác động lớn nhất:} Chỉ đưa ví dụ của B2 lên trước hàm đích và bỏ CPG (P0-df) đã nâng AUROC từ 0,5094 lên 0,5813 trên Devign và từ 0,5613 lên 0,6743 trên ReVeal, vượt cả B0 và B2-nocpg. Vì P0-df và B2-nocpg cùng không có CPG và dùng cùng ví dụ, chênh lệch giữa hai cấu hình này phản ánh riêng tác động của vị trí.
+
+\textbf{Thẻ quy tắc trừu tượng kém ví dụ mã nguồn thật:} Trên Devign, P1-rule và P2-rule-diff thấp hơn cả B0. Trên ReVeal, chúng cao hơn B0 nhưng vẫn thấp hơn P0-df khoảng 0,045 đến 0,050 AUROC.
+
+\textbf{Dùng cặp sạch cho mọi hàm đích không có lợi:} CB-df và CB-df-diff, vốn luôn chèn cặp sạch gần nhất dù cặp đó gần hay xa hàm đích, có AUROC thấp hơn P0-df rõ rệt trên cả hai bộ dữ liệu. Tuy vậy, trên ReVeal, AP của chúng (0,2030 và 0,2369) đã cao hơn P0-df (0,1819), tức cặp sạch giúp đẩy một số hàm có lỗ hổng lên đầu danh sách dù làm xáo trộn thứ tự ở phần còn lại. Giữa hai cách trình bày cặp, bản vá tối giản (CB-df-diff) cho AUROC và AP cao hơn hai hàm đầy đủ (CB-df) trên ReVeal, còn trên Devign hai cách gần như ngang nhau.
+
+\textbf{Cổng tương đồng kết hợp được ưu điểm của hai nguồn ví dụ:} CB-df-gated đạt AUROC và AP cao nhất trên cả hai bộ dữ liệu, với AUROC 0,7141 và AP 0,3260 trên ReVeal. Trên Devign, AUROC của CB-df-gated (0,5817) gần như bằng P0-df (0,5813).
+
+\subsection{Hiệu số bootstrap của CB-df-gated}
+
+Để biết các chênh lệch trên có đáng tin hay không, em tính hiệu số bootstrap ghép cặp giữa CB-df-gated và ba cấu hình P0-df, B2, B0 trên tập Pilot, với nhóm là commit trên Devign và tệp trên ReVeal (Bảng~\ref{tab:kq_pilot_delta}).
+
+{\footnotesize
+\singlespacing
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.3cm}l>{\centering\arraybackslash}p{3.6cm}>{\centering\arraybackslash}p{3.6cm}@{}}
+\caption[Hiệu số giữa CB-df-gated và các cấu hình khác trên tập Pilot, kèm CI 95\% bằng bootstrap.]{Hiệu số giữa CB-df-gated và các cấu hình khác trên tập Pilot, kèm CI 95\% bằng bootstrap \cite{KQCBBootstrap}.}\label{tab:kq_pilot_delta}\\
+\toprule
+So sánh & Bộ dữ liệu & $\Delta$AP\newline[CI 95\%] & $\Delta$AUROC\newline[CI 95\%] \\
+\midrule
+\endfirsthead
+\toprule
+So sánh & Bộ dữ liệu & $\Delta$AP\newline[CI 95\%] & $\Delta$AUROC\newline[CI 95\%] \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+CB-df-gated $-$ P0-df & Devign & $+0{,}0028$\newline[$-0{,}0514$; $+0{,}0579$] & $+0{,}0004$\newline[$-0{,}0396$; $+0{,}0419$] \\*
+ & ReVeal & $+0{,}1441$\newline[$+0{,}0305$; $+0{,}2514$] & $+0{,}0398$\newline[$+0{,}0014$; $+0{,}0840$] \\
+CB-df-gated $-$ B2 & Devign & $+0{,}0453$\newline[$-0{,}0227$; $+0{,}1106$] & $+0{,}0723$\newline[$+0{,}0056$; $+0{,}1329$] \\*
+ & ReVeal & $+0{,}1919$\newline[$+0{,}0814$; $+0{,}3056$] & $+0{,}1528$\newline[$+0{,}0912$; $+0{,}2246$] \\
+CB-df-gated $-$ B0 & Devign & $+0{,}0396$\newline[$-0{,}0180$; $+0{,}0982$] & $+0{,}0745$\newline[$+0{,}0163$; $+0{,}1327$] \\*
+ & ReVeal & $+0{,}1631$\newline[$+0{,}0541$; $+0{,}2736$] & $+0{,}1095$\newline[$+0{,}0401$; $+0{,}1881$] \\
+\end{longtable}
+}
+
+So với GRACE (B2) và prompt chỉ có mã nguồn (B0), $\Delta$AUROC của CB-df-gated có CI nằm hoàn toàn trên 0 và vượt biên $\delta = 0{,}02$ trên cả hai bộ dữ liệu, nên có bằng chứng lợi ích về xếp hạng trên tập Pilot. Trên ReVeal, $\Delta$AP so với B2 và B0 cũng có CI nằm hoàn toàn trên 0.
+
+So với P0-df, kết quả khác nhau giữa hai bộ dữ liệu. Trên ReVeal, $\Delta$AUROC là $+0{,}0398$ với CI [$+0{,}0014$; $+0{,}0840$], nằm hoàn toàn trên 0 và $\Delta \geq 0{,}02$, nên có bằng chứng lợi ích, và $\Delta$AP là $+0{,}1441$, tức AP gần gấp đôi. Tuy vậy, cận dưới của CI rất gần 0, và tập Pilot của ReVeal chỉ có 47 hàm có lỗ hổng, nên kết luận này cần được kiểm chứng trên toàn split. Trên Devign, $\Delta$AUROC chỉ là $+0{,}0004$ với CI [$-0{,}0396$; $+0{,}0419$], chứa 0 và còn chứa mức từ 0,02 trở lên, nên chưa đủ bằng chứng. MCC cao hơn của CB-df-gated trên Devign ở Bảng~\ref{tab:kq_pilot} vì vậy không phản ánh khả năng xếp hạng tốt hơn, mà chủ yếu đến từ việc ngưỡng được chọn trên chính tập Pilot.
+
+\subsection{Tác động của cổng tương đồng}
+
+Để hiểu vì sao cổng tương đồng có ích trên ReVeal mà không có ích trên Devign, em tách tập Pilot thành hai phần theo trạng thái của cổng và tính AUROC trên từng phần (Bảng~\ref{tab:kq_gate}). Ở phần cổng đóng, CB-df-gated dùng đúng prompt của P0-df, nên hai cấu hình có điểm trùng nhau. Ở phần cổng mở, CB-df-gated dùng đúng prompt của CB-df-diff.
+
+{\footnotesize
+\singlespacing
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}lccccc@{}}
+\caption[AUROC trên hai phần của tập Pilot tách theo trạng thái của cổng tương đồng.]{AUROC trên hai phần của tập Pilot tách theo trạng thái của cổng tương đồng \cite{KQCBBootstrap}.}\label{tab:kq_gate}\\
+\toprule
+ & \multicolumn{2}{c}{Devign} & \multicolumn{2}{c}{ReVeal} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Cấu hình & Cổng mở & Cổng đóng & Cổng mở & Cổng đóng \\
+\midrule
+\endfirsthead
+\toprule
+ & \multicolumn{2}{c}{Devign} & \multicolumn{2}{c}{ReVeal} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Cấu hình & Cổng mở & Cổng đóng & Cổng mở & Cổng đóng \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Số hàm (có lỗ hổng) & 209 (94) & 291 (123) & 143 (14) & 357 (33) \\
+\midrule
+B0 & 0,4713 & 0,5301 & 0,7143 & 0,5715 \\*
+B2 (GRACE) & 0,4819 & 0,5327 & 0,6179 & 0,5314 \\*
+P0-df & 0,4846 & 0,6495 & 0,6645 & 0,6741 \\*
+CB-df-diff & 0,4843 & 0,5398 & 0,8571 & 0,5154 \\*
+\textbf{CB-df-gated} & \textbf{0,4843} & \textbf{0,6495} & \textbf{0,8571} & \textbf{0,6741} \\
+\end{longtable}
+}
+
+Trên ReVeal, ở 143 hàm mà cổng mở, cặp sạch đưa AUROC lên 0,8571, so với 0,6645 của P0-df trên cùng các hàm. Ở 357 hàm còn lại, nếu vẫn chèn cặp sạch như CB-df-diff thì AUROC chỉ còn 0,5154, thấp hơn nhiều so với 0,6741 của P0-df. Như vậy, cặp lỗi--vá sạch có ích khi nó đủ gần hàm đích và có hại khi nó xa hàm đích, và cổng tương đồng giữ được phần có ích mà tránh được phần có hại. Cần lưu ý rằng phần cổng mở trên ReVeal chỉ có 14 hàm có lỗ hổng, và B0 trên phần này cũng đạt 0,7143, cao hơn hẳn trên toàn tập, nên đây có thể là một phần dễ hơn của dữ liệu. Phép so sánh có ý nghĩa là giữa CB-df-diff và P0-df trên cùng phần này.
+
+Trên Devign, ở 209 hàm mà cổng mở, mọi cấu hình đều có AUROC dưới 0,49, và cặp sạch không thay đổi gì so với P0-df (0,4843 và 0,4846). Các hàm Devign có cặp sạch gần chủ yếu thuộc những nhóm hàm mà LLM vốn xếp hạng kém, và cặp sạch chưa đủ để thay đổi điều đó. Ở 291 hàm cổng đóng, P0-df đạt 0,6495, và chính phần này tạo nên toàn bộ lợi thế của P0-df và CB-df-gated trên Devign. Ở phần này, chèn cặp sạch như CB-df-diff cũng làm AUROC giảm xuống 0,5398, khẳng định lại vai trò của cổng.
+
+\section{Kết quả trên toàn bộ split validation}\label{sec:kq_fullval}
+
+P0-df, đối chứng P0-df-flip và cấu hình đầy đủ CB-df-gated được chạy trên toàn bộ split validation (Bảng~\ref{tab:kq_fullval}). Kết quả xác nhận quan sát của vòng Pilot: P0-df có AUROC 0,5892 trên Devign và 0,6153 trên ReVeal, cao hơn B0, B2 và B2-nocpg trên cả hai bộ dữ liệu. CB-df-gated tiếp tục tăng trên cả hai bộ dữ liệu, đạt AUROC 0,5977 (AP 0,5060) trên Devign và 0,6379 (AP 0,1885) trên ReVeal. Ngưỡng cho MCC lớn nhất trên validation của P0-df là 0,01 (Devign) và 0,25 (ReVeal), còn của CB-df-gated là 0,04 (Devign) và 0,37 (ReVeal); các ngưỡng này được khóa cho vòng Test \cite{KQFullVal,KQCBFullVal}.
+
+{\footnotesize
+\singlespacing
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}lcccccc@{}}
+\caption[Chỉ số trên toàn bộ split validation. MCC là giá trị lớn nhất theo ngưỡng trên validation.]{Chỉ số trên toàn bộ split validation. MCC là giá trị lớn nhất theo ngưỡng trên validation \cite{KQFullVal,KQDiagValidation}.}\label{tab:kq_fullval}\\
+\toprule
+ & \multicolumn{3}{c}{Devign (2.732 hàm)} & \multicolumn{3}{c}{ReVeal (2.273 hàm)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Cấu hình & AUROC & AP & MCC & AUROC & AP & MCC \\
+\midrule
+\endfirsthead
+\toprule
+ & \multicolumn{3}{c}{Devign (2.732 hàm)} & \multicolumn{3}{c}{ReVeal (2.273 hàm)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Cấu hình & AUROC & AP & MCC & AUROC & AP & MCC \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+B0 & 0,5346 & 0,4743 & 0,0760 & 0,5644 & 0,1138 & 0,0801 \\*
+B2 (GRACE) & 0,5256 & 0,4501 & 0,0547 & 0,5544 & 0,1050 & 0,0823 \\*
+B2-nocpg & 0,5444 & 0,4631 & 0,0712 & 0,5443 & 0,1072 & 0,0649 \\
+\midrule
+\textbf{P0-df} & 0,5892 & 0,4909 & 0,1150 & 0,6153 & 0,1407 & 0,1271 \\*
+P0-df-flip & 0,4765 & 0,4438 & 0,0418 & 0,5691 & 0,1346 & 0,0777 \\*
+\textbf{CB-df-gated} & \textbf{0,5977} & \textbf{0,5060} & \textbf{0,1352} & \textbf{0,6379} & \textbf{0,1885} & \textbf{0,1673} \\
+\end{longtable}
+}
+
+Độ dịch log-odds theo nhãn hiển thị (Phương trình~\ref{eq:delta_z}) cho thấy cơ chế của mức cải thiện. Với B2, $\Delta z$ là $-2{,}024$ trên Devign và $+0{,}390$ trên ReVeal (Bảng~\ref{tab:delta_z}). Với P0-df, $\Delta z$ là $+9{,}759$ trên Devign và $+11{,}313$ trên ReVeal \cite{KQFullVal}. Khi ví dụ được đặt trước hàm đích, LLM không còn phản ứng ngược chiều với nhãn của ví dụ mà đi theo nhãn đó rất mạnh. Vì ví dụ truy xuất thường có nhãn trùng với nhãn thật của hàm đích nhiều hơn mức ngẫu nhiên, việc đi theo nhãn của ví dụ giúp xếp hạng tốt hơn. Điều này được xác nhận bởi P0-df-flip: khi nhãn hiển thị bị đảo, $\Delta z$ vẫn dương ($+8{,}879$ và $+6{,}477$), tức LLM vẫn đi theo nhãn được ghi, nhưng nay là nhãn sai, nên AUROC giảm xuống 0,4765 trên Devign, dưới cả mức ngẫu nhiên, và 0,5691 trên ReVeal.
+
+\section{Kết quả trên split test}\label{sec:kq_test}
+
+P0-df, P0-df-flip và CB-df-gated được chạy đúng một lần trên split test với ngưỡng đã khóa. Bảng~\ref{tab:kq_test} nêu chỉ số của các cấu hình này cùng các arm của Chương~3 trên cùng các hàm, mỗi cấu hình dùng ngưỡng đã khóa riêng.
+
+{\footnotesize
+\singlespacing
+\setlength{\tabcolsep}{2.6pt}
+\begin{longtable}{@{}lcccccccc@{}}
+\caption[Chỉ số trên split test. MCC và F1 tính tại ngưỡng đã khóa trên validation của từng cấu hình.]{Chỉ số trên split test. MCC và F1 tính tại ngưỡng đã khóa trên validation của từng cấu hình \cite{KQFullTest}.}\label{tab:kq_test}\\
+\toprule
+ & \multicolumn{4}{c}{Devign (2.732 hàm)} & \multicolumn{4}{c}{ReVeal (2.274 hàm)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Cấu hình & AUROC & AP & MCC & F1 & AUROC & AP & MCC & F1 \\
+\midrule
+\endfirsthead
+\toprule
+ & \multicolumn{4}{c}{Devign (2.732 hàm)} & \multicolumn{4}{c}{ReVeal (2.274 hàm)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Cấu hình & AUROC & AP & MCC & F1 & AUROC & AP & MCC & F1 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+B0 & 0,5405 & 0,5153 & 0,0922 & 0,3343 & 0,5740 & 0,1260 & 0,0874 & 0,2129 \\*
+B1 & 0,5335 & 0,5023 & 0,0788 & 0,3457 & 0,5841 & 0,1238 & 0,0523 & 0,1816 \\*
+B2 (GRACE) & 0,5305 & 0,4856 & 0,0597 & 0,5485 & 0,5662 & 0,1221 & 0,0645 & 0,2005 \\*
+B2-flip & 0,5240 & 0,4857 & 0,0337 & 0,5355 & 0,5261 & 0,1051 & 0,0372 & 0,1875 \\*
+B2-nocpg & 0,5332 & 0,4773 & 0,0653 & 0,5635 & 0,5660 & 0,1267 & 0,0492 & 0,1867 \\
+\midrule
+\textbf{P0-df} & \textbf{0,5714} & 0,5051 & \textbf{0,1110} & \textbf{0,5542} & 0,6351 & 0,1594 & 0,1407 & 0,2377 \\*
+P0-df-flip & 0,4759 & 0,4671 & $-0{,}0521$ & 0,4927 & 0,5819 & 0,1621 & 0,0662 & 0,2014 \\*
+\textbf{CB-df-gated} & 0,5704 & \textbf{0,5207} & 0,0860 & 0,5178 & \textbf{0,6611} & \textbf{0,1990} & \textbf{0,1610} & \textbf{0,2556} \\
+\end{longtable}
+}
+
+P0-df và CB-df-gated đạt kết quả vượt trội rõ rệt so với mọi arm của Chương~3 trên cả hai bộ dữ liệu. Trên Devign, CB-df-gated giữ gần như nguyên vẹn AUROC của P0-df (0,5704 so với 0,5714) và có AP cao nhất (0,5207), dù MCC tại ngưỡng khóa 0,04 (0,0860) thấp hơn P0-df tại ngưỡng 0,01 (0,1110). Trên ReVeal, CB-df-gated đạt giá trị cao nhất ở cả bốn chỉ số (AUROC 0,6611, AP 0,1990, MCC 0,1610, F1 0,2556). Bảng~\ref{tab:kq_test_delta} nêu hiệu số bootstrap của P0-df và CB-df-gated so với các cấu hình đối chứng \cite{KQFullTest,KQCBFullTest}, và Hình~\ref{fig:ch5_test_ci} biểu diễn $\Delta$AUROC cùng CI của P0-df.
+
+{\footnotesize
+\singlespacing
+\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.3cm}l>{\centering\arraybackslash}p{3.2cm}>{\centering\arraybackslash}p{3.2cm}>{\centering\arraybackslash}p{3.2cm}@{}}
+\caption[Hiệu số giữa P0-df và các cấu hình khác trên split test, kèm CI 95\% bằng bootstrap.]{Hiệu số giữa P0-df và các cấu hình khác trên split test, kèm CI 95\% bằng bootstrap \cite{KQFullTest}.}\label{tab:kq_test_delta}\\
+\toprule
+So sánh & Bộ dữ liệu & $\Delta$AP\newline[CI 95\%] & $\Delta$AUROC\newline[CI 95\%] & $\Delta$MCC\newline[CI 95\%] \\
+\midrule
+\endfirsthead
+\toprule
+So sánh & Bộ dữ liệu & $\Delta$AP\newline[CI 95\%] & $\Delta$AUROC\newline[CI 95\%] & $\Delta$MCC\newline[CI 95\%] \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+P0-df $-$ B2 & Devign & $+0{,}0195$\newline[$-0{,}0108$; $+0{,}0516$] & $+0{,}0409$\newline[$+0{,}0079$; $+0{,}0778$] & $+0{,}0513$\newline[$-0{,}0030$; $+0{,}1130$] \\*
+ & ReVeal & $+0{,}0373$\newline[$+0{,}0155$; $+0{,}0649$] & $+0{,}0689$\newline[$+0{,}0269$; $+0{,}1119$] & $+0{,}0763$\newline[$+0{,}0120$; $+0{,}1403$] \\
+P0-df $-$ B2-nocpg & Devign & $+0{,}0278$\newline[$-0{,}0004$; $+0{,}0566$] & $+0{,}0383$\newline[$+0{,}0066$; $+0{,}0722$] & $+0{,}0457$\newline[$-0{,}0077$; $+0{,}1025$] \\*
+ & ReVeal & $+0{,}0327$\newline[$+0{,}0079$; $+0{,}0610$] & $+0{,}0691$\newline[$+0{,}0271$; $+0{,}1091$] & $+0{,}0916$\newline[$+0{,}0245$; $+0{,}1583$] \\
+P0-df $-$ B1 & Devign & $+0{,}0028$\newline[$-0{,}0233$; $+0{,}0299$] & $+0{,}0379$\newline[$+0{,}0107$; $+0{,}0680$] & $+0{,}0322$\newline[$-0{,}0215$; $+0{,}0876$] \\*
+ & ReVeal & $+0{,}0355$\newline[$+0{,}0139$; $+0{,}0611$] & $+0{,}0510$\newline[$+0{,}0095$; $+0{,}0915$] & $+0{,}0884$\newline[$+0{,}0280$; $+0{,}1485$] \\
+P0-df $-$ B0 & Devign & $-0{,}0102$\newline[$-0{,}0374$; $+0{,}0192$] & $+0{,}0309$\newline[$+0{,}0027$; $+0{,}0614$] & $+0{,}0189$\newline[$-0{,}0339$; $+0{,}0749$] \\*
+ & ReVeal & $+0{,}0334$\newline[$+0{,}0096$; $+0{,}0603$] & $+0{,}0611$\newline[$+0{,}0151$; $+0{,}1065$] & $+0{,}0533$\newline[$-0{,}0070$; $+0{,}1131$] \\
+P0-df $-$ P0-df-flip & Devign & $+0{,}0380$\newline[$+0{,}0072$; $+0{,}0705$] & $+0{,}0955$\newline[$+0{,}0564$; $+0{,}1355$] & $+0{,}1631$\newline[$+0{,}0932$; $+0{,}2348$] \\*
+ & ReVeal & $-0{,}0027$\newline[$-0{,}0340$; $+0{,}0256$] & $+0{,}0532$\newline[$-0{,}0029$; $+0{,}1106$] & $+0{,}0746$\newline[$-0{,}0012$; $+0{,}1512$] \\
+\midrule
+CB-df-gated $-$ P0-df & Devign & $+0{,}0156$\newline[$-0{,}0048$; $+0{,}0338$] & $-0{,}0011$\newline[$-0{,}0173$; $+0{,}0146$] & $-0{,}0251$\newline[$-0{,}0592$; $+0{,}0073$] \\*
+ & ReVeal & $+0{,}0396$\newline[$+0{,}0123$; $+0{,}0675$] & $+0{,}0260$\newline[$+0{,}0052$; $+0{,}0482$] & $+0{,}0202$\newline[$-0{,}0207$; $+0{,}0624$] \\
+CB-df-gated $-$ B2 & Devign & $+0{,}0351$\newline[$+0{,}0054$; $+0{,}0642$] & $+0{,}0399$\newline[$+0{,}0104$; $+0{,}0707$] & $+0{,}0263$\newline[$-0{,}0242$; $+0{,}0773$] \\*
+ & ReVeal & $+0{,}0769$\newline[$+0{,}0453$; $+0{,}1086$] & $+0{,}0950$\newline[$+0{,}0576$; $+0{,}1340$] & $+0{,}0965$\newline[$+0{,}0367$; $+0{,}1578$] \\
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/ch5_test_ci.pdf}
+\caption[Hiệu số AUROC giữa P0-df và các cấu hình khác trên split test, kèm CI 95\%.]{Hiệu số AUROC giữa P0-df và các cấu hình khác trên split test, kèm CI 95\%. Đường nét đứt là biên $\delta = 0{,}02$ \cite{KQFullTest}.}
+\label{fig:ch5_test_ci}
+\end{figure}
+
+Theo tiêu chí ở Bảng~\ref{tab:tieuchi}, kết quả được đọc như sau.
+
+Với tập dữ liệu Devign: $\Delta$AUROC của P0-df so với B2, B2-nocpg, B1 và B0 lần lượt là $+0{,}0409$, $+0{,}0383$, $+0{,}0379$ và $+0{,}0309$, đều có CI nằm hoàn toàn trên 0 và $\Delta \geq 0{,}02$, nên có bằng chứng lợi ích về xếp hạng so với mọi arm của Chương~3. $\Delta$MCC của bốn cặp này đều có CI chứa 0 và còn chứa mức từ 0,03 trở lên, nên chưa đủ bằng chứng về phân loại tại ngưỡng. So với P0-df-flip, cả ba chỉ số đều có CI nằm hoàn toàn trên 0.
+
+Với tập dữ liệu ReVeal: $\Delta$AUROC so với B2, B2-nocpg, B1 và B0 lần lượt là $+0{,}0689$, $+0{,}0691$, $+0{,}0510$ và $+0{,}0611$, đều có bằng chứng lợi ích. $\Delta$AP của cả bốn cặp đều có CI nằm hoàn toàn trên 0. $\Delta$MCC so với B2 ($+0{,}0763$), B2-nocpg ($+0{,}0916$) và B1 ($+0{,}0884$) có CI nằm hoàn toàn trên 0 và vượt biên $0{,}03$, nên có bằng chứng lợi ích cả về phân loại, còn so với B0 thì chưa đủ bằng chứng. So với P0-df-flip, CI của $\Delta$AUROC chứa 0, nên trên ReVeal chưa khẳng định được việc đảo nhãn làm xếp hạng kém đi.
+
+Về F1-score, chỉ số mà bài báo gốc dùng, P0-df trên Devign đạt 0,5542 với ngưỡng khóa rất thấp 0,01, vẫn thấp hơn mức 0,6295 của bộ phân loại luôn dự đoán có lỗ hổng \cite{KQConstantNocpg}. Ngưỡng thấp như vậy cho thấy điểm của P0-df trên Devign dồn sát về 0 cho phần lớn các hàm, và mức cải thiện của P0-df nằm ở thứ tự xếp hạng hơn là ở việc chọn được một điểm hoạt động tốt.
+
+Trên split test, $\Delta z$ của P0-df là $+9{,}644$ trên Devign và $+12{,}118$ trên ReVeal, còn của P0-df-flip là $+8{,}717$ và $+6{,}116$ \cite{KQFullTest}, nhất quán với kết quả trên validation: trong bố cục Demo-First, LLM đi theo nhãn được ghi của ví dụ, và lợi ích của P0-df đến từ việc nhãn được ghi là nhãn thật.
+
+Đối với CB-df-gated trên split test \cite{KQCBFullTest}, kết quả xác nhận lại xu hướng của vòng Pilot trên quy mô lớn hơn nhiều (2.274 hàm ReVeal với 230 hàm có lỗ hổng, 2.732 hàm Devign với 1.255 hàm có lỗ hổng):
+\begin{itemize}
+\item Trên ReVeal, CB-df-gated vượt có ý nghĩa thống kê chính P0-df về cả AUROC ($+0{,}0260$, CI 95\% [$+0{,}0052$; $+0{,}0482$]) lẫn AP ($+0{,}0396$, CI 95\% [$+0{,}0123$; $+0{,}0675$]), và vượt B2 trên cả bốn chỉ số (AUROC $+0{,}0950$, AP $+0{,}0769$, MCC $+0{,}0965$, F1 $+0{,}0551$, mọi CI 95\% đều nằm hoàn toàn trên 0). Tách theo trạng thái cổng, trên 529 hàm cổng mở (54 hàm có lỗ hổng), AUROC tăng từ 0,5390 (P0-df) lên 0,6729 (CB-df-gated) và AP tăng hơn gấp đôi từ 0,1448 lên 0,3133, trong khi 1.745 hàm fallback giữ nguyên thứ hạng (AUROC 0,6626 so với 0,6621).
+\item Trên Devign, CB-df-gated vượt có ý nghĩa thống kê B2 cả về AUROC ($+0{,}0399$, CI 95\% [$+0{,}0104$; $+0{,}0707$]) lẫn AP ($+0{,}0351$, CI 95\% [$+0{,}0054$; $+0{,}0642$]), và có AUROC gần như trùng với P0-df ($-0{,}0011$, CI 95\% [$-0{,}0173$; $+0{,}0146$]). Trên 910 hàm cổng mở của Devign Test (449 hàm có lỗ hổng), AUROC của hai cấu hình xấp xỉ nhau (0,5589 so với 0,5600) nhưng AP của CB-df-gated tăng từ 0,5308 lên 0,5650.
+\end{itemize}
+
+\section{Thảo luận}\label{sec:thaoluan}
+
+Kết quả của ba vòng đánh giá cho phép trả lời câu hỏi nghiên cứu RQ6 theo từng thành phần của phương pháp.
+
+\textbf{Bố cục Demo-First và bỏ CPG:} Đây là thành phần có bằng chứng mạnh nhất, vì đã được kiểm chứng trên toàn bộ split validation và split test. Chỉ đổi vị trí của chính ví dụ mà GRACE truy xuất, không đổi mô hình, không đổi ví dụ, đã tăng AUROC so với GRACE thêm 0,0409 trên Devign và 0,0689 trên ReVeal, và trên ReVeal tăng cả AP lẫn MCC. Cơ chế được thể hiện rõ qua $\Delta z$: ở cuối prompt, LLM phản ứng ngược chiều hoặc trung tính với nhãn của ví dụ, còn ở đầu prompt, LLM đi theo nhãn đó. Kết quả này cho thấy kết luận âm tính về ví dụ minh họa ở RQ1, RQ2 và RQ4 phụ thuộc vào vị trí của ví dụ trong prompt chứ không phải một giới hạn cố hữu của In-context Learning trên bài toán này. Mặt khác, P0-df-flip cho thấy LLM dựa rất mạnh vào nhãn được ghi, nên chất lượng của ví dụ, nhất là tính đúng đắn của nhãn, trở nên quan trọng hơn khi dùng bố cục này.
+
+\textbf{Cặp lỗi--vá sạch và biểu diễn cô đọng:} Trên tập Pilot, cặp sạch chỉ có ích khi đủ gần hàm đích. Khi được dùng cho mọi hàm, cặp sạch làm AUROC giảm so với P0-df, dù vẫn tăng AP trên ReVeal. Bản vá tối giản tốt hơn hai hàm đầy đủ trên ReVeal và ngang nhau trên Devign. Một lý do có thể là khối ví dụ đối lập luôn mang nhãn ``có lỗ hổng'' cho hàm minh họa, nên với hàm đích không liên quan, nó đẩy điểm theo một hướng cố định mà không cung cấp thông tin phân biệt.
+
+\textbf{Cổng tương đồng:} Cổng là thành phần làm cho cặp sạch trở nên có ích. Trên ReVeal, cổng giữ lợi ích của cặp sạch ở các hàm gần kho cặp và rơi về P0-df ở các hàm còn lại, nhờ đó CB-df-gated vượt có ý nghĩa thống kê chính P0-df cả về AUROC lẫn AP trên cả tập Pilot lẫn split test đầy đủ. Trên Devign, cổng bảo toàn hiệu năng xếp hạng của P0-df trên cả Pilot lẫn split test (và cải thiện AP ở nhóm cổng mở), tránh được hiện tượng tụt điểm như khi dùng cặp sạch cho toàn bộ dữ liệu.
+
+\textbf{So với hình thức ví dụ trừu tượng:} Cả P0-df lẫn CB-df-gated đều vượt thẻ quy tắc trừu tượng trên hai bộ dữ liệu. Giữ mã nguồn cụ thể làm điểm neo, và đặt mã đó đúng vị trí, có lợi hơn chưng cất ví dụ thành quy tắc khi bộ truy xuất quy tắc còn chưa chính xác.
+
+Một ưu điểm thực tế của phương pháp là chi phí suy luận không tăng so với GRACE: mỗi hàm đích vẫn chỉ cần một lượt gọi LLM, và prompt còn ngắn hơn vì không có khối CPG. Phần chi phí tăng thêm nằm ở pha ngoại tuyến, chủ yếu là công kiểm định kho cặp lỗi--vá, chỉ cần làm một lần cho mỗi bộ dữ liệu.
+
+\section{Hạn chế}\label{sec:hanche}
+
+\textbf{Các biến thể bỏ cổng mới chạy trên Pilot và hiệu quả trên Devign chưa vượt P0-df:} CB-df-gated đã được kiểm chứng đầy đủ trên Full Validation và Full Test với ngưỡng khóa độc lập \cite{KQCBFullVal,KQCBFullTest}, nhưng hai cấu hình đối chứng bỏ cổng (CB-df và CB-df-diff) mới được chạy trên tập Pilot 500 hàm để xác định vai trò của cổng tương đồng. Ngoài ra, trên Devign Test, CB-df-gated chỉ tương đương P0-df về AUROC ($-0{,}0011$) chứ chưa tạo được bước nhảy như trên ReVeal.
+
+\textbf{Ngưỡng của cổng tương đồng chưa được khảo sát:} Ngưỡng $\gamma = 0{,}25$ được đặt trước và không điều chỉnh, nhưng em cũng chưa khảo sát độ nhạy của kết quả theo $\gamma$, chưa thử các độ đo khác cho cổng, và cổng hiện chỉ so hàm đích với hàm có lỗ hổng của cặp mà không xét hàm đã vá.
+
+\textbf{Chất lượng và độ phủ của kho cặp sạch:} Việc kiểm định ngữ nghĩa từng diff do một trợ lý AI thực hiện theo bộ tiêu chí cố định, kết hợp các bất biến kiểm tra tự động, chứ chưa được chuyên gia bảo mật duyệt lại. Trên Devign, chỉ 1.536 trên 7.088 ứng viên được kiểm định, nên kho cặp sạch còn có thể mở rộng. Các cặp borderline, vốn cần ngữ cảnh ngoài hàm, bị loại hoàn toàn, nên kho chưa phủ được những lỗ hổng phụ thuộc vào định nghĩa nằm ngoài hàm.
+
+\textbf{Split test đã được xem trong các giai đoạn trước:} Kết quả trên split test của các arm B0 đến B3 ở Chương~3 đã được xem trước khi thiết kế phương pháp đề xuất. Các lựa chọn của phương pháp được đưa ra dựa trên chẩn đoán trên split validation và tập Pilot, và P0-df được chạy trên split test đúng một lần với ngưỡng đã khóa, nhưng hướng cải tiến vẫn có thể đã gián tiếp chịu ảnh hưởng từ những gì đã biết về split test.
+
+\textbf{Mức tuyệt đối còn thấp và sự gần gũi giữa các split:} Ngay cả cấu hình tốt nhất cũng có AUROC dưới 0,72 trên tập Pilot và dưới 0,64 trên split test. Trên split validation, một bộ truy xuất thuần không dùng LLM, gán cho mỗi hàm tỷ lệ nhãn có lỗ hổng, có trọng số theo độ tương đồng cosine, của 20 hàm gần nhất trong split train theo vector CodeT5 đã whitening, đạt AUROC 0,7064 trên Devign và 0,7596 trên ReVeal \cite{KQDiagValidation}, cao hơn mọi cấu hình dùng LLM. Một phần lớn của tín hiệu này nhiều khả năng đến từ việc nhiều hàm ở split validation thuộc cùng commit hoặc gần trùng với hàm ở split train, nên các bộ dữ liệu được chia ngẫu nhiên theo hàm có thể đánh giá các phương pháp dựa trên độ tương đồng cao hơn thực tế \cite{Croft2023DataQuality}. Phương pháp đề xuất cũng dựa vào truy xuất theo độ tương đồng, nên cần được kiểm chứng trên dữ liệu chia theo thời gian hoặc theo commit.
+
+\textbf{Một LLM, một cách dựng prompt, hai bộ dữ liệu:} Mọi kết quả được đo trên một checkpoint duy nhất là Qwen3-Coder-30B-A3B-Instruct ở mức lượng tử hóa Q4\_K\_M, với một khung prompt và trên hai bộ dữ liệu C/C++ ở mức hàm. Hiện tượng đảo dấu nhãn khi ví dụ đặt ở cuối prompt, và mức cải thiện khi đổi vị trí, có thể khác với các LLM khác, nhất là các mô hình lớn hơn như GPT-4 mà bài báo gốc dùng. Tuy vậy, quy trình tái lập và đánh giá có thể chạy lại nguyên vẹn với LLM khác.
+
+\section{Kết luận}\label{sec:ketluan}
+
+Khóa luận đã tái lập GRACE trên một LLM mã nguồn mở, chẩn đoán cách các thành phần của prompt tác động đến dự đoán của LLM, xác định các điểm nghẽn, rồi dựng lại ngữ cảnh của prompt để khắc phục chúng. Kết quả của sáu câu hỏi nghiên cứu được tóm tắt như sau.
+
+\begin{itemize}
+\item \textbf{RQ1, tái lập:} Kết quả của hai thí nghiệm bỏ đồ thị và chiến lược chọn ví dụ trong bài báo gốc không được tái lập. GRACE tái lập tốt hơn bộ phân loại hằng về AUROC và MCC, nhưng có bằng chứng loại trừ lợi ích của GRACE đầy đủ so với prompt chỉ có mã nguồn trên cả hai bộ dữ liệu.
+\item \textbf{RQ2, cơ chế của ví dụ:} Dự đoán của LLM nhạy với nhãn của ví dụ: chỉ đảo nhãn đã làm đổi dự đoán ở 20,28\% số hàm Devign và 10,69\% số hàm ReVeal, trong khi gọi lặp đúng prompt cũ không đổi dự đoán nào \cite{KQArmDeltas}. Khi ví dụ đặt ở cuối prompt, LLM phản ứng ngược chiều với nhãn của ví dụ trên Devign.
+\item \textbf{RQ3, vai trò của đồ thị:} Đồ thị không cải thiện khả năng xếp hạng của LLM trên Devign, còn trên ReVeal chưa đủ bằng chứng để kết luận.
+\item \textbf{RQ4, phân biệt hay dịch chuyển:} Trong bố cục của GRACE, ví dụ làm LLM dự đoán có lỗ hổng nhiều hơn nhưng không làm xếp hạng tốt hơn, tức tác động của ví dụ là dịch chuyển điểm chứ không phải tăng khả năng phân biệt.
+\item \textbf{RQ5, ví dụ tương phản:} Cặp ví dụ có nhãn đối lập được dựng tự động không giúp LLM xếp hạng tốt hơn một ví dụ truy xuất. Kiểm định lại cho thấy hơn một nửa số cặp này không phải bản sửa lỗi an ninh thật, nên kết luận chỉ đúng với bộ cặp đó.
+\item \textbf{RQ6, dựng lại ngữ cảnh của ví dụ:} Đặt ví dụ trước hàm đích và bỏ đồ thị (P0-df) giúp LLM xếp hạng tốt hơn GRACE trên split test, với $\Delta$AUROC $+0{,}0409$ trên Devign và $+0{,}0689$ trên ReVeal, đều vượt biên $\delta$ \cite{KQFullTest}. Khi bổ sung cặp lỗi--vá sạch kèm bản vá tối giản qua cổng tương đồng (CB-df-gated), trên split test cấu hình này bảo toàn hiệu năng của P0-df trên Devign (AUROC 0,5704 so với 0,5714; AP 0,5207 so với 0,5051) và vượt có ý nghĩa thống kê chính P0-df trên ReVeal (+0,0260 AUROC, +0,0396 AP; vượt B2 +0,0950 AUROC, +0,0769 AP, +0,0965 MCC) \cite{KQCBFullTest}. Cặp sạch chỉ có ích khi đủ gần hàm đích, và dùng cặp cho mọi hàm làm kết quả kém đi.
+\end{itemize}
+
+Năm câu trả lời đầu cho thấy trong bố cục của GRACE, thêm đồ thị hay ví dụ không làm LLM phân loại tốt hơn như bài báo gốc công bố. Câu trả lời thứ sáu cho thấy nguyên nhân không nằm ở bản thân ý tưởng dùng ví dụ, mà ở cách ví dụ được đặt vào prompt. Khi ví dụ được đặt trước hàm đích, được lấy từ một kho cặp lỗi--vá đã làm sạch, được trình bày cô đọng và chỉ được dùng khi đủ liên quan, LLM tận dụng được ví dụ để phân biệt hàm có lỗ hổng tốt hơn, mà không cần huấn luyện thêm và không tăng số lượt gọi LLM.
+
+Như vậy, đóng góp của khóa luận gồm hai phần nối tiếp nhau. Phần thứ nhất là một bản tái lập GRACE kèm các đối chứng có kiểm soát, chỉ ra hiện tượng đảo dấu nhãn khi ví dụ đặt ở cuối prompt, nhiễu trong bộ cặp lỗi--vá tự động và giới hạn của thẻ quy tắc trừu tượng. Phần thứ hai là phương pháp Similarity-Gated Clean Contrastive Demo-First RAG, với cả bố cục Demo-First (P0-df) lẫn cấu hình đầy đủ có cổng tương đồng (CB-df-gated) đều đã được kiểm chứng trên toàn bộ split validation và split test với ngưỡng khóa độc lập. Các kết luận này được giới hạn trong checkpoint Qwen3-Coder, cách dựng prompt và hai bộ dữ liệu đã thử.
+
+\section{Hướng phát triển}\label{sec:huongphattrien}
+
+Từ các hạn chế đã nêu ở Mục~\ref{sec:hanche}, em đề xuất bốn hướng phát triển để mở rộng nghiên cứu.
+
+Hướng thứ nhất là khảo sát cổng tương đồng một cách có hệ thống: thay đổi ngưỡng $\gamma$ trên split validation, thử các độ đo tương đồng khác như kết hợp vector với tín hiệu cấu trúc của mã, và xét cả hàm đã vá khi tính độ tương đồng. Song song, kho cặp sạch của Devign có thể được mở rộng từ 5.552 ứng viên chưa kiểm định, và các cặp nên được chuyên gia bảo mật duyệt lại.
+
+Hướng thứ hai là kiểm chứng phương pháp trên dữ liệu chia theo thời gian hoặc theo commit, như PrimeVul \cite{Ding2025PrimeVul}, để loại bỏ cùng lúc ảnh hưởng của sự gần gũi giữa split train và split đánh giá và việc split test đã được xem.
+
+Hướng thứ ba là lặp lại nghiên cứu trên nhiều LLM và nhiều cách dựng prompt. Việc này cho biết hiện tượng đảo dấu nhãn khi ví dụ đặt ở cuối prompt là đặc điểm riêng của Qwen3-Coder hay là tính chất chung của In-context Learning trên bài toán phát hiện lỗ hổng, và bố cục Demo-First có còn hiệu quả với các mô hình khác hay không.
+
+Cuối cùng, hướng thứ tư là tận dụng bản vá tối giản và tóm tắt sửa lỗi trong khối ví dụ để chuyển từ dự đoán sang giải thích. Vì mỗi cặp sạch đã gắn với một nhóm CWE và một cơ chế sửa lỗi cụ thể, có thể yêu cầu LLM chỉ ra dòng mã tương ứng trong hàm đích, rồi đối chiếu với các dòng được sửa trong bản vá thật như dữ liệu của Big-Vul \cite{Fan2020BigVul}.

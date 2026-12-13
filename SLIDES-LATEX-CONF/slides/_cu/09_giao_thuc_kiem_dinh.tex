@@ -1,0 +1,39 @@
+% !TeX root = ../main.tex
+% Công thức hiệu số ghép cặp bên trái, hình minh họa bốn cách đọc CI 95% so với 0 và biên delta bên phải
+\begin{frame}[t]{Phương pháp đánh giá: hiệu số ghép cặp và biên $\delta$}
+\vspace{0.6em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.44\textwidth}
+    \[ \Delta_M(A, B) = M(A) - M(B) \]
+    \vspace{-0.2em}
+    \textbf{AUROC}, \textbf{AP}: xếp hạng, không phụ thuộc ngưỡng\\[3pt]
+    \textbf{MCC}: phân loại tại ngưỡng khóa trên validation\\[6pt]
+    CI 95\% bằng bootstrap \textbf{5.000 lượt}, ghép cặp theo commit (Devign) và tệp (ReVeal)\src{14}\\[6pt]
+    Biên đáng kể: $\delta = 0{,}02$ (AUROC), $0{,}03$ (MCC)\\[6pt]
+    % {\scriptsize $\Delta \ge \delta$: hiệu số ước lượng đạt ít nhất biên $\delta$ đã đặt trước, tức lợi ích đủ lớn để đáng kể}
+  \end{column}
+  \begin{column}{0.04\textwidth}
+    \centering\dashsep{4.4cm}
+  \end{column}
+  \begin{column}{0.52\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.85cm, y=0.95cm, every node/.style={font=\small}]
+      \draw[gray!70, thick] (1.0,0.55) -- (1.0,-3.4) node[below, text=black, font=\scriptsize] {0};
+      \draw[accent, dashed, thick] (2.0,0.55) -- (2.0,-3.4) node[below, text=accent, font=\scriptsize] {$\delta$};
+      % Bốn khoảng tin cậy minh họa, theo Bảng 3.6 của khóa luận
+      \draw[darkgreen, line width=2.5pt, line cap=round] (1.6,0) -- (3.4,0);
+      \fill[darkgreen] (2.5,0) circle (3pt);
+      \node[anchor=west, text=darkgreen, font=\small\bfseries, align=left] at (3.55,0) {Có lợi ích\\[-1pt]{\scriptsize CI $> 0$, $\Delta \ge \delta$}};
+      \draw[titlegray, line width=2.5pt, line cap=round] (0.4,-0.95) -- (3.0,-0.95);
+      \fill[titlegray] (1.7,-0.95) circle (3pt);
+      \node[anchor=west, text=titlegray, font=\small\bfseries, align=left] at (3.55,-0.95) {Chưa đủ bằng chứng\\[-1pt]{\scriptsize CI chứa 0, cận trên $\ge \delta$}};
+      \draw[uetblue, line width=2.5pt, line cap=round] (0.3,-1.9) -- (1.8,-1.9);
+      \fill[uetblue] (1.05,-1.9) circle (3pt);
+      \node[anchor=west, text=uetblue, font=\small\bfseries, align=left] at (3.55,-1.9) {Loại trừ lợi ích\\[-1pt]{\scriptsize cận trên $< \delta$}};
+      \draw[darkred, line width=2.5pt, line cap=round] (-0.6,-2.85) -- (0.7,-2.85);
+      \fill[darkred] (0.05,-2.85) circle (3pt);
+      \node[anchor=west, text=darkred, font=\small\bfseries, align=left] at (3.55,-2.85) {Bất lợi\\[-1pt]{\scriptsize CI $< 0$}};
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\end{frame}

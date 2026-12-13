@@ -1,0 +1,25 @@
+% !TeX root = ../main.tex
+% N6: module gọi LLM của GRACE, cấu trúc prompt và cách bản tái lập lấy điểm liên tục từ logit (Hình 2.3, Mục 3.1.2)
+\begin{frame}[t,label=nen_n6]{N6: prompt của GRACE và điểm dự đoán từ logit}
+\begin{center}
+  \includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{grace_module_prompt.pdf}\\[1pt]
+  {\scriptsize\color{titlegray} Prompt cơ bản gồm câu yêu cầu $P_b$, câu định danh $P_i$, câu lĩnh vực $P_d$\src{1}}
+\end{center}
+
+{\footnotesize
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.42\textwidth}
+    {\bfseries\color{uetblue} Vì sao đổi sang Qwen3-Coder}\\[2pt]
+    Các bản GPT-4 của bài báo đã ngừng cung cấp qua API\src{33}\\[1pt]
+    Qwen mở trọng số, đọc được logit\src{7}
+  \end{column}
+  \begin{column}{0.04\textwidth}
+    \centering\dashsep{2.0cm}
+  \end{column}
+  \begin{column}{0.54\textwidth}
+    {\bfseries\color{uetblue} Điểm liên tục thay cho nhãn rời}\\[4pt]
+    \centerline{$\displaystyle p = \sigma(z_1 - z_0) = \frac{e^{z_1}}{e^{z_0} + e^{z_1}}$}\par\vspace{3pt}
+    $z_1$, $z_0$: logit của token ``1'', ``0'' ở vị trí trả lời đầu tiên, nhờ $p$ mới tính được AUROC, AP và mức thay đổi điểm
+  \end{column}
+\end{columns}}
+\end{frame}

@@ -1,0 +1,26 @@
+% !TeX root = ../main.tex
+% RQ1 và RQ3: so với bài báo gốc, các thành phần của GRACE không làm AUROC tăng; màu ô cho biết cách đọc CI
+\newcommand{\rqlt}[1]{\textcolor{uetblue}{\boldmath\bfseries #1}}
+\newcommand{\rqcd}[1]{\textcolor{gray!65}{#1}}
+\begin{frame}[t]{RQ1, RQ3: đồ thị và ví dụ không làm xếp hạng tốt hơn}
+\vspace{0.2em}
+\begin{center}
+{\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+  \toprule
+  & Bài báo & \multicolumn{2}{c}{Tái lập: $\Delta$AUROC} \\
+  \cmidrule(lr){2-2}\cmidrule(l){3-4}
+  A, B & $\Delta$F1 (D / R) & Devign & ReVeal \\
+  \midrule
+  GRACE, GRACE bỏ CPG & $+0{,}0856$ / $+0{,}0835$ & \rqlt{$-0{,}0027$} & \rqcd{$+0{,}0001$} \\
+  GRACE, GRACE bỏ ví dụ & $+0{,}0547$ / $+0{,}1328$ & \rqlt{$-0{,}0030$} & \rqlt{$-0{,}0179$} \\
+  GRACE, GRACE dùng ví dụ ngẫu nhiên & $+0{,}0500$ / $+0{,}1498$ & \rqlt{$-0{,}0013$} & \rqlt{$-0{,}0143$} \\
+  \midrule
+  Mã hàm đích + CPG, mã hàm đích & --- & \rqlt{$-0{,}0070$} & \rqcd{$+0{,}0101$} \\
+  GRACE, mã hàm đích & --- & \rqlt{$-0{,}0100$} & \rqlt{$-0{,}0079$} \\
+  \bottomrule
+\end{tabular}}\\[6pt]
+{\small \rqlt{xanh}: loại trừ lợi ích \quad \rqcd{xám}: chưa đủ bằng chứng\src{1, 14}}
+\end{center}
+
+\end{frame}

@@ -1,0 +1,10 @@
+{
+  "devign": {
+    "n_pilot": 500,
+    "gated_use_clean_pair": 209
+  },
+  "reveal": {
+    "n_pilot": 500,
+    "gated_use_clean_pair": 143
+  }
+}

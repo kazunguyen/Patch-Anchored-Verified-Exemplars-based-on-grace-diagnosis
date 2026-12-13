@@ -1,0 +1,30 @@
+% !TeX root = ../main.tex
+% Phóng to khối 2: nhánh GRACE, Đầu vào -> Xử lý -> Đầu ra, kèm công thức lõi của độ nhạy
+\begin{frame}[t]{Khối 2: nhánh GRACE, điểm và mức thay đổi điểm}
+\vspace{0.8em}
+\begin{center}
+\begin{tikzpicture}[
+    st/.style={rounded corners=4pt, draw=uetblue, fill=lightblue, align=center, text width=3.2cm, minimum height=1.25cm, font=\small}]
+  \node[st] (a) at (0,0) {\textbf{14 lượt} gọi Qwen3-Coder\\ trên các arm \texttt{B0}--\texttt{B3}};
+  \node[st] (b) at (4.6,0) {\textbf{10 điểm} $\mathbf{a}$\\ (trung bình các seed)};
+  \node[st, draw=accent, fill=white, line width=1pt] (c) at (9.2,0) {\textbf{3 độ nhạy} $\mathbf{q}$\\ với nhãn của ví dụ};
+  \draw[flow] (a.east) -- (b.west);
+  \draw[flow] (b.east) -- (c.west);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.6em}
+\[
+  \ell(p) = \ln\frac{p}{1-p}, \qquad
+  \begin{aligned}
+    q_1 &= \ell(p_{\texttt{B2}})\\
+    q_2 &= \ell(p_{\texttt{B2}}) - \ell(p_{\texttt{B2-flip}}) && \text{\small đảo nhãn}\\
+    q_3 &= \ell(p_{\texttt{B2}}) - \ell(p_{\texttt{B2-nolabel}}) && \text{\small bỏ nhãn}
+  \end{aligned}
+\]
+
+\vspace{0.4em}
+\begin{center}
+  {\color{titlegray} Với hàm ở Hình~4.1: $q_2 = -11{,}27$, tức điểm nhảy mạnh khi chỉ đảo nhãn\src{13}}
+\end{center}
+\end{frame}

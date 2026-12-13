@@ -1,0 +1,15 @@
+{
+  "arm": "CB-df-diff",
+  "bundle_manifest_sha256": "3b8aed7e64618fef014855b89dfaf42bec1ae42e9b9df0dd064f75d01796d2bd",
+  "count": 500,
+  "dataset": "reveal",
+  "model_sha256": "f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335",
+  "prompt_set_sha256": "5ee5ea10e0c289576a4869ad5a28c5861a4fff6a46b5d654f9a983577e8c0e67",
+  "records_sha256": "5335a61d76461e086fe4636a81ba7dd6450cb22d7984bb2389f67096d8778f4a",
+  "runtime_contract_sha256": "4c9c3bcff5e9fd32532d7edf85df7a961e45ec9c64bee3df8833d986a2eb276e",
+  "scoring_policy": "unconstrained_first_token_logits_v1",
+  "seed": 42,
+  "split": "pilot",
+  "threshold_lock_sha256": null,
+  "tokenizer_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120"
+}

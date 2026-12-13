@@ -1,0 +1,259 @@
+\chapter{Phương pháp đề xuất Similarity-Gated Clean Contrastive Demo-First RAG}\label{chap:cbdf}
+
+\section{Từ các điểm nghẽn đến ý tưởng cải tiến}\label{sec:cbdf_xuatphat}
+
+Chương~3 cho thấy trong bản tái lập trên Qwen3-Coder, prompt đầy đủ của GRACE (B2) không xếp hạng tốt hơn prompt chỉ có mã nguồn (B0), với cận trên CI 95\% của $\Delta$AUROC(B2, B0) nhỏ hơn biên 0,02 trên cả Devign và ReVeal (RQ1). Ví dụ truy xuất chỉ làm tăng tỷ lệ hàm bị dự đoán có lỗ hổng chứ không làm xếp hạng tốt hơn (RQ4), và cặp ví dụ đối lập cũng không giúp gì thêm (RQ5). Tuy nhiên, các chẩn đoán bổ sung ở Mục~\ref{sec:chandoan_khac} cho thấy những kết quả âm tính này không đồng nghĩa với việc ví dụ vô ích. Chúng chỉ ra ba điểm nghẽn cụ thể, được tổng hợp ở Mục~\ref{sec:diemnghen}: ví dụ bị đặt ở cuối prompt sau khối đồ thị dài nên LLM phản ứng ngược chiều với nhãn của nó, bộ cặp lỗi--vá tự động chứa hơn một nửa là nhiễu, và thay mã ví dụ bằng thẻ quy tắc trừu tượng làm LLM mất điểm neo mã nguồn khi truy xuất chưa chính xác.
+
+Mỗi điểm nghẽn gợi ý một can thiệp. Nếu vị trí làm LLM hiểu sai vai trò của ví dụ, thì đặt ví dụ trước hàm đích và bỏ khối đồ thị không đóng góp vào xếp hạng. Nếu cặp lỗi--vá bị nhiễu, thì làm sạch kho cặp bằng một quy trình kiểm định chặt chẽ hơn các luật trên token. Nếu thẻ trừu tượng làm mất điểm neo, thì giữ mã nguồn thật của ví dụ, nhưng trình bày cô đọng sao cho phần quyết định nhãn, tức bản vá, nổi bật. Cuối cùng, vì kho cặp sạch chỉ có vài trăm cặp và không phủ được mọi hàm đích, cần một cơ chế quyết định khi nào dùng cặp sạch và khi nào quay về một ví dụ thông thường.
+
+Bốn can thiệp trên hợp thành phương pháp đề xuất của khóa luận, gọi là \emph{Similarity-Gated Clean Contrastive Demo-First RAG}, tạm dịch là truy xuất ví dụ đối lập sạch đặt trước hàm đích có cổng tương đồng, viết tắt là CB-df-gated. Cũng như GRACE, phương pháp không tinh chỉnh LLM, không huấn luyện thêm bất kỳ bộ phân loại nào trên điểm của LLM, và chỉ thay đổi cách dựng ngữ cảnh trước khi gọi LLM. Điểm dự đoán vẫn là $p = \sigma(z_1 - z_0)$ đọc tại token trả lời như ở Chương~3. Phương pháp này nhằm trả lời câu hỏi nghiên cứu RQ6: khi dựng lại ngữ cảnh của ví dụ theo bốn can thiệp trên, LLM có phân biệt hàm có lỗ hổng tốt hơn GRACE hay không, và mỗi can thiệp đóng góp như thế nào.
+
+\section{Điểm khác biệt so với các nghiên cứu liên quan}\label{sec:cbdf_khacbiet}
+
+So với GRACE \cite{Lu2024GRACE}, phương pháp đề xuất giữ khung prompt cơ bản và giữ ý tưởng truy xuất ví dụ theo độ tương đồng, nhưng thay đổi bốn điểm: bỏ khối đồ thị, đặt ví dụ trước hàm đích, dùng cặp lỗi--vá đã xác minh thay cho một hàm kèm nhãn, và chỉ dùng cặp khi đủ tương đồng.
+
+So với hướng dùng cặp phiên bản trước và sau khi sửa lỗi làm ví dụ của Steenhoek và cộng sự \cite{Steenhoek2024ToErr} và thử nghiệm B3 ở Chương~3, phương pháp đề xuất có hai điểm khác. Thứ nhất, kho cặp được làm sạch qua ba giai đoạn với kiểm định ngữ nghĩa từng diff và các bất biến kiểm tra tự động, thay vì chỉ dựa vào độ giống token và luật phân loại thay đổi. Thứ hai, cặp được trình bày cô đọng bằng hàm có lỗ hổng cùng bản vá tối giản dạng diff, thay vì đặt nguyên hai hàm gần giống hệt nhau cạnh nhau.
+
+So với hiệu chuẩn ngữ cảnh của Zhao và cộng sự \cite{Zhao2021Calibrate}, phương pháp đề xuất không hiệu chỉnh điểm sau khi suy luận mà sửa nguyên nhân gây lệch ngay trong cấu trúc prompt. Mục~\ref{sec:anticopy} đã cho thấy hiệu chỉnh hậu nghiệm trên B2 chỉ đưa AUROC về mức của B0.
+
+So với các phương pháp chọn ví dụ theo độ tương đồng \cite{Liu2022Good,Hannan2026FewShot}, phương pháp đề xuất kết hợp hai nguồn ví dụ có độ phủ và chất lượng khác nhau: một kho nhỏ gồm các cặp lỗi--vá chất lượng cao và toàn bộ split train đã làm sạch. Cổng tương đồng quyết định dùng nguồn nào cho từng hàm đích. Bảng~\ref{tab:cbdf_khacbiet} tóm tắt các điểm khác biệt này.
+
+{\footnotesize
+\singlespacing
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\caption{Đối chiếu định tính giữa phương pháp đề xuất và các hướng tiếp cận liên quan.}\label{tab:cbdf_khacbiet}\\
+\toprule
+Phương pháp & Nội dung ví dụ & Vị trí ví dụ & Kiểm định chất lượng ví dụ & Chọn lọc theo độ tương đồng & Huấn luyện thêm \\
+\midrule
+\endfirsthead
+\toprule
+Phương pháp & Nội dung ví dụ & Vị trí ví dụ & Kiểm định chất lượng ví dụ & Chọn lọc theo độ tương đồng & Huấn luyện thêm \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+GRACE & Một hàm kèm nhãn, cùng CPG của hàm đích & Cuối prompt, sau CPG & Không & Luôn chèn ví dụ gần nhất & Không \\*
+B3 (Chương~3) & Cặp hai hàm kèm key difference & Cuối prompt, sau CPG & Hai lượt duyệt tự động bằng luật & Luôn chèn cặp gần nhất & Không \\*
+Thẻ quy tắc (Mục~\ref{sec:thequytac}) & Mô tả quy tắc trừu tượng, không có mã thật & Trước hàm đích & Có, chưng cất từ cặp sạch & Có ngưỡng từ chối & Không \\*
+Hiệu chuẩn ngữ cảnh \cite{Zhao2021Calibrate} & Không đổi & Không đổi & Không & Không & Không, hiệu chỉnh điểm sau suy luận \\*
+\textbf{CB-df-gated (đề xuất)} & Hàm có lỗ hổng, bản vá tối giản, tóm tắt sửa lỗi đã xác minh & Trước hàm đích, bỏ CPG & Ba giai đoạn kèm Zero-Defect Gate & Có cổng tương đồng, rơi về một ví dụ thông thường & Không \\
+\end{longtable}
+}
+
+\section{Kiến trúc tổng quan}\label{sec:cbdf_kientruc}
+
+Phương pháp gồm hai pha (Hình~\ref{fig:cbdf_pipeline}). Pha ngoại tuyến chỉ làm một lần cho mỗi bộ dữ liệu và chỉ dùng split train: làm sạch kho cặp lỗi--vá, ước lượng phép whitening cho vector CodeT5 và tính sẵn vector của các hàm có lỗ hổng trong kho cặp sạch. Pha trực tuyến xử lý từng hàm đích: truy xuất cặp sạch phù hợp nhất, kiểm tra cổng tương đồng, dựng khối ví dụ tương ứng, đặt khối đó trước hàm đích theo bố cục Demo-First, rồi gọi LLM và đọc điểm dự đoán.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/cbdf_pipeline.pdf}
+\caption{Kiến trúc tổng quan của phương pháp CB-df-gated với pha ngoại tuyến trên split train và pha trực tuyến cho từng hàm đích.}
+\label{fig:cbdf_pipeline}
+\end{figure}
+
+Bốn thành phần của phương pháp được trình bày lần lượt ở các mục tiếp theo: làm sạch kho cặp lỗi--vá (Mục~\ref{sec:cbdf_lamsach}), biểu diễn đối lập cô đọng (Mục~\ref{sec:cbdf_bieudien}), bố cục Demo-First (Mục~\ref{sec:cbdf_demofirst}) và truy xuất có cổng tương đồng (Mục~\ref{sec:cbdf_gating}).
+
+\section{Thành phần thứ nhất: làm sạch kho cặp lỗi--vá}\label{sec:cbdf_lamsach}
+
+Mục tiêu của thành phần này là xây dựng, riêng cho từng bộ dữ liệu và chỉ từ split train đã làm sạch, một kho cặp lỗi--vá trong đó mỗi cặp gồm một hàm có lỗ hổng và chính hàm đó sau khi vá, với thay đổi giữa hai hàm là một bản sửa lỗi an ninh rõ ràng, nằm gọn trong hàm và hiểu được mà không cần ngữ cảnh ngoài hàm. Quy trình gồm ba giai đoạn (Hình~\ref{fig:cbdf_lamsach}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/cbdf_lamsach.pdf}
+\caption{Quy trình làm sạch kho cặp lỗi--vá ba giai đoạn và số cặp còn lại sau mỗi giai đoạn trên ReVeal và Devign.}
+\label{fig:cbdf_lamsach}
+\end{figure}
+
+\subsection{Nguồn ứng viên}
+
+Với ReVeal, metadata không có commit sửa lỗi, nên nguồn ứng viên là toàn bộ 1.522 hàm có lỗ hổng trong split train đã làm sạch. Mỗi hàm có lỗ hổng được ghép với hàm không có lỗ hổng giống nó nhất trong toàn split train, và chỉ giữ cặp có độ giống token từ 0,85 trở lên. Với Devign, nguồn ứng viên gồm 219 cặp đã dựng cho B3 và 7.061 cặp dựng lại từ commit sửa lỗi gốc của FFmpeg và QEMU (Mục~\ref{sec:cai_tien_contrastive}), tổng cộng 7.280 cặp \cite{KQCleanDevign}.
+
+\subsection{Giai đoạn 1: lọc cấu trúc và chống rò rỉ}
+
+Giai đoạn này loại các ứng viên mà một luật cố định có thể nhận ra. Một ứng viên bị loại nếu mã của một trong hai hàm, ở dạng thô hoặc dạng token đã chuẩn hóa, trùng với một hàm bất kỳ ở split validation hoặc split test, để bảo đảm kho cặp không làm rò rỉ dữ liệu đánh giá. Ứng viên cũng bị loại nếu là hàm kiểm thử, nếu bản trích xuất không phải một hàm hoàn chỉnh, chẳng hạn mất cân bằng ngoặc, chứa macro nối token \texttt{\#\#}, chứa \texttt{\#include} hoặc dính nhiều hàm, nếu hai hàm giống hệt nhau sau khi bỏ chỉ thị \texttt{\#line}, nếu thay đổi chỉ là bọc mã trong \texttt{\#if 0}, hoặc nếu hai hàm khác tên. Với ReVeal, giai đoạn này loại 741 trên 1.522 ứng viên, trong đó 435 hàm không có hàm đối ứng đủ giống, và giữ 781 ứng viên \cite{KQCleanReveal}. Với Devign, giai đoạn này loại 192 cặp, gồm 94 hàm kiểm thử, 57 cặp trùng với split validation hoặc split test và 41 bản trích xuất hỏng, và giữ 7.088 ứng viên \cite{KQCleanDevign}.
+
+\subsection{Giai đoạn 2: kiểm định ngữ nghĩa từng diff}
+
+Ở giai đoạn này, diff của từng ứng viên được đọc trực tiếp và phán quyết theo năm tiêu chí: hai hàm là cùng một hàm trước và sau khi vá, thay đổi là một bản sửa lỗi an ninh rõ ràng chứ không phải tái cấu trúc hay sửa lỗi chức năng, thay đổi không đảo chiều bảo mật, thay đổi hiểu được mà không cần định nghĩa nằm ngoài hàm, và thay đổi thuộc đúng một trong 14 nhóm điểm yếu chuẩn hóa theo CWE. Với Devign, commit gốc được đối chiếu khi có nguồn. Mỗi cặp nhận một trong ba phán quyết: giữ lại, loại bỏ, hoặc borderline khi cần ngữ cảnh ngoài hàm để kết luận. Cặp được giữ lại phải kèm một câu tóm tắt cơ chế sửa lỗi cụ thể, gọi là \emph{tóm tắt sửa lỗi đã xác minh}, ví dụ ``chỉ số 0x200 vượt quá mảng 0x80 phần tử, đổi phép so sánh \texttt{>} thành \texttt{>=} để chặn truy cập ngoài biên trước khi đọc''. Cũng như hai lượt duyệt của B3, việc kiểm định ngữ nghĩa do một trợ lý AI thực hiện theo bộ tiêu chí cố định, nhưng khác B3 ở chỗ trợ lý đọc và lập luận trên toàn bộ diff thay vì áp luật trên token.
+
+Với ReVeal, cả 781 ứng viên đều được kiểm định: 174 cặp được giữ, 85 cặp borderline và 522 cặp bị loại \cite{KQCleanReveal}. Với Devign, do giới hạn thời gian, phạm vi kiểm định được chốt ở 1.536 cặp đầu tiên, gồm toàn bộ 215 cặp B3 còn lại sau Giai đoạn 1 và 1.321 cặp dựng từ commit: 361 cặp được giữ, 52 cặp borderline và 1.123 cặp bị loại. 5.552 cặp còn lại chưa được kiểm định và không được dùng \cite{KQCleanDevign}.
+
+\subsection{Giai đoạn 3: kiểm định đối kháng và Zero-Defect Gate}
+
+Giai đoạn cuối rà soát lại các cặp đã được giữ theo hướng tìm lỗi, kết hợp với một bộ kiểm tra tự động gọi là \emph{Zero-Defect Gate}. Bộ kiểm tra chỉ cho phép xuất kho cặp khi mọi bất biến sau đều đúng:
+\begin{itemize}
+\item mọi ứng viên của Giai đoạn 1 đều có đúng một phán quyết, không thiếu và không thừa,
+\item mọi hàm trong kho đều thuộc split train của đúng bộ dữ liệu đó, mang đúng nhãn (hàm trước khi vá có nhãn 1, hàm sau khi vá có nhãn 0) và khớp từng byte với bản gốc qua mã băm SHA-256,
+\item không có hai cặp trùng hàm có lỗ hổng, trùng hàm đã vá hoặc trùng cả cặp,
+\item không có cặp nào giống nhau sau khi chuẩn hóa token, chứa \texttt{\#line} hay \texttt{\#if 0} trong diff, là hàm kiểm thử hay là bản trích xuất đa hàm,
+\item mọi cặp đều được đánh dấu là bản vá trong cùng hàm, là bản sửa lỗi an ninh rõ ràng, tự chứa, thuộc đúng một trong 14 nhóm và có tóm tắt sửa lỗi.
+\end{itemize}
+Trên ReVeal, Giai đoạn 3 phát hiện thêm 10 cặp lỗi ẩn, gồm 7 bản trích xuất dính nhiều hàm của OpenSSL và PHP, và 3 cặp được giữ với lý do thêm lời gọi giải phóng bộ nhớ nhưng hàm được gọi thực chất không giải phóng gì. Trên Devign, giai đoạn này loại thêm 13 cặp, gồm 9 cặp trùng hàm có lỗ hổng giữa hai nguồn ứng viên, 3 cặp chứa \texttt{\#if 0} hoặc macro nối dòng và 1 cặp trùng với split đánh giá sau khi bỏ chú thích, đồng thời chuyển 23 cặp trích xuất cụt hoặc mất cân bằng ngoặc sang borderline. Kết quả cuối cùng là 162 cặp sạch cho ReVeal và 325 cặp sạch cho Devign, cả hai đều đạt mọi bất biến \cite{KQCleanReveal,KQCleanDevign}. Bảng~\ref{tab:cbdf_pheulocs} tóm tắt phễu lọc, và Bảng~\ref{tab:cbdf_cwe} cho phân bố các cặp sạch theo nhóm điểm yếu.
+
+{\footnotesize
+\singlespacing
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedleft\arraybackslash}p{3.3cm}>{\raggedleft\arraybackslash}p{3.3cm}@{}}
+\caption[Phễu lọc của quy trình làm sạch kho cặp lỗi--vá.]{Phễu lọc của quy trình làm sạch kho cặp lỗi--vá \cite{KQCleanReveal,KQCleanDevign}.}\label{tab:cbdf_pheulocs}\\
+\toprule
+Bước & ReVeal & Devign \\
+\midrule
+\endfirsthead
+\toprule
+Bước & ReVeal & Devign \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Ứng viên ban đầu & 1.522 & 7.280 \\
+Còn lại sau Giai đoạn 1 & 781 & 7.088 \\
+Được kiểm định ngữ nghĩa ở Giai đoạn 2 & 781 & 1.536 \\
+Được giữ sau Giai đoạn 2 & 174 & 361 \\
+\textbf{Cặp sạch sau Giai đoạn 3} & \textbf{162} & \textbf{325} \\
+Borderline (không dùng) & 87 & 75 \\
+\end{longtable}
+}
+
+{\footnotesize
+\singlespacing
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.2cm}lrr@{}}
+\caption[Phân bố các cặp sạch theo 14 nhóm điểm yếu.]{Phân bố các cặp sạch theo 14 nhóm điểm yếu \cite{KQCleanReveal,KQCleanDevign}.}\label{tab:cbdf_cwe}\\
+\toprule
+Nhóm điểm yếu & CWE & ReVeal & Devign \\
+\midrule
+\endfirsthead
+\toprule
+Nhóm điểm yếu & CWE & ReVeal & Devign \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Kiểm tra biên khi truy cập mảng hoặc bộ đệm & 125/787 & 21 & 91 \\
+Kiểm tra đầu vào hoặc kiểu dữ liệu & 20/843 & 28 & 39 \\
+Tràn số nguyên hoặc sai dấu & 190/195/681 & 24 & 39 \\
+Rò rỉ bộ nhớ hoặc tài nguyên & 401/772 & 2 & 34 \\
+Tham chiếu con trỏ rỗng & 476 & 11 & 31 \\
+Bộ nhớ chưa khởi tạo & 457/908 & 8 & 23 \\
+Kích thước bộ đệm hoặc sao chép không an toàn & 119/120/131 & 16 & 18 \\
+Dùng sau khi giải phóng hoặc giải phóng hai lần & 416/415 & 11 & 11 \\
+Kiểm tra quyền truy cập hoặc đường dẫn & 22/285/862 & 15 & 9 \\
+Kiểm tra giá trị lỗi trả về & 252/703 & 4 & 8 \\
+Vòng lặp vô hạn hoặc cạn kiệt tài nguyên & 835/400 & 13 & 8 \\
+Lệch một đơn vị ở biên & 193 & 3 & 7 \\
+Tranh chấp đồng thời hoặc khóa & 362/667 & 1 & 6 \\
+Chuỗi định dạng hoặc chèn lệnh & 134/78/89 & 5 & 1 \\
+\midrule
+Tổng & & 162 & 325 \\
+\end{longtable}
+}
+
+Hai kho cặp sạch phủ đủ 14 nhóm, nhưng phân bố khác nhau rõ giữa hai bộ dữ liệu: Devign nghiêng mạnh về lỗi kiểm tra biên, tràn số và rò rỉ tài nguyên, phản ánh đặc trưng mã xử lý đa phương tiện và giả lập của FFmpeg và QEMU, còn ReVeal phân bố đều hơn. Hai kho được giữ tách biệt, kho của bộ dữ liệu nào chỉ dùng cho hàm đích của bộ dữ liệu đó.
+
+\section{Thành phần thứ hai: biểu diễn đối lập cô đọng}\label{sec:cbdf_bieudien}
+
+Một cặp lỗi--vá có thể được đưa vào prompt theo nhiều cách. Cách trực tiếp nhất là đặt nguyên hàm có lỗ hổng và hàm đã vá cạnh nhau, như B3. Tuy nhiên, hai hàm gần như giống hệt nhau, nên phần lớn số token của khối ví dụ bị lặp lại, và phần quyết định nhãn chỉ là vài dòng lẫn trong hai khối mã dài. Phương pháp đề xuất thay vế thứ hai bằng \emph{bản vá tối giản} ở định dạng unified diff, chỉ gồm các dòng bị xóa, các dòng được thêm và hai dòng ngữ cảnh ở mỗi phía. Khối ví dụ đối lập vì vậy gồm ba phần, theo thứ tự:
+\begin{enumerate}
+\item mã nguồn của hàm có lỗ hổng, ghi rõ nhãn ``Vulnerable (1)'', cắt tối đa 1.400 token,
+\item bản vá tối giản dạng diff đi từ hàm có lỗ hổng sang hàm đã vá, cắt tối đa 450 token,
+\item câu tóm tắt sửa lỗi đã xác minh của cặp, cùng nhóm CWE ở dòng tiêu đề của khối.
+\end{enumerate}
+Hình~\ref{fig:cbdf_prompt} minh họa nội dung của khối này. Diff cho LLM thấy trực tiếp dòng nào gây lỗi và cách sửa, còn câu tóm tắt nêu bằng lời cơ chế của lỗi, tương tự thẻ quy tắc ở Mục~\ref{sec:thequytac} nhưng gắn với một đoạn mã cụ thể thay vì một mô tả trừu tượng. Khác với B3, khối này không có hàm không có lỗ hổng đầy đủ, nên nhãn ``Non-vulnerable'' không xuất hiện như nhãn của một hàm mà chỉ được ngầm định qua bản vá. Để kiểm tra lựa chọn này, cấu hình CB-df ở Mục~\ref{sec:cbdf_cauhinh} giữ nguyên hai hàm đầy đủ, mỗi hàm tối đa 1.200 token, thay cho bản vá tối giản.
+
+\section{Thành phần thứ ba: bố cục Demo-First}\label{sec:cbdf_demofirst}
+
+Bố cục Demo-First đặt khối ví dụ ngay sau câu định danh và trước mã nguồn của hàm đích, đồng thời bỏ hẳn khối CPG. Thứ tự của prompt là
+\begin{center}
+câu định danh $\rightarrow$ khối ví dụ $\rightarrow$ hàm đích $\rightarrow$ câu hỏi $\rightarrow$ ``Answer (0 or 1):''.
+\end{center}
+Câu định danh và câu hỏi giữ nguyên như các arm ở Chương~3. Hàm đích được dẫn bằng dòng ``Target C/C++ function to audit:'' và cắt tối đa 3.000 token. Mọi prompt đều được kiểm tra bằng tokenizer của mô hình để tổng độ dài cộng 64 token dự phòng không vượt 8.192 token.
+
+Bố cục này nhắm trực tiếp vào điểm nghẽn thứ nhất. Khi ví dụ đứng trước hàm đích, câu hỏi cuối prompt đi liền sau hàm đích, nên hàm gần câu hỏi nhất là hàm cần kiểm tra chứ không phải hàm ví dụ. Bỏ CPG còn giúp prompt ngắn hơn, tránh đẩy ví dụ hoặc hàm đích vào vùng giữa của một ngữ cảnh dài \cite{Liu2024LostMiddle}, và RQ3 đã cho thấy CPG không cải thiện xếp hạng.
+
+Bố cục Demo-First cũng có thể dùng với một ví dụ thông thường thay cho cặp lỗi--vá. Cấu hình này được gọi là P0-df: khối ví dụ chính là ví dụ mà module truy xuất của GRACE đã chọn cho B2, tức cùng hàm, cùng nhãn thật, chỉ đổi vị trí và bỏ CPG. Khối ví dụ của P0-df có dạng ``The following is a related example, and it is Vulnerable.'' hoặc ``\ldots and it is Non-vulnerable.'', theo sau là mã của ví dụ, cắt tối đa 1.500 token. Vì giữ nguyên ví dụ của B2, so sánh P0-df với B2 và B2-nocpg tách được riêng tác động của vị trí ví dụ. P0-df còn đóng vai trò nhánh dự phòng của cổng tương đồng ở mục tiếp theo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/cbdf_prompt.pdf}
+\caption{Bố cục prompt của GRACE (B2), của P0-df và của CB-df-gated khi cổng tương đồng mở.}
+\label{fig:cbdf_prompt}
+\end{figure}
+
+\section{Thành phần thứ tư: truy xuất cặp và cổng tương đồng}\label{sec:cbdf_gating}
+
+\subsection{Truy xuất cặp lỗi--vá}
+
+Với mỗi bộ dữ liệu, vector CodeT5 768 chiều của mọi hàm được biến đổi bằng whitening về 256 chiều rồi chuẩn hóa về độ dài 1 (Mục~\ref{sec:do_tuongdong}). Trung bình và ma trận hiệp phương sai của phép whitening chỉ được ước lượng trên split train. Gọi $\mathbf{e}(x)$ là vector đã whitening của hàm $x$, và $\mathcal{P}$ là kho cặp sạch của bộ dữ liệu, trong đó mỗi cặp $c \in \mathcal{P}$ có hàm có lỗ hổng $v_c$. Với hàm đích $x$, độ tương đồng ngữ nghĩa với cặp $c$ là
+\begin{equation}
+s_{\text{sem}}(x, c) = \cos\bigl(\mathbf{e}(x), \mathbf{e}(v_c)\bigr).
+\label{eq:cbdf_sem}
+\end{equation}
+Bộ truy xuất giữ lại 10 cặp có $s_{\text{sem}}$ lớn nhất, gọi là tập ứng viên $\mathcal{C}_{10}(x)$, rồi xếp hạng lại bằng điểm kết hợp giữa độ tương đồng ngữ nghĩa và độ tương đồng Jaccard trên tập token tách theo khoảng trắng:
+\begin{equation}
+c^{*}(x) = \arg\max_{c \in \mathcal{C}_{10}(x)} \Bigl[\tfrac{1}{2}\, s_{\text{sem}}(x, c) + \tfrac{1}{2}\, J\bigl(T_x, T_{v_c}\bigr)\Bigr].
+\label{eq:cbdf_rerank}
+\end{equation}
+Cách truy xuất hai bước này giống tinh thần của module truy xuất GRACE ở Mục~\ref{sec:llm_phathien}, nhưng chạy trên kho cặp sạch thay vì toàn bộ split train, và dùng Jaccard thay cho tổ hợp Jaccard với độ tương đồng AST.
+
+\subsection{Cổng tương đồng}
+
+Kho cặp sạch chỉ có 325 cặp trên Devign và 162 cặp trên ReVeal, nên với nhiều hàm đích, ngay cả cặp $c^{*}(x)$ tốt nhất vẫn khác xa hàm đích. Như Mục~\ref{sec:chon_vidu} đã nêu, khi đó chèn cặp vào prompt có nguy cơ mang nhiễu. Cổng tương đồng quyết định dùng cặp sạch hay không bằng một ngưỡng trên độ tương đồng ngữ nghĩa của chính cặp đã chọn:
+\begin{equation}
+g(x) = \mathbb{1}\Bigl[s_{\text{sem}}\bigl(x, c^{*}(x)\bigr) \geq \gamma\Bigr],
+\label{eq:cbdf_gate}
+\end{equation}
+với $\gamma = 0{,}25$. Nếu $g(x) = 1$, khối ví dụ là biểu diễn đối lập cô đọng của cặp $c^{*}(x)$ (Mục~\ref{sec:cbdf_bieudien}). Nếu $g(x) = 0$, khối ví dụ là ví dụ thông thường của P0-df (Mục~\ref{sec:cbdf_demofirst}). Trong cả hai trường hợp, bố cục Demo-First được giữ nguyên. Nhờ vậy, cổng tương đồng không bao giờ làm mất ví dụ của hàm đích: nó chỉ chọn giữa một ví dụ chất lượng cao nhưng có độ phủ hẹp và một ví dụ có độ phủ đầy đủ.
+
+Ngưỡng $\gamma = 0{,}25$ được đặt trước khi chạy Pilot và không được điều chỉnh theo kết quả \cite{KQCBScript}. Trên tập Pilot, cổng mở cho 209 trên 500 hàm Devign và 143 trên 500 hàm ReVeal, tức cặp sạch được dùng cho khoảng 42\% và 29\% số hàm đích.
+
+\section{Các cấu hình thực nghiệm}\label{sec:cbdf_cauhinh}
+
+Để biết mỗi thành phần đóng góp như thế nào, em dựng các cấu hình bỏ dần thành phần, liệt kê ở Bảng~\ref{tab:cbdf_cauhinh}. Mọi cấu hình đều dùng cùng mô hình, cùng câu định danh và câu hỏi, cùng cách đọc điểm như các arm ở Chương~3.
+
+{\small
+\singlespacing
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{11.4cm}@{}}
+\caption[Các cấu hình thực nghiệm của phương pháp đề xuất.]{Các cấu hình thực nghiệm của phương pháp đề xuất \cite{KQCBScript}.}\label{tab:cbdf_cauhinh}\\
+\toprule
+Cấu hình & Nội dung prompt \\
+\midrule
+\endfirsthead
+\toprule
+Cấu hình & Nội dung prompt \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+P0-df & Demo-First, bỏ CPG, một ví dụ là ví dụ truy xuất của B2 kèm nhãn thật. \\
+P0-df-flip & Như P0-df, nhưng đảo nhãn hiển thị của ví dụ. Đây là đối chứng có chủ đích để kiểm tra LLM có dùng nhãn của ví dụ theo đúng chiều hay không. \\
+\midrule
+CB-df & Demo-First, bỏ CPG, khối ví dụ là cặp sạch $c^{*}(x)$ gồm hàm có lỗ hổng, hàm đã vá đầy đủ và tóm tắt sửa lỗi, dùng cho mọi hàm đích. \\
+CB-df-diff & Như CB-df, nhưng thay hàm đã vá bằng bản vá tối giản dạng diff, dùng cho mọi hàm đích. \\
+\textbf{CB-df-gated} & \textbf{Phương pháp đầy đủ:} dùng khối của CB-df-diff khi $g(x) = 1$, ngược lại dùng khối của P0-df. \\
+\midrule
+P1-rule, P2-rule-diff & Thẻ quy tắc trừu tượng, không kèm và có kèm diff trừu tượng, đặt trước hàm đích, điểm được hiệu chuẩn (Mục~\ref{sec:thequytac}). Dùng để so sánh hình thức ví dụ trừu tượng với ví dụ mã nguồn thật. \\
+\end{longtable}
+}
+
+Các so sánh chính được thiết kế như sau. P0-df so với B2-nocpg tách tác động của vị trí ví dụ khi cả hai đều không có CPG và cùng ví dụ. P0-df so với P0-df-flip cho biết trong bố cục Demo-First, LLM có dùng nhãn của ví dụ theo đúng chiều hay không. CB-df-diff so với CB-df tách tác động của bản vá tối giản. CB-df-gated so với CB-df-diff và P0-df tách tác động của cổng tương đồng. Cuối cùng, CB-df-gated và P0-df so với B0, B2 cho biết mức cải thiện so với prompt chỉ có mã nguồn và so với GRACE.
+
+\section{Quy trình đánh giá}\label{sec:cbdf_danhgia}
+
+Phương pháp không có trọng số nào cần huấn luyện, nhưng vẫn có những lựa chọn cần khóa trước khi đánh giá trên split test, gồm cấu hình được chọn và ngưỡng phân loại để tính MCC và F1. Vì chi phí gọi LLM, việc đánh giá được chia thành ba vòng, đều chạy trên Kaggle với hai GPU Tesla T4, cùng phiên bản mô hình, runtime và cách đọc điểm như Chương~3.
+
+\textbf{Vòng Pilot:} Tập Pilot gồm 500 hàm của split validation cho mỗi bộ dữ liệu, được lấy mẫu phân tầng theo nhóm (commit trên Devign, tệp trên ReVeal) với seed cố định, giữ tỷ lệ hàm có lỗ hổng gần như toàn split, gồm 217 hàm (43,4\%) trên Devign thuộc 373 nhóm và 47 hàm (9,4\%) trên ReVeal thuộc 126 nhóm \cite{KQPilotManifest}. Mọi cấu hình ở Bảng~\ref{tab:cbdf_cauhinh} trừ P0-df-flip được chạy trên tập này, cùng với điểm đã có sẵn của B0, B2 và B2-nocpg trên đúng các hàm đó. Vì Pilot là một phần của split validation, MCC và F1 trên Pilot được tính tại ngưỡng cho MCC cao nhất trên chính tập Pilot, nên lạc quan hơn so với khi ngưỡng được khóa trước. Các so sánh trên Pilot vì vậy dựa chủ yếu vào AUROC và AP, vốn không phụ thuộc ngưỡng.
+
+\textbf{Vòng Full Validation:} Hai cấu hình trọng tâm là P0-df (cùng đối chứng P0-df-flip) và cấu hình đầy đủ CB-df-gated được chạy trên toàn bộ split validation, gồm 2.732 hàm Devign và 2.273 hàm ReVeal. Ngưỡng $\tau$ của từng cấu hình được chọn trên split validation để MCC lớn nhất, rồi khóa vào một tệp cấu hình trước khi chạy split test; P0-df-flip dùng lại ngưỡng của P0-df.
+
+\textbf{Vòng Test:} P0-df, P0-df-flip và CB-df-gated được chạy đúng một lần trên split test, gồm 2.732 hàm Devign và 2.274 hàm ReVeal, với ngưỡng đã khóa. Kết quả được so với các arm B0, B1, B2, B2-flip và B2-nocpg của Chương~3 trên cùng các hàm, và CB-df-gated được đối chiếu trực tiếp với P0-df.
+
+Ở cả ba vòng, các chỉ số và cách đọc kết quả giống Chương~3: AUROC và AP đo khả năng xếp hạng, MCC đo khả năng phân loại tại ngưỡng, hiệu số giữa hai cấu hình được tính bằng bootstrap ghép cặp theo nhóm với 5.000 lượt và seed 20261117, và kết luận được đọc theo tiêu chí ở Bảng~\ref{tab:tieuchi} với biên $\delta = 0{,}02$ cho AUROC và $\delta = 0{,}03$ cho MCC.

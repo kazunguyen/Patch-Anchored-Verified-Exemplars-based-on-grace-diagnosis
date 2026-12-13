@@ -1,0 +1,25 @@
+% !TeX root = ../main.tex
+% Ba hướng tiếp theo, đối ứng trực tiếp với ba hạn chế
+\begin{frame}[t]{Hướng phát triển}
+\vspace{1.0em}
+\begin{center}
+\begin{tikzpicture}[
+    c/.style={rounded corners=4pt, draw=uetblue, fill=white, align=left, text width=3.7cm, minimum height=2.6cm, inner sep=6pt, anchor=north, font=\small},
+    num/.style={circle, fill=uetblue, text=white, font=\small\bfseries, inner sep=1.5pt, minimum size=0.6cm}]
+  \foreach \i/\x/\ttl/\body in {
+    1/0/{Kiểm chứng độc lập}/{Chạy lại LAVE đã khóa trên \textbf{PrimeVul}\src{12}, chia theo thời gian hoặc commit},
+    2/4.6/{LLM thứ hai}/{Phản ứng với nhãn là riêng của Qwen hay chung của In-context Learning?},
+    3/9.2/{Giảm chi phí}/{Bỏ 4/14 lượt ít đóng góp, chỉ gọi LLM khi các bộ trên mã chưa chắc chắn}
+  } {
+    \node[c] (c\i) at (\x,0) {\rule{0pt}{0.45cm}\textbf{\color{uetblue}\ttl}\\[4pt]\body};
+    \node[num, anchor=south] at ([yshift=-0.2cm]c\i.north) {\i};
+  }
+  \foreach \a/\b in {1/2, 2/3} { \draw[flow] (c\a.east) -- (c\b.west); }
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.8em}
+\begin{center}
+  {\color{titlegray} Hướng 1 gỡ cùng lúc hai hạn chế: test đã xem và chồng lấn commit}
+\end{center}
+\end{frame}
