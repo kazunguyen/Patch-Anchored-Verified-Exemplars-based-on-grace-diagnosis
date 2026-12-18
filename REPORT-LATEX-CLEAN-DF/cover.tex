@@ -1,0 +1,104 @@
+\newcommand{\uetcoverframe}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=3pt]
+      ($(current page.north west)+(25mm,-20mm)$)
+      rectangle
+      ($(current page.south east)+(-15mm,20mm)$);
+    \draw[line width=1pt]
+      ($(current page.north west)+(26.5mm,-21.5mm)$)
+      rectangle
+      ($(current page.south east)+(-16.5mm,21.5mm)$);
+  \end{tikzpicture}%
+}
+
+% ==================== TRANG BÌA NGOÀI ====================
+\begin{titlepage}
+\thispagestyle{empty}
+\uetcoverframe
+\begin{center}
+{\large\bfseries ĐẠI HỌC QUỐC GIA HÀ NỘI}\\[0.12cm]
+{\large\bfseries TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}
+
+\vspace{1.0cm}
+\includegraphics[width=3.2cm]{UET_VNU_logo_highres.png}
+
+\vspace{1.2cm}
+{\Large\bfseries NGUYỄN QUANG DŨNG}
+
+\vspace{1.8cm}
+{\LARGE\bfseries
+NGHIÊN CỨU TÁI LẬP VÀ ĐÁNH GIÁ VỀ\\
+PHÁT HIỆN LỖ HỔNG MÃ NGUỒN BẰNG\\
+MÔ HÌNH NGÔN NGỮ LỚN\par}
+
+\vspace{1.8cm}
+{\large\bfseries KHÓA LUẬN TỐT NGHIỆP ĐẠI HỌC HỆ CHÍNH QUY}\\[0.45cm]
+{\large Ngành: Khoa học máy tính}
+
+\vfill
+{\large HÀ NỘI -- 2026}
+\end{center}
+\end{titlepage}
+
+% ==================== TRANG BÌA LÓT ====================
+\begin{titlepage}
+\thispagestyle{empty}
+\uetcoverframe
+\begin{center}
+{\large\bfseries ĐẠI HỌC QUỐC GIA HÀ NỘI}\\[0.12cm]
+{\large\bfseries TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}
+
+% Nếu muốn hiển thị lại logo ở trang bìa lót, bỏ chú thích dòng dưới và giảm \vspace phía sau:
+% \vspace{0.9cm}
+% \includegraphics[width=3.2cm]{UET_VNU_logo_highres.png}
+
+\vspace{1.8cm}
+{\Large\bfseries NGUYỄN QUANG DŨNG}
+
+\vspace{2.0cm}
+{\LARGE\bfseries
+NGHIÊN CỨU TÁI LẬP VÀ ĐÁNH GIÁ VỀ\\
+PHÁT HIỆN LỖ HỔNG MÃ NGUỒN BẰNG\\
+MÔ HÌNH NGÔN NGỮ LỚN\par}
+
+\vspace{1.8cm}
+{\large\bfseries KHÓA LUẬN TỐT NGHIỆP ĐẠI HỌC HỆ CHÍNH QUY}\\[0.45cm]
+{\large Ngành: Khoa học máy tính}
+
+\vspace{1.5cm}
+{\large\textbf{Cán bộ hướng dẫn:} TS. Nguyễn Đại Thọ}
+
+\vfill
+{\large HÀ NỘI -- 2026}
+\end{center}
+\end{titlepage}
+
+% ==================== TRANG BÌA LÓT TIẾNG ANH ====================
+\begin{titlepage}
+\thispagestyle{empty}
+\uetcoverframe
+\begin{center}
+{\large\bfseries VIETNAM NATIONAL UNIVERSITY, HANOI}\\[0.12cm]
+{\large\bfseries UNIVERSITY OF ENGINEERING AND TECHNOLOGY}
+
+\vspace{1.8cm}
+{\Large\bfseries NGUYEN QUANG DUNG}
+
+\vspace{2.0cm}
+{\fontsize{18.5}{24}\selectfont\bfseries
+A REPLICATION AND EVALUATION STUDY OF\\
+LLM-BASED SOURCE CODE\\
+VULNERABILITY DETECTION\par}
+
+\vspace{1.8cm}
+{\large\bfseries BACHELOR'S THESIS}\\[0.45cm]
+{\large Major: Computer Science}
+
+\vspace{1.5cm}
+{\large\textbf{Supervisor:} Dr. Nguyen Dai Tho}
+
+\vfill
+{\large HANOI -- 2026}
+\end{center}
+\end{titlepage}
+\clearpage
