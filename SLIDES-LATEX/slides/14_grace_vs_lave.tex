@@ -25,7 +25,7 @@
   \node[l] (p3) at (3.6,-1.0) {\texttt{B3}: cặp ví dụ đối lập};
   \node[b, text width=1.4cm, draw=accent, fill=white] (m) at (7.0,0.05) {LLM\\[-1pt]{\footnotesize 14 lượt}};
   \node[o] (a) at (9.4,0.55) {\textbf{10 điểm} $p$};
-  \node[o, fill=accent!12] (q) at (9.4,-0.35) {\textbf{3 độ nhạy} $q$\\[-1pt] từ đảo, bỏ nhãn};
+  \node[o, fill=accent!12] (q) at (9.4,-0.35) {\textbf{3 độ nhạy} $q$\\[-1pt] với nhãn của ví dụ};
   \node[o, draw=uetblue] (c) at (9.4,-1.75) {đặc trưng mã};
   \node[rounded corners=3pt, fill=accent, text=white, align=center, text width=1.7cm, minimum height=1.5cm, font=\small] (lr) at (12.1,-0.6) {\textbf{Hồi quy logistic}\\[1pt] xác suất};
   \foreach \p in {p0,p1,p2,p3} { \draw[arr, accent] (h.east) -- (\p.west); \draw[arr, accent] (\p.east) -- (m.west); }
@@ -50,8 +50,8 @@
   \end{column}
   \begin{column}{0.31\textwidth}
     \centering
-    {\bfseries\color{accent} Phản ứng khi đổi nhãn}\\[2pt]
-    là một tín hiệu mới
+    {\bfseries\color{accent} Phản ứng của LLM}\\[2pt]
+    khi prompt thay đổi
   \end{column}
   \begin{column}{0.03\textwidth}
     \centering\dashsep{1.0cm}

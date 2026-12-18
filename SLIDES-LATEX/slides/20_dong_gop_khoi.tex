@@ -1,39 +1,43 @@
 % !TeX root = ../main.tex
-% Chuỗi PQVE -> LAVE-47 -> LAVE: mỗi bước thêm đúng một khối đầu vào, hiệu số kèm CI 95%
-% Ô hiệu số: xanh lá = CI trên 0, xanh dương = loại trừ lợi ích từ delta, xám = chưa đủ bằng chứng
-\newcommand{\dgG}[2]{\ci{\textbf{\color{darkgreen}#1}}{#2}}
-\newcommand{\dgB}[2]{\ci{\textbf{\color{uetblue}#1}}{#2}}
-\newcommand{\dgX}[2]{\ci{\textcolor{titlegray}{#1}}{#2}}
-\begin{frame}[t]{Đóng góp của các khối đầu vào}
-\vspace{-0.3em}
+% Chuỗi PQVE -> LAVE-44 -> LAVE-47 -> LAVE: mỗi bước thêm đúng một khối đầu vào
+% LAVE-44 = 34 đặc trưng mã + 10 điểm dự đoán (LAVE-47 bỏ 3 độ nhạy với nhãn), commit 7c47eb7
+% Ô chỉ ghi hiệu số, tô màu theo CI 95%: xanh lá đậm = CI trên 0, xám = CI còn chứa 0.
+% CI đầy đủ: LAVE_Ablations/results/pen1/label_signals_summary.md [47] và benchmark.json [21]
+\newcommand{\vG}[1]{\textbf{\color{darkgreen}#1}}
+\newcommand{\vX}[1]{\textcolor{titlegray}{#1}}
+\begin{frame}[t]{RQ6.1: Các khối đầu vào nhận tín hiệu từ LLM đóng góp thế nào?}
+\vspace{-0.6em}
 \begin{center}
 \begin{tikzpicture}[
-    m/.style={rounded corners=3pt, draw=uetblue, fill=lightblue, align=center, text width=1.9cm, minimum height=0.75cm, font=\footnotesize},
-    arr/.style={-{Stealth[length=1.6mm]}, thick, accent}]
-  \node[m] (p) at (0,0) {\textbf{PQVE}\\34 biến mã};
-  \node[m] (l47) at (5.6,0) {\textbf{LAVE-47}\\47 biến};
-  \node[m, fill=uetblue, text=white] (l) at (11.2,0) {\textbf{LAVE}\\149 biến};
-  \draw[arr] (p) -- node[above, font=\footnotesize, text=black] {+ 10 điểm, 3 độ nhạy} (l47);
-  \draw[arr] (l47) -- node[above, font=\footnotesize, text=black] {+ 102 tích tương tác} (l);
+    m/.style={rounded corners=3pt, draw=uetblue, fill=lightblue, align=center, text width=1.45cm, minimum height=0.7cm, inner sep=2pt, font=\footnotesize},
+    arr/.style={-{Stealth[length=1.6mm]}, thick, accent},
+    lb/.style={above, align=center, font=\footnotesize, text=black}]
+  \node[m] (p) at (0,0) {\textbf{PQVE}\\34 biến};
+  \node[m] (l44) at (3.7,0) {\textbf{LAVE-44}\\44 biến};
+  \node[m] (l47) at (7.4,0) {\textbf{LAVE-47}\\47 biến};
+  \node[m, fill=uetblue, text=white] (l) at (11.1,0) {\textbf{LAVE}\\149 biến};
+  \draw[arr] (p) -- node[lb] {+ 10 xác suất\\dự đoán} (l44);
+  \draw[arr] (l44) -- node[lb] {+ 3 độ nhạy\\với nhãn} (l47);
+  \draw[arr] (l47) -- node[lb] {+ 102 tích\\tương tác} (l);
 \end{tikzpicture}
 \end{center}
 
 \vspace{-0.6em}
 \begin{center}
-{\small\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{9pt}%
-\begin{tabular}{@{}llccc@{}}
+{\small\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{6pt}%
+\begin{tabular}{@{}lcccccc@{}}
   \toprule
-  Khối thêm vào & & $\Delta$AUROC & $\Delta$MCC & $\Delta$AP \\
+  & \multicolumn{3}{c}{Devign} & \multicolumn{3}{c}{ReVeal} \\
+  \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+  Khối thêm vào & $\Delta$AUROC & $\Delta$AP & $\Delta$MCC & $\Delta$AUROC & $\Delta$AP & $\Delta$MCC \\
   \midrule
-  Điểm và độ nhạy & Devign & \dgG{$+0{,}0147$}{[$+0{,}0062$; $+0{,}0230$]} & \dgG{$+0{,}0477$}{[$+0{,}0203$; $+0{,}0741$]} & \dgG{$+0{,}0187$}{[$+0{,}0086$; $+0{,}0287$]} \\
-  (LAVE-47 $-$ PQVE) & ReVeal & \dgX{$+0{,}0097$}{[$-0{,}0018$; $+0{,}0214$]} & \dgX{$+0{,}0274$}{[$-0{,}0061$; $+0{,}0603$]} & \dgG{$+0{,}0501$}{[$+0{,}0324$; $+0{,}0692$]} \\
-  \midrule
-  Tích tương tác & Devign & \dgB{$+0{,}0083$}{[$-0{,}0022$; $+0{,}0186$]} & \dgX{$+0{,}0136$}{[$-0{,}0163$; $+0{,}0428$]} & \dgX{$-0{,}0038$}{[$-0{,}0192$; $+0{,}0117$]} \\
-  (LAVE $-$ LAVE-47) & ReVeal & \dgX{$+0{,}0171$}{[$-0{,}0034$; $+0{,}0375$]} & \dgX{$+0{,}0426$}{[$-0{,}0008$; $+0{,}0867$]} & \dgG{$+0{,}0794$}{[$+0{,}0390$; $+0{,}1142$]} \\
+  \makecell[l]{10 xác suất dự đoán\\[-2pt]{\scriptsize\color{titlegray}LAVE-44 $-$ PQVE}} & \vG{$+0{,}0075$} & \vG{$+0{,}0084$} & \vX{$+0{,}0078$} & \vX{$+0{,}0006$} & \vG{$+0{,}0492$} & \vX{$+0{,}0222$} \\
+  \makecell[l]{3 độ nhạy với nhãn\\[-2pt]{\scriptsize\color{titlegray}LAVE-47 $-$ LAVE-44}} & \vG{$+0{,}0072$} & \vG{$+0{,}0103$} & \vG{$+0{,}0399$} & \vX{$+0{,}0090$} & \vX{$+0{,}0008$} & \vX{$+0{,}0053$} \\
+  \makecell[l]{102 tích tương tác\\[-2pt]{\scriptsize\color{titlegray}LAVE $-$ LAVE-47}} & \vX{$+0{,}0083$} & \vX{$-0{,}0038$} & \vX{$+0{,}0136$} & \vX{$+0{,}0171$} & \vG{$+0{,}0794$} & \vX{$+0{,}0426$} \\
   \bottomrule
-\end{tabular}}\\[2pt]
-{\scriptsize\color{titlegray} xanh lá: CI trên 0 \quad xanh dương: loại trừ lợi ích từ $\delta$ \quad xám: chưa đủ bằng chứng\src{19}}
+\end{tabular}}\\[3pt]
+{\scriptsize\color{titlegray} \textbf{\color{darkgreen}xanh lá}: có bằng chứng cải thiện, khoảng tin cậy 95\% nằm trên 0 \quad xám: chưa đủ bằng chứng}
 \end{center}
-\vspace{-0.3em}
-\takeaway{Devign: cải thiện chủ yếu từ điểm và độ nhạy LLM \quad ReVeal: hai khối cùng đóng góp}
+\vspace{-0.2em}
+\takeaway{Xác suất dự đoán và độ nhạy có bằng chứng đóng góp, \\ tích tương tác đóng góp vào xếp hạng trên ReVeal}
 \end{frame}

@@ -1,40 +1,40 @@
 % !TeX root = ../main.tex
 % Nhánh GRACE: 10 điểm theo 4 nhóm prompt, 3 độ nhạy trên thang log-odds; tích tương tác và vai trò của chúng; quy trình khóa
-\begin{frame}[t]{Nhánh GRACE và tích tương tác}
-\vspace{0.3em}
+\begin{frame}[t]{Tín hiệu từ LLM: 10 xác suất dự đoán và 3 độ nhạy với nhãn}
+\vspace{-0.2em}
+\begin{center}
+\lavemini{lv grace/.style=lvlit, lv a/.style=lvlit, lv q/.style=lvlit}
+\end{center}
+\vfill
 \begin{columns}[T,onlytextwidth]
-  \begin{column}{0.44\textwidth}
-    {\bfseries\color{accent} $\mathbf{a}$: 10 điểm} từ 14 lượt Qwen\\[4pt]
-    {\small\renewcommand{\arraystretch}{1.15}%
+  \begin{column}{0.40\textwidth}
+    {\bfseries\color{accent} $\mathbf{a}$: 10 xác suất} từ 14 lượt Qwen\\[4pt]
+    {\small\renewcommand{\arraystretch}{1.0}%
     \begin{tabular}{@{}l@{\hspace{6pt}}l@{}}
       \texttt{B0} & 1: chỉ mã hàm đích \\
       Họ \texttt{B1} & 3: CPG, đầy đủ, xáo trộn \\
-      Họ \texttt{B2} & 5: nhãn thật, \textbf{đảo nhãn}, \textbf{bỏ nhãn},\\
-                     & \phantom{5: }chỉ nhãn, ví dụ ngẫu nhiên \\
+      Họ \texttt{B2} & 5: nhãn thật, \textbf{đảo nhãn},\\
+                     & \phantom{5: }\textbf{bỏ nhãn}, chỉ nhãn,\\
+                     & \phantom{5: }ví dụ ngẫu nhiên \\
       \texttt{B3} & 1: cặp ví dụ đối lập \\
     \end{tabular}}
   \end{column}
   \begin{column}{0.04\textwidth}
     \centering\dashsep{2.6cm}
   \end{column}
-  \begin{column}{0.50\textwidth}
-    {\bfseries\color{accent} $\mathbf{q}$: 3 độ nhạy} trên thang log-odds $\ell(p) = \ln\frac{p}{1-p}$\\[2pt]
-    {\small
-    \[
-      \begin{aligned}
-        q_1 &= \ell(p_{\texttt{B2}})\\
-        q_2 &= \ell(p_{\texttt{B2}}) - \ell(p_{\text{đảo nhãn}})\\
-        q_3 &= \ell(p_{\texttt{B2}}) - \ell(p_{\text{bỏ nhãn}})
-      \end{aligned}
-    \]}
+  \begin{column}{0.54\textwidth}
+    {\bfseries\color{accent} $\mathbf{q}$: 3 độ nhạy với nhãn}, trên thang log-odds $\ell(p) = \ln\frac{p}{1-p}$\\[4pt]
+    {\small\renewcommand{\arraystretch}{1.15}%
+    \begin{tabular}{@{}l@{\hspace{8pt}}l@{\hspace{8pt}}r@{}}
+      & & {\scriptsize\color{titlegray} hàm ví dụ} \\
+      $q_1 = \ell(p_{\texttt{B2}})$ & nhãn thật & $-4{,}15$ \\
+      $q_2 = q_1 - \ell(p_{\text{đảo nhãn}})$ & \textbf{đảo nhãn} & $\mathbf{-11{,}27}$ \\
+      $q_3 = q_1 - \ell(p_{\text{bỏ nhãn}})$ & \textbf{bỏ nhãn} & $-2{,}99$ \\
+    \end{tabular}}
   \end{column}
 \end{columns}
 
-\vspace{0.3em}
-{\color{gray!50}\rule{\textwidth}{0.4pt}}\\[4pt]
-{\bfseries\color{fitgreen!80!black} $\mathbf{r} = \mathbf{h} \times \mathbf{q}$: 102 tích tương tác} (34 đặc trưng mã $\times$ 3 độ nhạy)\\[3pt]
-Cùng mức thay đổi điểm được đọc khác nhau tùy đặc trưng mã: phản ứng khi đảo nhãn đáng tin hơn ở hàm mà bộ phân loại trên mã chưa chắc
-
-\vspace{0.5em}
-% {\small\color{titlegray} Học trên validation, khóa $C = 0{,}01$ và ngưỡng $\tau$ chọn theo MCC, rồi chấm test \textbf{một lần}\src{13}}
+\vfill
+\takeaway{Hồi quy logistic không tự tính được hiệu, nên phải đưa độ nhạy vào riêng}
+% {\small\color{titlegray} Học trên validation, khóa $C = 0{,}01$ và ngưỡng $\tau$ chọn theo MCC, rồi chấm test \textbf{một lần}}
 \end{frame}

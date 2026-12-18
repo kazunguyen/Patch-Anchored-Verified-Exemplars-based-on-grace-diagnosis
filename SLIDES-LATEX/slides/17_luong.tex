@@ -1,9 +1,33 @@
 % !TeX root = ../main.tex
-% Luồng chung của một hàm đích qua LAVE (Hình 4.3 khóa luận), không kèm số liệu của hàm cụ thể
-% Bản có số liệu mov_update_dts_shift (17_vi_du) chuyển sang nen.tex làm slide dự phòng
+% Luồng của một hàm đích qua LAVE (Hình 4.3 khóa luận), kèm số liệu của hàm mov_update_dts_shift ở ba bước
+% Bố cục chú thích lấy từ 17_vi_du (bản cũ, không còn được nạp)
 \begin{frame}[t]{Luồng của một hàm đích qua LAVE}
 \vspace{-0.9em}
 \begin{center}
-  \includegraphics[width=\textwidth,height=7.1cm,keepaspectratio]{lave_runtime_sequence.pdf}
+\begin{tikzpicture}[
+    ann/.style={anchor=west, align=left, text width=5.3cm, font=\footnotesize, inner sep=2pt},
+    lk/.style={gray!60, thin, densely dashed}]
+  \node[inner sep=0, anchor=south west] (img) at (0,0) {\includegraphics[height=6.75cm]{lave_runtime_sequence.pdf}};
+  % tọa độ theo tỉ lệ trên ảnh: (x, y) với y tính từ đáy
+  \coordinate (k1) at ($(img.south west)!0.515!(img.south east) + (0,{0.622*6.75cm})$);
+  \coordinate (k2) at ($(img.south west)!0.71!(img.south east) + (0,{0.423*6.75cm})$);
+  \coordinate (k3) at ($(img.south west)!0.90!(img.south east) + (0,{0.143*6.75cm})$);
+  \coordinate (c1) at ($(img.south east) + (0.2,{0.80*6.75cm})$);
+  \coordinate (c2) at ($(img.south east) + (0.2,{0.48*6.75cm})$);
+  \coordinate (c3) at ($(img.south east) + (0.2,{0.16*6.75cm})$);
+  \node[ann] (a1) at (c1) {{\bfseries\color{uetblue} Nhánh mã nguồn}\\
+    PQVE: 0,437 $< \tau$\\
+    $\Rightarrow$ không có lỗ hổng \textcolor{darkred}{\textbf{(sai)}}};
+  \node[ann] (a2) at (c2) {{\bfseries\color{accent} Nhánh GRACE}\\
+    nhãn ví dụ tương đồng: có lỗ hổng\\
+    prompt gốc, nhãn thật: 0,016\\
+    \textbf{đảo nhãn ví dụ: 0,999}};
+  \node[ann] (a3) at (c3) {{\bfseries\color{uetblue} LAVE}\\
+    0,632 $> \tau$ $\Rightarrow$ có lỗ hổng \textcolor{darkgreen}{\textbf{(đúng)}}};
+  \node[anchor=north west, align=left, font=\scriptsize, text=titlegray] at ($(a3.south west)+(0,-0.15)$) {Ví dụ: \texttt{mov\_update\_dts\_shift},\\hàm có lỗ hổng trong test Devign};
+  \fill[uetblue] (k1) circle (1.6pt); \draw[lk] (k1) -- (a1.west);
+  \fill[accent] (k2) circle (1.6pt); \draw[lk] (k2) -- (a2.west);
+  \fill[uetblue] (k3) circle (1.6pt); \draw[lk] (k3) -- (a3.west);
+\end{tikzpicture}
 \end{center}
 \end{frame}

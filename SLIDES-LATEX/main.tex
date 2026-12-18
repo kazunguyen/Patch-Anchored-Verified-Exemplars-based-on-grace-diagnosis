@@ -1,6 +1,6 @@
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
-% Bộ slide bảo vệ chính: 28 trang (23 slide nội dung + 5 trang mục lục), kết thúc ở trang Cảm ơn. Slide phụ và nguồn trích dẫn nằm trong nen.tex
+% Bộ slide bảo vệ chính: 24 trang (19 slide nội dung + 5 trang mục lục), kết thúc ở trang Cảm ơn. Slide phụ và nguồn trích dẫn nằm trong nen.tex
 \input{preamble}
 \graphicspath{{assets/}{../REPORT-LATEX/images/}{../REPORT-LATEX/}}
 
@@ -22,40 +22,36 @@
 \partmap{1}
 \input{slides/02_bai_toan}              % Học sâu tốn kém, In-context Learning không cần huấn luyện
 \input{slides/03_grace}                 % GRACE: sơ đồ và F1 công bố
-\input{slides/04_van_de}                % Ba điều cách đánh giá gốc còn bỏ ngỏ
-\input{slides/05_cau_hoi}               % RQ1-RQ5 chẩn đoán, RQ6 phương pháp
+\input{slides/04_van_de_cau_hoi}        % Ba điều bỏ ngỏ, mỗi điều dẫn tới các RQ (gộp 04_van_de và 05_cau_hoi)
 
 % ==================== CHẨN ĐOÁN GRACE ====================
 \section{Tái lập và chẩn đoán}
 \partmap{2}
-\input{slides/06_tai_lap}               % Qwen3-Coder, 15 cấu hình prompt, điểm từ logit
-\input{slides/07_cach_doc}              % Hiệu số ghép cặp, CI 95%, biên delta, bốn mức đọc
-\input{slides/08_rq1_rq3_rq4}           % Gộp RQ1, RQ3, RQ4: đồ thị và ví dụ chỉ dịch chuyển điểm (08_rq1_rq3, 09_rq4 chuyển sang nen.tex)
+\input{slides/05_pham_vi_tai_lap}       % Phạm vi tái lập: giữ, dựng lại, thay đổi (góp ý 14/12)
+\input{slides/08_rq1_rq3_rq4}           % Thiết lập một dòng + RQ1, RQ3, RQ4: đồ thị và ví dụ không tăng AUROC (06_tai_lap, 07_cach_doc, 11_rq5 chuyển sang nen.tex)
 \input{slides/10_rq2}                   % LLM phản ứng mạnh với nhãn của ví dụ
-\input{slides/11_rq5}                   % Cặp ví dụ đối lập không hơn một ví dụ
-\input{slides/12_suplr}                 % Bộ phân loại trên mã phụ thuộc trùng lặp commit
 
 % ==================== PHƯƠNG PHÁP LAVE ====================
 \section{Phương pháp đề xuất}
 \partmap{3}
 \input{slides/13_y_tuong}               % Từ chẩn đoán đến ý tưởng LAVE
-\input{slides/14_grace_vs_lave}         % Khác biệt của LAVE so với GRACE
-\input{slides/15_kien_truc}             % Kiến trúc 149 biến
-\input{slides/16_do_nhay}               % Ba độ nhạy, tích tương tác, quy trình khóa
-\input{slides/17_luong}                 % Luồng chung của một hàm đích qua LAVE (17_vi_du chuyển sang nen.tex)
+\input{slides/13b_vi_du_gia_dinh}       % Ví dụ giả định: hai hàm cùng điểm, phản ứng khác nhau (góp ý 14/12)
+\input{slides/15_kien_truc}             % Sơ đồ tổng thể LAVE, 149 biến (14_grace_vs_lave chuyển sang nen.tex)
+\input{slides/17_luong}                 % Ví dụ thật: luồng của hàm mov_update_dts_shift qua LAVE
+\input{slides/16_do_nhay}               % 10 điểm và công thức 3 độ nhạy với nhãn, số của hàm ví dụ
+\input{slides/16b_tuong_tac}            % Vì sao cần tích tương tác: trọng số kappa + gamma h (góp ý 14/12)
 
 % ==================== ĐÁNH GIÁ ====================
 \section{Đánh giá}
 \partmap{4}
 \input{slides/18_ket_qua}               % Biểu đồ kết quả chính
 \input{slides/19_lave_vs_pqve}          % Hiệu số LAVE - PQVE kèm CI
-\input{slides/20_dong_gop_khoi}         % Chuỗi PQVE, LAVE-47, LAVE
-\input{slides/21_thanh_phan}            % Bỏ từng tín hiệu từ LLM
+\input{slides/20_dong_gop_khoi}         % Chuỗi PQVE, LAVE-47, LAVE (21_thanh_phan chuyển sang nen.tex)
 
 % ==================== KẾT LUẬN ====================
 \section{Kết luận}
 \partmap{5}
-\input{slides/22_ket_luan}              % Trả lời RQ1-RQ6
+\input{slides/22b_ket_luan_dong_gop}    % Kết luận và đóng góp (góp ý 14/12, bảng RQ1-RQ6 chuyển sang nen.tex)
 \input{slides/23_han_che_huong}         % Hạn chế và hướng phát triển
 \input{slides/24_cam_on}                % Cảm ơn Hội đồng
 

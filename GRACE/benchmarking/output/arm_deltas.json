@@ -1,6 +1,6 @@
 {
   "schema": "grace_arm_deltas_v1",
-  "benchmark_results_sha256": "7054ceb5d16c26f04386ec459263f4dfbc1d2fe9dfacc8ddf635cb49f87ebfc6",
+  "benchmark_results_sha256": "0ecc2e3ab8d404298d66edb96c9d1ca6d36cd924b568e10e3096c42adc722c42",
   "delta_definition": "delta_M(A, B) = M(A) - M(B); MCC of each arm at its threshold in thresholds.json",
   "bootstrap": {
     "draws": 5000,

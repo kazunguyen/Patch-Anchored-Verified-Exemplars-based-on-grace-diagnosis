@@ -1,7 +1,7 @@
 % !TeX root = ../main.tex
 % N15: vì sao độ nhạy tính trên thang log-odds và phải đưa vào như biến riêng (Mục 4.4.1 của khóa luận)
 \begin{frame}[t,label=nen_n15]{N15: vì sao đo độ nhạy trên thang log-odds}
-\vspace{0.6em}
+\vspace{-0.3em}
 \begin{center}
 \begin{tikzpicture}[x=1cm, y=1cm]
   % Thang xác suất [0, 1] dài 11 cm
@@ -36,7 +36,8 @@
   \end{column}
   \begin{column}{0.48\textwidth}
     {\bfseries\color{uetblue} Vì sao cần biến riêng}\\[3pt]
-    Hồi quy logistic chỉ cộng có trọng số, không tự tạo được hiệu $\ell(p_{\texttt{B2}}) - \ell(p_{\texttt{B2-flip}})$ từ hai xác suất\src{13}
+    Hồi quy logistic chỉ cộng có trọng số, không tự tạo được hiệu $\ell(p_{\texttt{B2}}) - \ell(p_{\texttt{B2-flip}})$ từ hai xác suất\src{13}\\[1pt]
+    {\footnotesize $q_1 = \ell(p_{\texttt{B2}})$, \ $q_2 = q_1 - \ell(p_{\text{đảo nhãn}})$, \ $q_3 = q_1 - \ell(p_{\text{bỏ nhãn}})$}
   \end{column}
 \end{columns}
 \end{frame}

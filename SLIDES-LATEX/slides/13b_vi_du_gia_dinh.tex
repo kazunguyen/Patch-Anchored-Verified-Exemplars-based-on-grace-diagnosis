@@ -1,0 +1,38 @@
+% !TeX root = ../main.tex
+% Ví dụ giả định trước sơ đồ LAVE (góp ý của thầy ngày 14/12, ý 3): hai hàm cùng điểm, phản ứng khác nhau khi đảo nhãn. Số liệu minh họa, không phải kết quả thực nghiệm
+\begin{frame}[t]{Ví dụ giả định: cùng xác suất, phản ứng khác nhau}
+\vspace{0.4em}
+\begin{center}
+  Hai hàm được LLM chấm \textbf{cùng xác suất dự đoán} với prompt gốc. Chỉ \textbf{đảo nhãn} của ví dụ:
+\end{center}
+\vspace{0.4em}
+\begin{center}
+\begin{tikzpicture}[
+    sc/.style={rounded corners=3pt, minimum width=2.3cm, minimum height=0.95cm, font=\Large\bfseries},
+    hd/.style={font=\small\bfseries, text=titlegray},
+    arr/.style={-{Stealth[length=2mm]}, thick, gray!70}]
+  \node[hd] at (0,1.15) {Hàm};
+  \node[hd] at (2.6,1.15) {Prompt gốc};
+  \node[hd] at (6.2,1.15) {Đảo nhãn ví dụ};
+  \node[hd] at (9.6,1.15) {Phản ứng};
+  % Hàm A
+  \node[font=\large\bfseries, text=uetblue] at (0,0.2) {A};
+  \node[sc, fill=lightblue, text=uetblue] (a0) at (2.6,0.2) {0,80};
+  \node[sc, fill=lightblue, text=uetblue] (a1) at (6.2,0.2) {0,79};
+  \draw[arr] (a0) -- (a1);
+  \node[font=\small] at (9.6,0.2) {gần như giữ nguyên};
+  % Hàm B
+  \node[font=\large\bfseries, text=uetblue] at (0,-1.1) {B};
+  \node[sc, fill=lightblue, text=uetblue] (b0) at (2.6,-1.1) {0,80};
+  \node[sc, fill=softred, text=accent] (b1) at (6.2,-1.1) {0,20};
+  \draw[arr] (b0) -- (b1);
+  \node[font=\small\bfseries, text=accent] at (9.6,-1.1) {giảm mạnh};
+\end{tikzpicture}
+\end{center}
+\vspace{0.3em}
+\begin{center}
+  Một xác suất dự đoán không phân biệt được A và B, \textbf{mức thay đổi} thì có
+\end{center}
+\vspace{0.2em}
+\takeaway{LAVE đo mức thay đổi này trên từng hàm và dùng nó làm đặc trưng phân loại}
+\end{frame}

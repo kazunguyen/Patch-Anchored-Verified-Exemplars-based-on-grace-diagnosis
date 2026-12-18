@@ -1,9 +1,10 @@
 % !TeX root = ../main.tex
 % RQ2: chỉ đảo nhãn của ví dụ đã đổi dự đoán, gọi lại đúng prompt thì không đổi; dòng dưới tách tác động của mã và nhãn
-\begin{frame}[t]{RQ2: LLM phản ứng mạnh với nhãn của ví dụ}
+\begin{frame}[t]{RQ2, 4: Ví dụ giúp phân biệt, hay kéo dự đoán theo nhãn?}
 \vspace{0.4em}
 \begin{center}
-  {\large Giữ nguyên mã hàm đích và mã ví dụ, \textbf{chỉ đảo nhãn} của ví dụ}
+  {\large Giữ nguyên mã hàm đích và mã ví dụ, \textbf{chỉ đảo nhãn} của ví dụ tương đồng}\\[2pt]
+  {\small\color{titlegray} có lỗ hổng $\leftrightarrow$ không có lỗ hổng}
 \end{center}
 \vspace{0.6em}
 \begin{columns}[T,onlytextwidth]
@@ -30,9 +31,6 @@
   \end{column}
 \end{columns}
 
-\vspace{1.0em}
-\begin{center}
-  Chỉ \textbf{mã} của ví dụ: loại trừ lợi ích \quad·\quad chỉ \textbf{nhãn}: AUROC tăng, chưa tới $\delta$\src{14}
-\end{center}
-\takeaway{Nhãn là kênh tác động chính, mã ví dụ không mang lại lợi ích}
+\vspace{1.6em}
+\takeaway{Ví dụ chỉ kéo dự đoán theo nhãn: LLM phản ứng mạnh với nhãn, không phải do ngẫu nhiên}
 \end{frame}

@@ -1,8 +1,8 @@
 % !TeX root = ../main.tex
-% Gộp RQ1, RQ3 và RQ4 (thay cho 08_rq1_rq3 và 09_rq4, hai trang cũ chuyển sang nen.tex)
+% Trang tái lập duy nhất trước RQ2: một dòng thiết lập (thay 06_tai_lap) + gộp RQ1, RQ3, RQ4 (thay 08_rq1_rq3, 09_rq4); các trang cũ nằm trong nen.tex
 % Trái: tỷ lệ đoán có lỗi tại ngưỡng 0,5 khi thêm ví dụ. Phải: ΔAUROC của GRACE so với từng biến thể, rồi F1 và recall B1 -> B2
-\begin{frame}[t]{RQ1, RQ3, RQ4: đồ thị và ví dụ chỉ dịch chuyển điểm}
-\vspace{0.1em}
+\begin{frame}[t]{RQ1, 3: Lợi thế của đồ thị và ví dụ có tái lập được?}
+\vspace{-0.4em}
 \begin{columns}[T,onlytextwidth]
   \begin{column}{0.48\textwidth}
     \centering
@@ -41,14 +41,11 @@
       bỏ CPG & \textcolor{uetblue}{\boldmath$\mathbf{-0{,}0027}$} & \textcolor{gray!65}{$+0{,}0001$} \\
       bỏ ví dụ (\texttt{B1}) & \textcolor{uetblue}{\boldmath$\mathbf{-0{,}0030}$} & \textcolor{uetblue}{\boldmath$\mathbf{-0{,}0179}$} \\
       chỉ mã hàm đích & \textcolor{uetblue}{\boldmath$\mathbf{-0{,}0100}$} & \textcolor{uetblue}{\boldmath$\mathbf{-0{,}0079}$} \\
-      \midrule
-      F1 \texttt{B1} $\to$ \texttt{B2} & $0{,}346 \to \mathbf{0{,}549}$ & $0{,}182 \to 0{,}201$ \\
-      Recall \texttt{B1} $\to$ \texttt{B2} & $0{,}26 \to \mathbf{0{,}63}$ & $0{,}30 \to \mathbf{0{,}66}$ \\
       \bottomrule
     \end{tabular}}\\[6pt]
-    {\scriptsize \textcolor{uetblue}{\textbf{xanh}}: loại trừ \quad \textcolor{gray!65}{xám}: chưa đủ bằng chứng\src{14, 46}}
+    {\scriptsize \textcolor{uetblue}{\textbf{xanh}}: loại trừ mức tăng từ 0,02 \quad \textcolor{gray!65}{xám}: chưa đủ bằng chứng}
   \end{column}
 \end{columns}
 \vspace{0.6em}
-\takeaway{AUROC không tăng; F1 tăng vì đoán có lỗ hổng nhiều hơn\src{13, 14, 46}}
+\takeaway{\textbf{Không.} Lợi thế của GRACE khi có đồ thị và ví dụ không tái lập được. \\ Ví dụ tương đồng không giúp xếp hạng tốt hơn.}
 \end{frame}

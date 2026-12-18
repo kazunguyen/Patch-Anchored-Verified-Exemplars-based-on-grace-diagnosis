@@ -1,6 +1,6 @@
 {
   "schema": "grace_b3v2_deltas_v1",
-  "benchmark_results_sha256": "7054ceb5d16c26f04386ec459263f4dfbc1d2fe9dfacc8ddf635cb49f87ebfc6",
+  "benchmark_results_sha256": "0ecc2e3ab8d404298d66edb96c9d1ca6d36cd924b568e10e3096c42adc722c42",
   "threshold_lock_sha256": "645e10e6107cc48f8a8e729b8b063082cd3229a6e4d97dec3ab21958821866b3",
   "delta_definition": "delta_M(A, B) = M(A) - M(B); MCC at each arm's validation-locked threshold; swap/flip inherit B3",
   "bootstrap": {

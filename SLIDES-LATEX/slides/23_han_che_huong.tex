@@ -1,28 +1,19 @@
 % !TeX root = ../main.tex
-% Hai khối hạn chế: của tái lập và thực nghiệm (kèm hướng khắc phục), của phương pháp LAVE (kèm hướng cải tiến)
-\newcommand{\hcitem}[2]{\item[\textcolor{darkred}{$\bullet$}] #1\\[-1pt]{\color{darkgreen}$\Rightarrow$ #2}}
+% Hạn chế (ba ý, đúng thứ tự trong script) và hướng phát triển (hai ý)
 \begin{frame}[t]{Hạn chế và hướng phát triển}
 \vspace{0.4em}
-\begin{columns}[T,onlytextwidth]
-  \begin{column}{0.48\textwidth}
-    {\bfseries\color{uetblue} Tái lập và thực nghiệm}
-    \begin{itemize}\setlength{\itemsep}{5pt}
-      \hcitem{Test đã được xem, 65\% hàm test Devign trùng commit train\src{13}}{Chạy lại LAVE đã khóa trên \textbf{PrimeVul}\src{12}}
-      \hcitem{Một LLM, hai bộ dữ liệu C/C++}{Thêm LLM và ngôn ngữ khác}
-    \end{itemize}
-  \end{column}
-  \begin{column}{0.03\textwidth}
-    \centering\dashsep{3.4cm}
-  \end{column}
-  \begin{column}{0.48\textwidth}
-    {\bfseries\color{accent} Phương pháp LAVE}
-    \begin{itemize}\setlength{\itemsep}{5pt}
-      \hcitem{14 lượt gọi LLM cho mỗi hàm}{Bỏ cấu hình prompt không đóng góp, chỉ gọi LLM khi $p_{\mathrm{gate}}$ gần 0,5}
-      \hcitem{Đặc trưng mã phụ thuộc split train}{Kiểm chứng trên dữ liệu chia theo commit}
-    \end{itemize}
-  \end{column}
-\end{columns}
+{\bfseries\color{darkred} Hạn chế}
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item Bộ test đã được xem khi thử nghiệm. 65\% hàm test Devign trùng commit với train, nên kết quả có thể lạc quan
+  \item Môi trường thực nghiệm hẹp: kết luận mới chỉ đúng với một LLM (Qwen3-Coder) và hai bộ dữ liệu nhỏ trên C/C++ (Devign, ReVeal)
+  \item LAVE tốn nhiều lượt gọi LLM cho mỗi hàm (14 lượt)
+\end{itemize}
 
-\vspace{0.3em}
-\takeaway{Kết luận chỉ đúng trong điều kiện thực nghiệm: Qwen3-Coder, Devign và ReVeal}
+\vspace{0.4em}
+{\color{gray!50}\rule{\textwidth}{0.4pt}}\\[4pt]
+{\bfseries\color{darkgreen} Hướng phát triển}
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item Mở rộng thực nghiệm sang nhiều LLM và bộ dữ liệu trên các ngôn ngữ lập trình khác
+  \item Giảm số lượt gọi LLM, chỉ giữ những cấu hình prompt hữu ích nhất
+\end{itemize}
 \end{frame}

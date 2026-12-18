@@ -1,25 +1,24 @@
 % !TeX root = ../main.tex
-% Từ ba quan sát của phần chẩn đoán đến câu hỏi RQ6 và ý tưởng LAVE
+% Đảo nhãn làm điểm dự đoán đổi mạnh -> câu hỏi RQ6 -> nếu có thì dùng LLM như thiết bị đo (LAVE), đúng mạch script trang 11
 \begin{frame}[t]{Từ chẩn đoán đến ý tưởng LAVE}
 \vspace{0.8em}
 \begin{center}
 \begin{tikzpicture}[every node/.style={font=\small}]
-  \matrix (m) [anchor=north west, row sep=0.3cm] at (0,1.7) {
-    \node (o1) [anchor=west, text width=4.4cm, align=left, font=\footnotesize] {\textcolor{darkred}{\xmark} Đồ thị, ví dụ: \textbf{không} tăng xếp hạng\src{14}}; \\
-    \node (o2) [anchor=west, text width=4.4cm, align=left, font=\footnotesize] {\textcolor{accent}{\bfseries $\rightleftarrows$} Đảo nhãn: \textbf{20,28\%} (D), \textbf{10,69\%} (R) đổi dự đoán\src{14}}; \\
-    \node (o3) [anchor=west, text width=4.4cm, align=left, font=\footnotesize] {\textcolor{uetblue}{$\checkmark$} Đặc trưng mã nguồn giúp dự đoán lỗ hổng nhưng phụ thuộc vào phân phối của tập train\src{17}}; \\
-  };
-  \node[draw=accent, line width=1pt, rounded corners=4pt, text width=2.6cm, align=center, inner sep=6pt] (q) at (6.4,-0.2)
-    {\textbf{RQ6}\\[2pt] Mức thay đổi điểm có \textbf{dự đoán} được lỗ hổng?};
-  % Ba quan sát gộp vào một trục đứng tại x = 4,8 rồi đi thẳng vào RQ6
-  \foreach \i in {1,2,3} { \draw[uetblue!70, thick] (o\i.east) -| (4.8,-0.2); }
-  \draw[flow] (4.8,-0.2) -- (q.west);
-  \node[anchor=west, text width=4.6cm, align=left] (l) at (8.6,-0.2) {%
-    {\large\bfseries\color{uetblue} LAVE - LLM-Augmented Vulnerability Evaluator}\\[4pt]
-    LLM như \textbf{thiết bị đo}, mỗi arm là một cách đặt\\[3pt]
-    Dùng cả \textbf{điểm} lẫn \textbf{mức thay đổi điểm}\\[3pt]
-    Gộp với \textbf{đặc trưng mã}, meta-learner theo stacking\src{9}};
-  \draw[flow] (q.east) -- (l.west);
+  \node[anchor=west, text width=4.0cm, align=left] (o) at (0,-0.2) {%
+    Cùng một hàm:\\[2pt]
+    thông tin vào prompt thay đổi $\Rightarrow$ \textbf{xác suất dự đoán} thay đổi,\\[2pt]
+    đặc biệt là \textbf{đảo nhãn} của ví dụ};
+  \node[draw=accent, line width=1pt, rounded corners=4pt, text width=2.4cm, align=center, inner sep=5pt] (q) at (5.95,-0.2)
+    {\textbf{RQ6}\\[2pt] Mức thay đổi \textbf{xác suất dự đoán} có giúp phân loại hàm có lỗ hổng?};
+  \draw[flow] (o.east) -- (q.west);
+  \node[anchor=west, text width=5.2cm, align=left] (l) at (8.5,-0.2) {%
+    {\large\bfseries\color{uetblue} LAVE}\\[1pt]
+    {\footnotesize\color{uetblue} LLM-Augmented\\Vulnerability Evaluator}\\[1pt]
+    {\footnotesize\itshape bộ đánh giá lỗ hổng tăng cường bằng LLM}\\[4pt]
+    LLM như \textbf{thiết bị đo}: đổi prompt có kiểm soát\\[3pt]
+    Đo mức thay đổi \textbf{xác suất dự đoán} giữa các cấu hình prompt\\[3pt]
+    Kết hợp với \textbf{đặc trưng mã nguồn} để tính xác suất dự đoán};
+  \draw[flow] (q.east) -- node[above, font=\footnotesize, text=accent] {nếu có} (l.west);
 \end{tikzpicture}
 \end{center}
 
