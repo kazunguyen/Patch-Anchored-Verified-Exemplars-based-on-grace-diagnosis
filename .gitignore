@@ -297,3 +297,21 @@ step4_sbt.pkl
 /ext20-input-ablations/
 # Review pages, notes and tools for chapter reviews; never commit.
 /REPORT-LATEX/review/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.xdv
+
+# TypeScript build info
+*.tsbuildinfo
