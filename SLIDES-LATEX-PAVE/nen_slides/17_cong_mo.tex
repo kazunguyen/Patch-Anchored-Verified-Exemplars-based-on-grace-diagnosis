@@ -1,0 +1,32 @@
+% !TeX root = ../main.tex
+% Tách split test theo trạng thái cổng: mọi chênh lệch CB-df-gated - P0-df nằm ở nhóm cổng mở
+\begin{frame}[t]{Lợi ích nằm ở đâu: nhóm cổng mở và nhóm fallback}
+\vspace{0.4em}
+\begin{center}
+{\small Nhóm fallback: điểm của CB-df-gated \textbf{trùng hoàn toàn} với P0-df $\Rightarrow$ chênh lệch chỉ đến từ nhóm cổng mở}
+\end{center}
+\vspace{0.5em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    \centering
+    {\large\bfseries\color{uetblue} ReVeal}\\[2pt]
+    {\small 538 hàm cổng mở, 56 có lỗ hổng}\\[6pt]
+    {\small AUROC 0,5443 $\rightarrow$ 0,6755}\\[3pt]
+    {\fontsize{24}{28}\selectfont\bfseries\color{darkgreen} +0,1313}\\[2pt]
+    {\small CI [$+0{,}0312$; $+0{,}2436$]}
+  \end{column}
+  \begin{column}{0.04\textwidth}
+    \centering\dashsep{3.0cm}
+  \end{column}
+  \begin{column}{0.47\textwidth}
+    \centering
+    {\large\bfseries\color{uetblue} Devign}\\[2pt]
+    {\small 941 hàm cổng mở, 466 có lỗ hổng}\\[6pt]
+    {\small AUROC 0,5585 $\rightarrow$ 0,5576}\\[3pt]
+    {\fontsize{24}{28}\selectfont\bfseries −0,0009}\\[2pt]
+    {\small CI [$-0{,}0489$; $+0{,}0478$]}
+  \end{column}
+\end{columns}
+\vfill
+\takeaway{ReVeal: lợi ích đến từ nhóm nhỏ (56 hàm có lỗ hổng), CI rộng}
+\end{frame}

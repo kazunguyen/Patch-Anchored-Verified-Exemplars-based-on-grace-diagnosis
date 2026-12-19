@@ -1,10 +1,10 @@
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
-% Khung slide cho PAVE (Similarity-Gated Clean Contrastive Demo-First RAG). Mỗi slide chỉ giữ thông điệp chính và số liệu đã kiểm chứng.
-% Nội dung cần được dàn lại, rút gọn và thêm hình khi làm bản chính thức. Nguồn từng slide ghi ở dòng chú thích cuối khung.
+% Bộ slide báo cáo Dự án khoa học (INT3131) PAVE: kết thúc ở trang Cảm ơn. Slide dự phòng nằm trong nen.tex
 \input{preamble}
 \graphicspath{{assets/}{../REPORT-LATEX-SIMILARITY-GATED-DF/images/}{../REPORT-LATEX-SIMILARITY-GATED-DF/}}
 
+% Trang mục lục đầu mỗi phần: phần được tô màu, các phần còn lại mờ đi (dùng \roadmap trong preamble)
 \newcommand{\partmap}[1]{%
   \begin{frame}[t]{Nội dung trình bày}
     \vspace{1.4cm}
@@ -15,198 +15,44 @@
 
 \begin{document}
 
-% ==================== TRANG TIÊU ĐỀ ====================
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture, overlay]
-  \node[anchor=north west, inner sep=0pt] at
-    ([xshift=0.55cm, yshift=-0.35cm] current page.north west) {%
-      \includegraphics[height=1.0cm]{UET_logo.png}%
-      \hspace{0.2cm}%
-      \includegraphics[height=1.0cm]{FIT_logo.png}%
-  };
-  \fill[uetblue] (current page.south west) rectangle ([yshift=0.18cm] current page.south east);
-\end{tikzpicture}
-
-\vfill
-\begin{center}
-  {\fontsize{26}{32}\selectfont\bfseries\color{uetblue}
-    PAVE: ví dụ minh họa từ bản vá\\
-    đã kiểm chứng cho phát hiện\\
-    lỗ hổng bằng mô hình ngôn ngữ lớn\par}
-  \vspace{0.8em}
-  \textcolor{accent}{\rule{4cm}{1.2pt}}\par
-  \vspace{0.9em}
-  {\large Patch-Anchored Verified Exemplars\par}
-  \vspace{0.6em}
-  {\large Nguyễn Quang Dũng\par}
-  \vspace{0.25em}
-  {\normalsize\color{black} Giảng viên hướng dẫn: TS. Nguyễn Đại Thọ\par}
-\end{center}
-\vfill
-\end{frame}
+\input{slides/01_title}                 % Tên đề tài cỡ lớn
 
 % ==================== ĐẶT VẤN ĐỀ ====================
 \section{Đặt vấn đề}
 \partmap{1}
-
-\begin{frame}{GRACE thêm ngữ cảnh nhưng LLM không xếp hạng tốt hơn}
-\begin{itemize}
-  \item GRACE đưa vào prompt đồ thị CPG và một ví dụ có nhãn, truy xuất theo độ tương đồng.
-  \item Tái lập trên Qwen3-Coder-30B-A3B: prompt đầy đủ (B2) không hơn prompt chỉ có mã nguồn (B0) về AUROC, trên cả Devign và ReVeal.
-  \item Câu hỏi: vì sao ví dụ không giúp, và dựng lại ngữ cảnh thế nào để giúp được?
-\end{itemize}
-\vfill
-\takeaway{Thêm thông tin vào prompt chưa chắc giúp LLM phân biệt hàm có lỗ hổng.}
-% Nguồn: báo cáo, Chương 3, RQ1
-\end{frame}
+\input{slides/02_bai_toan}              % Học sâu tốn kém, In-context Learning không cần huấn luyện (giống slide LAVE)
+\input{slides/03_grace}                 % GRACE: sơ đồ và F1 công bố (giống slide LAVE)
+\input{slides/04_van_de_cau_hoi}        % Ba điều bỏ ngỏ dẫn tới RQ1-RQ4 và RQ6 của PAVE
 
 % ==================== TÁI LẬP VÀ CHẨN ĐOÁN ====================
 \section{Tái lập và chẩn đoán}
 \partmap{2}
+\input{slides/05_pham_vi_tai_lap}       % Phạm vi tái lập (giống slide LAVE)
+\input{slides/08_rq1_rq3_rq4}           % RQ1, 3: đồ thị và ví dụ không tăng AUROC (giống slide LAVE)
+\input{slides/10_rq2}                   % RQ2, 4: LLM phản ứng mạnh với nhãn (giống slide LAVE)
+\input{slides/11_chieu_nhan}            % Nhãn kéo dự đoán ngược chiều khi ví dụ ở cuối prompt
+\input{slides/12_vi_du_nhieu}           % RQ5: cặp lỗi-vá tự động phần lớn là nhiễu
 
-\begin{frame}{Ba điểm nghẽn của GRACE}
-\begin{columns}[T]
-  \begin{column}{0.32\textwidth}
-    \textbf{Vị trí ví dụ}\\[2pt]
-    Ví dụ nằm sát câu trả lời, LLM nghiêng ngược nhãn ví dụ.\\[4pt]
-    {\Large\bfseries\color{darkred}$\Delta z=-2{,}02$}\\
-    {\scriptsize Devign, validation}
-  \end{column}
-  \begin{column}{0.32\textwidth}
-    \textbf{Cặp lỗi--vá nhiễu}\\[2pt]
-    Chỉ một phần cặp tự động là bản vá an ninh thật.\\[4pt]
-    {\Large\bfseries\color{darkred}21/91 và 106/237}\\
-    {\scriptsize Devign và ReVeal}
-  \end{column}
-  \begin{column}{0.32\textwidth}
-    \textbf{Thẻ quy tắc mất neo}\\[2pt]
-    Bỏ mã ví dụ, LLM mất điểm đối chiếu.\\[4pt]
-    {\Large\bfseries\color{darkred}0,486 $<$ 0,507}\\
-    {\scriptsize AUROC Devign, pilot, so với B0}
-  \end{column}
-\end{columns}
-\vfill
-\takeaway{Mỗi điểm nghẽn gợi một can thiệp cụ thể ở khâu dựng ngữ cảnh.}
-% Nguồn: Chương 3, mục tổng hợp các điểm nghẽn
-\end{frame}
-
-% ==================== PHƯƠNG PHÁP ĐỀ XUẤT ====================
+% ==================== PHƯƠNG PHÁP PAVE ====================
 \section{Phương pháp đề xuất}
 \partmap{3}
-
-\begin{frame}{PAVE: bốn thành phần, không huấn luyện thêm}
-\begin{enumerate}
-  \item \textbf{Kho cặp lỗi--vá sạch}: lọc ba giai đoạn, kèm Zero-Defect Gate.
-  \item \textbf{Khối ví dụ cô đọng}: hàm có lỗ hổng, bản vá tối giản dạng diff, tóm tắt sửa lỗi đã xác minh.
-  \item \textbf{Bố cục Demo-First}: ví dụ đứng trước hàm đích, bỏ đồ thị.
-  \item \textbf{Cổng tương đồng}: chỉ dùng cặp sạch khi đủ giống, nếu không rơi về ví dụ thường (P0-df).
-\end{enumerate}
-\vfill
-\takeaway{Điểm dự đoán vẫn là $p=\sigma(z_1-z_0)$ từ logit của LLM, không tinh chỉnh LLM.}
-% Nguồn: Chương 4, mục kiến trúc tổng quan. TODO: thêm hình images/cbdf_pipeline.pdf
-\end{frame}
-
-\begin{frame}{Kho cặp sạch}
-\begin{itemize}
-  \item Làm riêng cho từng bộ dữ liệu, chỉ từ split train.
-  \item Kết quả: \textbf{162 cặp} cho ReVeal, \textbf{325 cặp} cho Devign, phủ đủ 14 nhóm điểm yếu.
-  \item Kiểm định ngữ nghĩa do trợ lý AI thực hiện, chưa có chuyên gia duyệt. Trên Devign mới đọc diff 1.536 trong 7.088 ứng viên.
-\end{itemize}
-% Nguồn: Chương 4, mục làm sạch kho cặp. TODO: thêm hình images/cbdf_lamsach.pdf
-\end{frame}
-
-\begin{frame}{Cổng tương đồng}
-\begin{itemize}
-  \item Truy xuất 10 cặp gần nhất, xếp lại bằng $\tfrac12$ cosine $+\ \tfrac12$ Jaccard.
-  \item Cổng mở khi cosine của cặp tốt nhất $\geq \gamma = 0{,}25$, đặt trước khi chạy pilot.
-  \item Trên split test, cổng mở cho \textbf{34,4\%} hàm Devign và \textbf{23,7\%} hàm ReVeal.
-\end{itemize}
-\vfill
-\takeaway{Cổng không làm mất ví dụ của hàm đích, chỉ chọn giữa hai loại ví dụ.}
-% Nguồn: Chương 4, mục cổng tương đồng; Chương 5, mục kiểm chứng CB-df-gated
-\end{frame}
+\input{slides/13_y_tuong}               % Từ chẩn đoán đến ý tưởng PAVE
+\input{slides/14_kien_truc}             % Sơ đồ tổng thể
+\input{slides/15_demo_first}            % Dời ví dụ lên trước hàm đích
+\input{slides/16_kho_sach}              % Phễu ba giai đoạn của kho cặp sạch
+\input{slides/17_luong}                 % Ví dụ thật: bitmap_free qua GRACE, P0-df, PAVE
 
 % ==================== ĐÁNH GIÁ ====================
 \section{Đánh giá}
 \partmap{4}
-
-\begin{frame}{Thiết lập đánh giá}
-\begin{itemize}
-  \item Qwen3-Coder-30B-A3B-Instruct (Q4\_K\_M), Devign 2.732 hàm, ReVeal 2.274 hàm.
-  \item Ba vòng: Pilot 500 hàm, Full Validation khóa ngưỡng, Full Test chạy đúng một lần.
-  \item Khoảng tin cậy 95\%: bootstrap ghép cặp theo nhóm, 5.000 lượt. Biên $\delta=0{,}02$ cho AUROC.
-\end{itemize}
-% Nguồn: Chương 5, đầu chương
-\end{frame}
-
-\begin{frame}{P0-df so với GRACE trên split test}
-\begin{center}
-\small
-\begin{tabular}{lcc}
-\toprule
-$\Delta$AUROC (P0-df $-$ B2) & Devign & ReVeal \\
-\midrule
-Giá trị & $+0{,}0409$ & $+0{,}0689$ \\
-CI 95\% & [$+0{,}0079$; $+0{,}0778$] & [$+0{,}0269$; $+0{,}1119$] \\
-\bottomrule
-\end{tabular}
-\end{center}
-\vfill
-\takeaway{Chỉ đổi vị trí ví dụ và bỏ đồ thị đã tăng AUROC có ý nghĩa trên cả hai bộ.}
-% Nguồn: Chương 5, mục kiểm chứng P0-df
-\end{frame}
-
-\begin{frame}{PAVE so với P0-df trên split test}
-\begin{center}
-\small
-\begin{tabular}{lcc}
-\toprule
-PAVE $-$ P0-df & Devign & ReVeal \\
-\midrule
-$\Delta$AUROC & $-0{,}0011$ & $+0{,}0260$ \\
-CI 95\% & [$-0{,}0173$; $+0{,}0146$] & [$+0{,}0052$; $+0{,}0482$] \\
-$\Delta$AP & $+0{,}0156$ & $+0{,}0396$ \\
-CI 95\% & [$-0{,}0048$; $+0{,}0338$] & [$+0{,}0123$; $+0{,}0675$] \\
-\bottomrule
-\end{tabular}
-\end{center}
-\vfill
-\takeaway{Devign: PAVE giữ AUROC của P0-df, không vượt. ReVeal: PAVE hơn P0-df có ý nghĩa.}
-% Nguồn: Chương 5, mục kiểm chứng CB-df-gated. Lưu ý F1 trên Devign thấp hơn: $-0{,}0364$ [$-0{,}0536$; $-0{,}0197$]
-\end{frame}
-
-\begin{frame}{Nhóm cổng mở và nhóm fallback}
-\begin{itemize}
-  \item Nhóm fallback: điểm của PAVE trùng hoàn toàn với P0-df, nên mọi chênh lệch đến từ nhóm cổng mở.
-  \item ReVeal, 538 hàm cổng mở (56 có lỗ hổng): $\Delta$AUROC $+0{,}1313$ [$+0{,}0312$; $+0{,}2436$].
-  \item Devign, 941 hàm cổng mở: $\Delta$AUROC $-0{,}0009$ [$-0{,}0489$; $+0{,}0478$], không khác biệt.
-\end{itemize}
-\vfill
-\takeaway{Lợi ích trên ReVeal đến từ một nhóm nhỏ, khoảng tin cậy rộng.}
-% Nguồn: Chương 5, mục phân tích nhóm cổng mở và nhóm fallback
-\end{frame}
+\input{slides/18_rq6_test}              % RQ6 trên tập test
+\input{slides/19_rq6_xa_train}          % RQ6 trên hàm xa tập train
 
 % ==================== KẾT LUẬN ====================
 \section{Kết luận}
 \partmap{5}
-
-\begin{frame}{Hạn chế}
-\begin{itemize}
-  \item Trên validation, k-NN thuần không dùng LLM (k = 20) đạt AUROC 0,7064 và 0,7596, cao hơn mọi cấu hình dùng LLM. Chưa chạy trên test.
-  \item Trong P0-df, LLM đi theo nhãn của ví dụ. Mức tuyệt đối còn thấp, dưới 0,67 AUROC trên split test.
-  \item Một LLM, hai bộ dữ liệu. Kết quả test của các arm GRACE từng được xem trước khi thiết kế phương pháp.
-\end{itemize}
-% Nguồn: Chương 5, mục hạn chế
-\end{frame}
-
-\begin{frame}{Kết luận}
-\begin{itemize}
-  \item Vị trí, chất lượng và hình thức của ví dụ quyết định LLM có tận dụng được ví dụ hay không.
-  \item Đổi vị trí ví dụ (P0-df) tăng AUROC so với GRACE trên cả hai bộ dữ liệu.
-  \item Cặp lỗi--vá sạch qua cổng tương đồng (PAVE) tăng thêm trên ReVeal, và giữ nguyên trên Devign.
-\end{itemize}
-\vfill
-\begin{center}{\LARGE\bfseries\color{uetblue} Em xin cảm ơn thầy cô và các bạn đã lắng nghe}\end{center}
-\end{frame}
+\input{slides/20_dong_gop}              % Đóng góp và kết luận
+\input{slides/21_han_che_huong}         % Hạn chế và hướng phát triển
+\input{slides/22_cam_on}                % Cảm ơn
 
 \end{document}

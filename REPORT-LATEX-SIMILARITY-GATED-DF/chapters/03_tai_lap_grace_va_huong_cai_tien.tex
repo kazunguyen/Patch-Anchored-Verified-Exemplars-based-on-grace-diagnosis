@@ -65,13 +65,13 @@
 
 \subsection{Dữ liệu và split train đã làm sạch}
 
-Do tài nguyên có hạn, em chỉ tái lập GRACE trên hai bộ dữ liệu Devign \cite{Zhou2019Devign} và ReVeal \cite{Chakraborty2022ReVeal}, với phiên bản cố định \cite{DetectVulDevignHF,ClaudiosReVealHF}. Cả hai bộ dữ liệu đều đã được chia sẵn thành ba split train, validation và test, theo tỷ lệ gần 8:1:1. Số hàm và tỷ lệ hàm có lỗ hổng của từng split được nêu ở Bảng~\ref{tab:thongke}: Devign gần cân bằng giữa hai lớp, còn ReVeal lệch lớp mạnh. Split validation và split test được giữ nguyên.
+Do tài nguyên có hạn, dự án chỉ tái lập GRACE trên hai bộ dữ liệu Devign \cite{Zhou2019Devign} và ReVeal \cite{Chakraborty2022ReVeal}, với phiên bản cố định \cite{DetectVulDevignHF,ClaudiosReVealHF}. Cả hai bộ dữ liệu đều đã được chia sẵn thành ba split train, validation và test, theo tỷ lệ gần 8:1:1. Số hàm và tỷ lệ hàm có lỗ hổng của từng split được nêu ở Bảng~\ref{tab:thongke}\kq{evaluating/results/pen1/report_facts.json}: Devign gần cân bằng giữa hai lớp, còn ReVeal lệch lớp mạnh. Split validation và split test được giữ nguyên.
 
 {\footnotesize
 \singlespacing
 \setlength{\tabcolsep}{3.5pt}
 \begin{longtable}{@{}llrrrrrr@{}}
-\caption[Số hàm của hai bộ dữ liệu theo từng split, trước và sau khi làm sạch.]{Số hàm của hai bộ dữ liệu theo từng split, trước và sau khi làm sạch \cite{KQReportFacts}.}\label{tab:thongke}\\
+\caption[Số hàm của hai bộ dữ liệu theo từng split, trước và sau khi làm sạch.]{Số hàm của hai bộ dữ liệu theo từng split, trước và sau khi làm sạch.}\label{tab:thongke}\\
 \toprule
  &  & \multicolumn{2}{c}{Số hàm} & \multicolumn{2}{c}{Có lỗ hổng} & \multicolumn{2}{c}{Tỷ lệ có lỗ hổng} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
@@ -104,12 +104,12 @@ Quy trình làm sạch split train như sau. Mã của mỗi hàm được tách
 
 \subsection{Tái lập GRACE trên môi trường mới}
 
-Bài báo và mã nguồn công bố khác nhau ở một số phương thức, công thức và thư viện, và mã nguồn còn thiếu dữ liệu trung gian, cấu hình cùng bước tạo đồ thị để chạy được từ dữ liệu thô. Vì vậy, bản tái lập giữ đúng pipeline gốc, còn chi tiết của từng module được lấy theo bài báo, theo mã nguồn hoặc được dựng bổ sung để chạy được trong điều kiện mới (Bảng~\ref{tab:taplap}). Tuy nhiên, vì không thể tái lập GRACE một cách hoàn toàn chính xác, những kết quả em công bố chỉ được dùng để trả lời các câu hỏi ở Mục~\ref{sec:cauhoi_nc}, trong phạm vi nghiên cứu được trình bày ở Mục~\ref{sec:phamvi}.
+Việc tái lập GRACE được thực hiện cùng với sinh viên Nguyễn Hữu Hiếu, mã số sinh viên 23021549, trên repo Github GRACE-summary\footnote{\url{https://github.com/kazunguyen/GRACE-summary} (11:12 19/12/2026), nhánh \texttt{main}.}. Bài báo và mã nguồn công bố khác nhau ở một số phương thức, công thức và thư viện, và mã nguồn còn thiếu dữ liệu trung gian, cấu hình cùng bước tạo đồ thị để chạy được từ dữ liệu thô. Vì vậy, bản tái lập giữ đúng pipeline gốc, còn chi tiết của từng module được lấy theo bài báo, theo mã nguồn hoặc được dựng bổ sung để chạy được trong điều kiện mới (Bảng~\ref{tab:taplap})\kqq{GRACE/shared/config.py}{GRACE/shared/prompt_builder.py}. Tuy nhiên, vì không thể tái lập GRACE một cách hoàn toàn chính xác, những kết quả trình bày trong dự án này chỉ được dùng để trả lời các câu hỏi ở Mục~\ref{sec:cauhoi_nc}, trong phạm vi nghiên cứu được trình bày ở Mục~\ref{sec:phamvi}.
 
 {\footnotesize
 \singlespacing
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
-\caption[Từng module của GRACE được tái lập theo bài báo, theo mã nguồn hay dựng bổ sung.]{Từng module của GRACE được tái lập theo bài báo, theo mã nguồn hay dựng bổ sung \cite{KQGraceConfig,KQPromptBuilder}.}\label{tab:taplap}\\
+\caption[Từng module của GRACE được tái lập theo bài báo, theo mã nguồn hay dựng bổ sung.]{Từng module của GRACE được tái lập theo bài báo, theo mã nguồn hay dựng bổ sung.}\label{tab:taplap}\\
 \toprule
 Module & Bài báo & Mã nguồn tác giả & Bản tái lập \\
 \midrule
@@ -122,34 +122,28 @@ Module & Bài báo & Mã nguồn tác giả & Bản tái lập \\
 \endfoot
 \bottomrule
 \endlastfoot
-Truy xuất ví dụ: bước ngữ nghĩa & Vector CodeT5, giảm chiều bằng t-SNE, chọn $K$ hàm gần nhất theo khoảng cách L2. & Whitening xuống 256 chiều, chuẩn hóa vector, chọn $K$ ứng viên theo tích vô hướng. & \textbf{Theo mã:} whitening 256 chiều rồi chuẩn hóa. Em nạp CodeT5 đúng bằng lớp \texttt{T5EncoderModel}, không dùng lớp \texttt{RobertaModel} như mã. \\
+Truy xuất ví dụ: bước ngữ nghĩa & Vector CodeT5, giảm chiều bằng t-SNE, chọn $K$ hàm gần nhất theo khoảng cách L2. & Whitening xuống 256 chiều, chuẩn hóa vector, chọn $K$ ứng viên theo tích vô hướng. & \textbf{Theo mã:} whitening 256 chiều rồi chuẩn hóa. CodeT5 được nạp đúng bằng lớp \texttt{T5EncoderModel}, không dùng lớp \texttt{RobertaModel} như mã. \\
 Truy xuất ví dụ: bước cú pháp và điểm kết hợp & Độ tương đồng SimSBT với Levenshtein; không nêu $K$ và $\omega$. & Chuỗi AST với \texttt{seqratio}; $K=5$, $\omega=0{,}7$. & \textbf{Theo mã} với $K=5$, $\omega=0{,}7$, giữ lại một ví dụ có điểm cao nhất. \textbf{Dựng bổ sung:} chuỗi AST lấy từ loại nút của CPG, so bằng \texttt{SequenceMatcher} của thư viện chuẩn; loại các hàm trùng chính xác với hàm đích khỏi ứng viên. \\
 Trích xuất CPG & Joern tạo CPG, đưa danh sách nút và cạnh vào prompt. & Không có bước tạo đồ thị; chỉ cung cấp một bản Joern đã biên dịch, không nêu phiên bản. & \textbf{Dựng bổ sung:} chạy Joern trên Linux cho từng hàm và đọc CPG từ bản chụp có SHA-256, vì đổi phiên bản Joern có thể làm đồ thị thay đổi. \\
 Dựng prompt và gọi LLM & Prompt có vai trò, nhiệm vụ, mã đích, đồ thị, ví dụ kèm nhãn; cắt khi vượt 8.192 token; LLM trả lời ``Vulnerable'' hoặc ``Non-vulnerable''. & Cắt theo số ký tự (4.000 cho mã và ví dụ, 2.000 cho nút và cạnh); câu dẫn ví dụ không có chỗ cho nhãn; chỉ nhận câu trả lời ``0'' hoặc ``1''. & \textbf{Theo bài báo:} khung prompt, ví dụ kèm nhãn thật, giới hạn 8.192 token đếm bằng tokenizer của mô hình. \textbf{Theo mã:} câu trả lời là một chữ số 1 hoặc 0. \textbf{Dựng bổ sung:} CPG cắt ở 40 nút và 80 cạnh, và điểm dự đoán lấy từ logit thay vì từ câu trả lời. \\
 \end{longtable}
 }
 
-Ngoài ra, như đã trình bày ở Mục~\ref{sec:phamvi}, mô hình ngôn ngữ lớn dùng trong bản tái lập này là Qwen3-Coder-30B-A3B-Instruct-Q4\_K\_M \cite{QwenCoder30BHF,GgmlQwenCoderGGUF} vì hai lý do: Thứ nhất, các phiên bản GPT-4 mà phương pháp gốc dùng đã bị OpenAI ngừng cung cấp qua API, như gpt-4-0314 từ ngày 26/03/2026 và gpt-4-0613 từ ngày 23/10/2026 \cite{OpenAIDeprecations}, nên không còn gọi lại được. Thứ hai, Qwen là mô hình mã nguồn mở nên cho phép đọc trực tiếp logit của token trả lời. Tại vị trí trả lời, Qwen cho hai logit $z_0$ và $z_1$ ứng với nhãn 0 và nhãn 1, và điểm dự đoán là $p = \sigma(z_1 - z_0)$ (Hình~\ref{fig:grace_arm_prompt}), một giá trị liên tục thay cho nhãn rời. Nhờ có điểm liên tục, em tính được các chỉ số xếp hạng như AUROC và AP, và đo được điểm thay đổi ra sao khi sửa prompt ở các thử nghiệm chẩn đoán phía dưới.
+Ngoài ra, như đã trình bày ở Mục~\ref{sec:phamvi}, mô hình ngôn ngữ lớn dùng trong bản tái lập này là Qwen3-Coder-30B-A3B-Instruct-Q4\_K\_M \cite{QwenCoder30BHF,GgmlQwenCoderGGUF} vì hai lý do: Thứ nhất, các phiên bản GPT-4 mà phương pháp gốc dùng đã bị OpenAI ngừng cung cấp qua API, như gpt-4-0314 từ ngày 26/03/2026 và gpt-4-0613 từ ngày 23/10/2026 \cite{OpenAIDeprecations}, nên không còn gọi lại được. Thứ hai, Qwen3-Coder là mô hình mã nguồn mở nên cho phép đọc trực tiếp logit của token trả lời. Tại vị trí trả lời, Qwen3-Coder cho hai logit $z_0$ và $z_1$ ứng với nhãn 0 và nhãn 1, và điểm dự đoán là $p = \sigma(z_1 - z_0)$ (Hình~\ref{fig:grace_arm_prompt}), một giá trị liên tục thay cho nhãn rời. Nhờ có điểm liên tục, dự án tính được các chỉ số xếp hạng như AUROC và AP, và đo được điểm thay đổi ra sao khi sửa prompt ở các thử nghiệm chẩn đoán phía dưới.
 
 \subsection{Thử nghiệm cặp ví dụ đối lập}\label{sec:cai_tien_contrastive}
 
-Cặp ví dụ đối lập (contrastive pair) là hai ví dụ minh họa gần như giống hệt nhau nhưng mang nhãn ngược nhau, được đưa vào prompt để LLM học trong ngữ cảnh. Trong phát hiện lỗ hổng, cặp đối lập thường gồm một hàm có lỗ hổng và phiên bản đã vá của chính hàm đó. Phần khác nhau về an ninh giữa hai hàm, tức chỗ bản vá sửa, được viết thành một đoạn mô tả ngắn gọi là key difference. Thông tin này vừa giúp mô tả rõ hơn điểm khác nhau giữa các hàm, vừa là cơ sở cho một cải tiến ở khâu chọn ví dụ minh họa: thay vì chỉ truy xuất một ví dụ duy nhất như GRACE, em đề xuất đưa vào prompt một cặp ví dụ đối lập kèm key difference. Một số nghiên cứu đã từng thực nghiệm theo hướng này, như Steenhoek và cộng sự đã thử đưa cặp phiên bản trước và sau khi sửa lỗi vào prompt \cite{Steenhoek2024ToErr}, nhưng điểm khác biệt ở đây là phần key difference đi kèm và việc đặt cặp vào khung prompt của GRACE. Em chọn hướng này vì hai lý do sau.
+Cặp ví dụ đối lập (contrastive pair) là hai ví dụ minh họa gần như giống hệt nhau nhưng mang nhãn ngược nhau, được đưa vào prompt để LLM học trong ngữ cảnh. Trong phát hiện lỗ hổng, cặp ví dụ đối lập thường gồm một hàm có lỗ hổng và phiên bản đã vá của chính hàm đó. Phần khác nhau về an ninh giữa hai hàm, tức chỗ bản vá sửa, được viết thành một đoạn mô tả ngắn gọi là key difference. Thông tin này vừa giúp mô tả rõ hơn điểm khác nhau giữa các hàm, vừa là cơ sở cho một cải tiến ở khâu chọn ví dụ minh họa: thay vì chỉ truy xuất một ví dụ duy nhất như GRACE, dự án đề xuất đưa vào prompt một cặp ví dụ đối lập kèm key difference. Một số nghiên cứu đã từng thực nghiệm theo hướng này, như Steenhoek và cộng sự đã thử đưa cặp phiên bản trước và sau khi sửa lỗi vào prompt \cite{Steenhoek2024ToErr}, nhưng điểm khác biệt ở đây là phần key difference đi kèm và việc đặt cặp vào khung prompt của GRACE. Hướng này được chọn vì hai lý do sau.
 
-Thứ nhất, GRACE chỉ đưa một demo, nên nhãn của demo có thể nghiêng về một lớp tùy hàm được truy xuất, trong khi các nghiên cứu về In-context Learning cho thấy nhãn của ví dụ có thể làm đổi hành vi của mô hình \cite{Min2022Rethinking,Wei2023Larger}. Ngược lại, cặp đối lập luôn có đúng một ví dụ cho mỗi nhãn nên không nghiêng về lớp nào. 
+Thứ nhất, GRACE chỉ đưa một ví dụ, nên nhãn của ví dụ có thể nghiêng về một lớp tùy hàm được truy xuất, trong khi các nghiên cứu về In-context Learning cho thấy nhãn của ví dụ có thể làm đổi hành vi của mô hình \cite{Min2022Rethinking,Wei2023Larger}. Ngược lại, cặp ví dụ đối lập luôn có đúng một ví dụ cho mỗi nhãn nên không nghiêng về lớp nào. Thứ hai, hai hàm trong cặp chỉ khác nhau ở bản vá, nên chỗ khác biệt giữa chúng là thay đổi liên quan đến lỗ hổng chứ không phải khác biệt tình cờ giữa hai hàm giống nhau. Ngoài ra, arm B3 và các biến thể B3-nodiff, B3-swap, B3-flip (Bảng~\ref{tab:arm}) cho phép tách riêng từng thuộc tính của khối ví dụ, gồm key difference, thứ tự và nhãn, để xem thuộc tính nào làm điểm dự đoán thay đổi.
 
-Thứ hai, hai hàm trong cặp chỉ khác nhau ở bản vá, nên chỗ khác biệt giữa chúng là thay đổi liên quan đến lỗ hổng chứ không phải khác biệt tình cờ giữa hai hàm giống nhau. Ngoài ra, arm B3 và các biến thể B3-nodiff, B3-swap, B3-flip (Bảng~\ref{tab:arm}) cho phép tách riêng từng thuộc tính của khối ví dụ, gồm key difference, thứ tự và nhãn, để xem thuộc tính nào làm điểm dự đoán thay đổi.
+\subsubsection{Xây dựng bộ cặp ví dụ đối lập}
 
-\subsubsection{Xây dựng bộ cặp đối lập}
+Cặp ví dụ của B3 được tạo riêng cho từng bộ dữ liệu, chỉ từ split train đã làm sạch. Với mỗi hàm có lỗ hổng trong split train, dự án tìm một hàm không có lỗ hổng làm vế đối lập theo hai cách tùy bộ dữ liệu; Hình~\ref{fig:grace_b3_pool} minh họa quy trình cho Devign, còn cách dựng cho ReVeal được trình bày ngay bên dưới. Với Devign, phiên bản sau vá được dựng lại từ commit sửa lỗi bằng cách tải các bản vá của FFmpeg và QEMU, áp các đoạn thay đổi lên hàm có lỗ hổng, rồi chỉ giữ trường hợp phiên bản sau vá trùng chính xác, sau chuẩn hóa token, với một hàm không có lỗ hổng có sẵn trong split train đã làm sạch. Với ReVeal, metadata không có commit sửa lỗi nên không dựng lại được bản vá. Thay vào đó, với mỗi hàm có lỗ hổng, dự án truy xuất một hàm không có lỗ hổng tương đồng với nó trong split train, theo phương pháp tương tự như module truy xuất ví dụ của GRACE. Cặp của ReVeal vì vậy chỉ là hai hàm rất giống nhau với nhãn ngược nhau, chứ không phải bản vá đã xác minh.
 
-Cặp ví dụ của B3 được tạo riêng cho từng bộ dữ liệu, chỉ từ split train đã làm sạch. Với mỗi hàm có lỗ hổng trong split train, em tìm một hàm không có lỗ hổng làm vế đối lập theo hai cách tùy bộ dữ liệu; Hình~\ref{fig:grace_b3_pool} minh họa quy trình cho Devign, còn cách dựng cho ReVeal được trình bày ngay bên dưới.
+Key difference của mỗi cặp được dựng theo quy trình gồm các bước sau: tách hai hàm thành chuỗi token rồi so sánh để có danh sách các đoạn thay đổi giữa hai hàm. Mỗi đoạn thay đổi được xếp vào một loại sửa lỗi bằng các luật trên token bị xóa và token được thêm, ví dụ thêm kiểm tra biên khi một điều kiện so sánh có biến kích thước hay chỉ số được thêm vào, thêm kiểm tra con trỏ rỗng, giải phóng tài nguyên, khởi tạo bằng không, đổi kiểu số nguyên hay giới hạn một giá trị kích thước. Các thay đổi chỉ đổi tên biến hoặc thêm từ khóa kiểu không được tính là thay đổi thực chất. Loại có độ ưu tiên cao nhất theo thứ tự cố định được chọn làm thay đổi chính, và mỗi loại gắn với một mô tả điểm yếu tương ứng. Kết quả là key difference có dạng một đoạn văn bản theo mẫu cố định gồm bốn phần: các dòng mã trước khi sửa, các dòng mã sau khi sửa (mỗi bên trích tối đa ba dòng), câu nêu thay đổi chính cùng điểm yếu mà nó gợi ra, và các loại thay đổi phụ nếu có. Với Devign, đoạn văn bản có thêm tiêu đề của commit sửa lỗi, còn ReVeal không có commit nên không có phần này.
 
-Với Devign, em dựng lại phiên bản sau vá của hàm từ commit sửa lỗi bằng cách tải các bản vá của FFmpeg và QEMU, áp các đoạn thay đổi lên hàm có lỗ hổng, rồi chỉ giữ trường hợp phiên bản sau vá trùng chính xác, sau chuẩn hóa token, với một hàm không có lỗ hổng có sẵn trong split train đã làm sạch.
-
-Với ReVeal, metadata không có commit sửa lỗi nên không dựng lại được bản vá. Thay vào đó với mỗi hàm có lỗ hổng, em truy xuất một hàm không có lỗ hổng tương đồng với nó trong split train, theo phương pháp tương tự như module truy xuất ví dụ của GRACE. Cặp của ReVeal vì vậy chỉ là hai hàm rất giống nhau với nhãn ngược nhau, chứ không phải bản vá đã xác minh.
-
-Key difference của mỗi cặp được dựng theo quy trình gồm các bước sau: tách hai hàm thành chuỗi token rồi so sánh để có danh sách các đoạn thay đổi giữa hai hàm. Mỗi đoạn thay đổi được xếp vào một loại sửa lỗi bằng các luật trên token bị xóa và token được thêm, ví dụ thêm kiểm tra biên khi một điều kiện so sánh có biến kích thước hay chỉ số được thêm vào, thêm kiểm tra con trỏ rỗng, giải phóng tài nguyên, khởi tạo bằng không, đổi kiểu số nguyên hay giới hạn một giá trị kích thước. Các thay đổi chỉ đổi tên biến hoặc thêm từ khóa kiểu không được tính là thay đổi thực chất. Loại có độ ưu tiên cao nhất theo thứ tự cố định được chọn làm thay đổi chính, và mỗi loại gắn với một mô tả yếu điểm tương ứng. Kết quả là key difference có dạng một đoạn văn bản theo mẫu cố định gồm bốn phần: các dòng mã trước khi sửa, các dòng mã sau khi sửa (mỗi bên trích tối đa ba dòng), câu nêu thay đổi chính cùng yếu điểm mà nó gợi ra, và các loại thay đổi phụ nếu có. Với Devign, đoạn văn bản có thêm tiêu đề của commit sửa lỗi, còn ReVeal không có commit nên không có phần này.
-
-Sau khi dựng xong, các cặp ứng viên được duyệt qua hai lượt độc lập theo hai nhóm tiêu chí khác nhau, và chỉ cặp được cả hai lượt chấp thuận mới vào pool. Lượt duyệt thứ nhất kiểm tra hai hàm có đúng là cùng một hàm và chỉ khác nhau tối thiểu hay không (cùng tên hàm, độ giống token từ 0,85 trở lên, không quá sáu thay đổi \cite{KQB3Review}) và key difference có chỉ trích dẫn đúng các dòng mã đã thay đổi hay không. Lượt duyệt thứ hai kiểm tra thay đổi có thuộc một loại sửa lỗi an ninh nhận ra được hay không và không có điều kiện bảo vệ nào bị xóa đi. Loại thay đổi mơ hồ như đổi đối số hay thêm lời gọi hàm chỉ được chấp nhận khi tiêu đề commit nêu tên một yếu điểm. Cuối cùng, nếu nhiều hàm có lỗ hổng cùng được ghép với một hàm không có lỗ hổng duy nhất, em chỉ giữ cặp được chấp thuận đầu tiên và loại các cặp còn lại, để bộ không chứa nhiều cặp có chung mã không có lỗ hổng. Để đảm bảo tính khách quan, cả hai lượt duyệt đều do một trợ lý AI thực hiện theo các tiêu chí trên, không có người duyệt thủ công (Bảng~\ref{tab:contrastive_pool}).
+Sau khi dựng xong, các cặp ứng viên được duyệt qua hai lượt độc lập theo hai nhóm tiêu chí khác nhau, và chỉ cặp được cả hai lượt chấp thuận mới được đưa vào bộ cặp ví dụ đối lập. Lượt duyệt thứ nhất kiểm tra hai hàm có đúng là cùng một hàm và chỉ khác nhau tối thiểu hay không (cùng tên hàm, độ giống token từ 0,85 trở lên, không quá sáu thay đổi\kq{GRACE/B3v2/review_sim.py}) và key difference có chỉ trích dẫn đúng các dòng mã đã thay đổi hay không. Lượt duyệt thứ hai kiểm tra thay đổi có thuộc một loại sửa lỗi an ninh nhận ra được hay không và không có điều kiện bảo vệ nào bị xóa đi. Loại thay đổi mơ hồ như đổi đối số hay thêm lời gọi hàm chỉ được chấp nhận khi tiêu đề commit nêu tên một điểm yếu. Cuối cùng, nếu nhiều hàm có lỗ hổng cùng được ghép với một hàm không có lỗ hổng duy nhất, chỉ cặp được chấp thuận đầu tiên được giữ lại, để bộ cặp ví dụ đối lập không chứa nhiều cặp có chung mã không có lỗ hổng. Để đảm bảo tính khách quan, cả hai lượt duyệt đều do một trợ lý AI thực hiện theo các tiêu chí trên, không có người duyệt thủ công (Bảng~\ref{tab:contrastive_pool})\kq{evaluating/results/pen1/report_facts.json}.
 
 \begin{figure}[H]
 \centering
@@ -163,7 +157,7 @@ Sau khi dựng xong, các cặp ứng viên được duyệt qua hai lượt đ�
 {\small
 \singlespacing
 \begin{longtable}{@{}lrr@{}}
-\caption[Kết quả dựng và duyệt bộ cặp ví dụ đối lập.]{Kết quả dựng và duyệt bộ cặp ví dụ đối lập \cite{KQReportFacts}.}\label{tab:contrastive_pool}\\
+\caption[Kết quả dựng và duyệt bộ cặp ví dụ đối lập.]{Kết quả dựng và duyệt bộ cặp ví dụ đối lập.}\label{tab:contrastive_pool}\\
 \toprule
  & Devign & ReVeal \\
 \midrule
@@ -183,7 +177,7 @@ Cặp được lượt duyệt thứ nhất chấp thuận & 188 & 859 \\
 Cặp được lượt duyệt thứ hai chấp thuận & 106 & 401 \\
 Cặp được cả hai chấp thuận & 91 & 241 \\
 Cặp còn lại sau khi loại cặp dùng lại hàm không có lỗ hổng & 91 (41,6\%) & 237 (15,6\%) \\
-Cặp trong pool sau khi lọc độ dài prompt & 84 & 201 \\
+Cặp còn lại sau khi lọc độ dài prompt & 84 & 201 \\
 \midrule
 Số cặp được dùng ở validation & 81 & 152 \\
 Số cặp được dùng ở test & 79 & 145 \\
@@ -197,9 +191,9 @@ Số cặp được dùng ở test & 79 & 145 \\
 \label{fig:grace_b3_demo}
 \end{figure}
 
-\subsubsection{Cơ chế truy xuất cặp đối lập cho mỗi mã nguồn đích}
+\subsubsection{Cơ chế truy xuất cặp ví dụ đối lập cho mỗi hàm đích}
 
-Với mỗi hàm đích $x$ trong split test hoặc split validation, một cặp ví dụ đối lập được chọn theo thuật toán sau: Với mỗi cặp tương đồng trong bộ chính thức, gồm hàm có lỗ hổng $v$ và hàm không có lỗ hổng $n$ (Hình~\ref{fig:grace_b3_demo}), em tính điểm của cặp bằng trung bình độ tương đồng Jaccard giữa tập token của $x$ với tập token của từng hàm trong cặp, theo công thức: $(J(T_x,T_v)+J(T_x,T_n))/2$, rồi chọn cặp có điểm cao nhất mà prompt vẫn vừa giới hạn token mà không phải cắt ví dụ hay key difference. 
+Với mỗi hàm đích $x$ trong split test hoặc split validation, một cặp ví dụ đối lập được chọn theo thuật toán sau: Với mỗi cặp trong bộ cặp ví dụ đối lập, gồm hàm có lỗ hổng $v$ và hàm không có lỗ hổng $n$ (Hình~\ref{fig:grace_b3_demo}), điểm của cặp được tính bằng trung bình độ tương đồng Jaccard giữa tập token của $x$ với tập token của từng hàm trong cặp, theo công thức $(J(T_x,T_v)+J(T_x,T_n))/2$, và cặp có điểm cao nhất mà prompt vẫn vừa giới hạn token mà không phải cắt ví dụ hay key difference sẽ được chọn. Cách chọn này chỉ dùng độ tương đồng token, đơn giản hơn module truy xuất hai bước của GRACE, vì bộ cặp ví dụ đối lập chỉ gồm vài trăm cặp.
 
 % Cách chọn này khác với cách truy xuất một demo của GRACE ở ba điểm. Thứ nhất, GRACE tìm ví dụ trong toàn bộ split train đã làm sạch, còn B3 chỉ chọn trong pool cặp đã dựng và duyệt sẵn, nhỏ hơn rất nhiều (84 và 201 cặp). Thứ hai, GRACE chọn theo hai bước, gồm lấy các hàm gần nhất theo vector CodeT5 đã whitening rồi xếp lại bằng điểm kết hợp giữa độ giống token và độ giống AST, còn B3 chỉ dùng độ giống Jaccard trên tập token, không dùng vector nhúng hay AST. Thứ ba, GRACE chỉ giữ một ví dụ nên nhãn của demo phụ thuộc vào hàm tìm được, còn B3 chấm điểm cả hai hàm của cặp, nên cặp được chọn gần hàm đích ở cả vế có lỗ hổng lẫn vế không có. Cách truy xuất của GRACE vẫn được dùng ở một bước khác của B3, là tìm hàm không có lỗ hổng đối lập cho từng hàm có lỗ hổng của ReVeal khi dựng pool (ở trên), chứ không phải để chọn cặp cho hàm đích. Em chọn cách đơn giản hơn ở bước chọn cặp vì pool chỉ có vài trăm cặp, và chưa đo xem cách này có cho demo kém giống hàm đích hơn cách của GRACE hay không.
 
@@ -207,7 +201,7 @@ Với mỗi hàm đích $x$ trong split test hoặc split validation, một cặ
 
 \subsection{Các thí nghiệm chẩn đoán}\label{sec:chandoan}
 
-Bài báo gốc chỉ hỏi từng thành phần của GRACE (đồ thị, ví dụ truy xuất) có đóng góp vào kết quả phân loại cuối cùng hay không. Các thí nghiệm chẩn đoán mở rộng câu hỏi đó theo hai hướng: thành phần ấy tác động đến điểm dự đoán của LLM qua kênh nào và mạnh đến đâu, và mức thay đổi của điểm có chứa thông tin giúp phân biệt hàm có lỗ hổng hay không. Để trả lời câu hỏi này, từng thí nghiệm chẩn đoán được tiến hành với một cấu hình prompt (arm) khác nhau. Mọi arm dùng cùng mô hình LLM, cùng khung prompt và cùng các hàm kiểm thử, chỉ khác ở các dữ liệu được đưa vào prompt (Hình~\ref{fig:grace_arm_prompt}). 
+Bài báo gốc chỉ hỏi từng thành phần của GRACE (đồ thị, ví dụ truy xuất) có đóng góp vào kết quả phân loại cuối cùng hay không. Các thí nghiệm chẩn đoán mở rộng câu hỏi đó theo hai hướng: thành phần ấy tác động đến điểm dự đoán của LLM qua kênh nào và mạnh đến đâu, và mức thay đổi của điểm có chứa thông tin giúp phân biệt hàm có lỗ hổng hay không. Để trả lời câu hỏi này, từng thí nghiệm chẩn đoán được tiến hành với một cấu hình prompt (arm) khác nhau. Mọi arm dùng cùng mô hình LLM, cùng khung prompt và cùng các hàm đích, chỉ khác ở các dữ liệu được đưa vào prompt (Hình~\ref{fig:grace_arm_prompt}). 
 
 \begin{figure}[H]
 \centering
@@ -216,14 +210,14 @@ Bài báo gốc chỉ hỏi từng thành phần của GRACE (đồ thị, ví d
 \label{fig:grace_arm_prompt}
 \end{figure}
 
-Bảng~\ref{tab:arm} liệt kê từng arm theo bốn nhóm: B0 (chỉ giữ mã nguồn hàm đích), B1 (giữ mã nguồn và CPG của hàm đích), B2 (giữ mã nguồn, CPG và demo truy xuất kèm nhãn thật), và B3 (ví dụ minh họa là một cặp đối lập). Mỗi nhóm arm có các biến thể để kiểm tra các giả thuyết về cơ chế hoạt động của GRACE, riêng nhóm B3 dùng để thử nghiệm cải tiến cặp ví dụ đối lập mà em đề xuất ở Mục~\ref{sec:cai_tien_contrastive}.
+Bảng~\ref{tab:arm}\kq{GRACE/shared/prompt_builder.py} liệt kê từng arm theo bốn nhóm: B0 (chỉ giữ mã nguồn hàm đích), B1 (giữ mã nguồn và CPG của hàm đích), B2 (giữ mã nguồn, CPG và ví dụ truy xuất kèm nhãn thật), và B3 (ví dụ minh họa là một cặp ví dụ đối lập). Mỗi nhóm arm có các biến thể để kiểm tra các giả thuyết về cơ chế hoạt động của GRACE, riêng nhóm B3 dùng để thử nghiệm cải tiến cặp ví dụ đối lập mà dự án đề xuất ở Mục~\ref{sec:cai_tien_contrastive}.
 
 
 
 {\small
 \singlespacing
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{11.6cm}@{}}
-\caption[Các arm và điểm khác nhau của chúng.]{Các arm và điểm khác nhau của chúng \cite{KQPromptBuilder}.}\label{tab:arm}\\
+\caption[Các arm và điểm khác nhau của chúng.]{Các arm và điểm khác nhau của chúng.}\label{tab:arm}\\
 \toprule
 Arm & Nội dung prompt \\
 \midrule
@@ -236,35 +230,35 @@ Arm & Nội dung prompt \\
 \endfoot
 \bottomrule
 \endlastfoot
-B0 & Chỉ có mã nguồn hàm đích; khối CPG và khối demo để trống, khung prompt giữ như B2. \\
+B0 & Chỉ có mã nguồn hàm đích; khối CPG và khối ví dụ để trống, khung prompt giữ như B2. \\
 \midrule
-B1 & Mã nguồn đích và CPG của chính hàm đó (tối đa 40 nút, 80 cạnh); khối demo để trống. \\
+B1 & Mã nguồn hàm đích và CPG của chính hàm đó (tối đa 40 nút, 80 cạnh); khối ví dụ để trống. \\
 B1-full & Như B1, nhưng thay CPG đã cắt bằng đồ thị đầy đủ. \\
 B1-shuf & Như B1, nhưng thay CPG đích bằng CPG của một hàm trong split train đã làm sạch, ghép gần theo số nút. Chạy ba seed 42, 43, 44. \\
 \midrule
-B2 & Mã nguồn đích, CPG và demo truy xuất gồm mã nguồn cùng nhãn thật. \\
-B2-flip & Như B2, nhưng đảo nhãn thật của demo, giữ nguyên mã demo. \\
-B2-rep & Giữ nguyên prompt B2 từng ký tự, gọi Qwen lại một lượt mới, không dùng lại kết quả đã lưu. \\
-B2-rand & Như B2, nhưng thay demo truy xuất bằng demo của một mẫu ngẫu nhiên trong split train, kèm nhãn thật. Chạy ba seed 42, 43, 44. \\
-B2-nolabel & Như B2, nhưng bỏ nhãn khỏi khối demo, giữ mã demo. \\
-B2-labelonly & Như B2, nhưng khối demo chỉ giữ nhãn, bỏ mã nguồn của demo. \\
-B2-nocpg & Như B2, nhưng bỏ danh sách nút và cạnh CPG của hàm đích, giữ nguyên demo. \\
+B2 & Mã nguồn hàm đích, CPG và ví dụ truy xuất gồm mã nguồn cùng nhãn thật. \\
+B2-flip & Như B2, nhưng đảo nhãn thật của ví dụ, giữ nguyên mã ví dụ. \\
+B2-rep & Giữ nguyên prompt B2 từng ký tự, gọi Qwen3-Coder lại một lượt mới, không dùng lại kết quả đã lưu. \\
+B2-rand & Như B2, nhưng thay ví dụ truy xuất bằng ví dụ của một mẫu ngẫu nhiên trong split train, kèm nhãn thật. Chạy ba seed 42, 43, 44. \\
+B2-nolabel & Như B2, nhưng bỏ nhãn khỏi khối ví dụ, giữ mã ví dụ. \\
+B2-labelonly & Như B2, nhưng khối ví dụ chỉ giữ nhãn, bỏ mã nguồn của ví dụ. \\
+B2-nocpg & Như B2, nhưng bỏ danh sách nút và cạnh CPG của hàm đích, giữ nguyên ví dụ. \\
 \midrule
-B3 & Như B2, nhưng khối demo là một cặp contrastive: demo có lỗ hổng trước, demo không có lỗ hổng sau, kèm phần key difference. \\
+B3 & Như B2, nhưng khối ví dụ là một cặp ví dụ đối lập: ví dụ có lỗ hổng trước, ví dụ không có lỗ hổng sau, kèm phần key difference. \\
 B3-nodiff & Như B3, nhưng bỏ key difference. \\
-B3-swap & Như B3, nhưng đảo thứ tự hai demo. \\
-B3-flip & Như B3, nhưng đảo nhãn hiển thị của cả hai demo và các từ chỉ nhãn trong key difference. Đây là đối chứng có chủ đích, không phải nhãn đúng. \\
+B3-swap & Như B3, nhưng đảo thứ tự hai ví dụ. \\
+B3-flip & Như B3, nhưng đảo nhãn hiển thị của cả hai ví dụ và các từ chỉ nhãn trong key difference. Đây là đối chứng có chủ đích, không phải nhãn đúng. \\
 \end{longtable}
 }
 
 \section{Kết quả tái lập GRACE}
-Dựa trên kết quả tổng hợp của các arm thí nghiệm \cite{KQBenchmarkGRACE}, với ngưỡng phân loại của từng arm lấy từ \cite{KQThresholdsGRACE}, Bảng~\ref{tab:ketqua_arm} nêu AP, AUROC và MCC trên split test của tất cả các arm, riêng B2-nocpg lấy từ bản ghi và ngưỡng khóa trên validation của chính arm này \cite{KQConstantNocpg}. Mỗi arm dùng ngưỡng riêng được chọn trên split validation để MCC lớn nhất, và AP, AUROC không phụ thuộc ngưỡng. Các arm có nhiều seed (B1-shuf và B2-rand) được ghi riêng từng seed 42, 43 và 44. Các arm của nhóm B3 được chạy lại trên bộ cặp đối lập mới. Ngưỡng của B3 và B3-nodiff được khóa trên validation, B3-swap và B3-flip dùng lại ngưỡng của B3, bản ghi dự đoán cùng ngưỡng khóa của các arm này lấy từ \cite{KQB3Evidence}, và AP, AUROC, MCC của chúng trong bảng lấy từ \cite{KQB3Deltas}, không lấy từ \cite{KQBenchmarkGRACE}.
+Dựa trên kết quả tổng hợp của các arm thí nghiệm\kq{GRACE/benchmarking/output/benchmark_results.json}, với ngưỡng phân loại của từng arm đã khóa trước\kq{GRACE/benchmarking/thresholds.json}, Bảng~\ref{tab:ketqua_arm} nêu AP, AUROC và MCC trên split test của tất cả các arm, riêng B2-nocpg lấy từ bản ghi và ngưỡng đã khóa trên split validation của chính arm này\kq{GRACE/benchmarking/output/constant_nocpg_deltas.json}. Mỗi arm dùng ngưỡng riêng được chọn trên split validation để MCC lớn nhất, và AP, AUROC không phụ thuộc ngưỡng. Các arm có nhiều seed (B1-shuf và B2-rand) được ghi riêng từng seed 42, 43 và 44. Các arm của nhóm B3 được chạy lại trên bộ cặp ví dụ đối lập mới. Ngưỡng của B3 và B3-nodiff được khóa trên split validation, B3-swap và B3-flip dùng lại ngưỡng của B3, còn bản ghi dự đoán, ngưỡng đã khóa và AP, AUROC, MCC của các arm này lấy từ bộ bằng chứng riêng của nhóm B3\kq{GRACE/B3v2/evidence/b3_deltas.json}, không lấy từ tệp tổng hợp chung.
 
 {\small
 \singlespacing
 \setlength{\tabcolsep}{5pt}
 \begin{longtable}{@{}llcccccc@{}}
-\caption[Kết quả tái lập các arm GRACE trên split test.]{Kết quả tái lập các arm GRACE trên split test \cite{KQBenchmarkGRACE,KQThresholdsGRACE}, riêng B2-nocpg từ \cite{KQConstantNocpg} và nhóm B3 từ \cite{KQB3Deltas}.}\label{tab:ketqua_arm}\\
+\caption[Kết quả tái lập các arm GRACE trên split test.]{Kết quả tái lập các arm GRACE trên split test.}\label{tab:ketqua_arm}\\
 \toprule
  & & \multicolumn{3}{c}{Devign} & \multicolumn{3}{c}{ReVeal} \\
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}
@@ -306,9 +300,7 @@ B3-flip &  & 0,4893 & 0,5312 & 0,0227 & 0,1330 & 0,6073 & 0,0463 \\
 
 \section{Kết quả theo từng câu hỏi nghiên cứu}\label{sec:ketqua_rq}
 
-Để trả lời các câu hỏi nghiên cứu, em tiến hành thí nghiệm bootstrap để tính hiệu số giữa các chỉ số của từng cặp arm cùng khoảng tin cậy của hiệu số đó, từ đó so sánh các arm với nhau. Bảng~\ref{tab:ketqua_arm} chỉ cho thấy điểm số của từng arm, mà một chênh lệch nhỏ giữa hai arm có thể chỉ do split test hữu hạn chứ không phải do khác biệt thực sự giữa hai cách dựng prompt, nên cần có khoảng tin cậy để biết chênh lệch đó có đáng tin hay không.
-
-Bootstrap là phương pháp ước lượng độ bất định của một chỉ số bằng cách lấy mẫu lại có hoàn lại từ chính tập dữ liệu đánh giá nhiều lần, tính lại chỉ số trên mỗi mẫu, rồi xem chỉ số dao động ra sao giữa các mẫu. Với hai arm $A$ và $B$ và một chỉ số $M$ (AP, AUROC hoặc MCC), em gọi hiệu số $\Delta_M(A,B) = M(A) - M(B)$, nên $\Delta$ dương nghĩa là $A$ cao hơn $B$, và MCC của mỗi arm được tính ở ngưỡng riêng của arm đó. Ở mỗi lượt bootstrap, em chọn lại các nhóm của split test rồi tính $\Delta_M$ trên mẫu đó, với cả hai arm dùng cùng một mẫu nên gọi là bootstrap ghép cặp. Nhóm là commit trên Devign (2.068 nhóm) và tệp trên ReVeal (646 nhóm), vì các hàm cùng commit hay cùng tệp không độc lập với nhau. Khoảng tin cậy 95\% (CI) của $\Delta_M$ là khoảng giữa phân vị 2,5\% và 97,5\% của 5.000 lượt, với seed 20261117 \cite{KQArmDeltas,KQComputeDeltas}. 
+Để trả lời các câu hỏi nghiên cứu, phương pháp bootstrap được dùng để tính hiệu số giữa các chỉ số của từng cặp arm cùng khoảng tin cậy của hiệu số đó, từ đó so sánh các arm với nhau. Bảng~\ref{tab:ketqua_arm} chỉ cho thấy điểm số của từng arm, mà một chênh lệch nhỏ giữa hai arm có thể chỉ do split test hữu hạn chứ không phải do khác biệt thực sự giữa hai cách dựng prompt, nên cần có khoảng tin cậy để biết chênh lệch đó có đáng tin hay không. Bootstrap là phương pháp ước lượng độ bất định của một chỉ số bằng cách lấy mẫu lại có hoàn lại từ chính tập dữ liệu đánh giá nhiều lần, tính lại chỉ số trên mỗi mẫu, rồi xem chỉ số dao động ra sao giữa các mẫu. Với hai arm $A$ và $B$ và một chỉ số $M$ (AP, AUROC hoặc MCC), hiệu số được ký hiệu là $\Delta_M(A,B) = M(A) - M(B)$, nên $\Delta$ dương nghĩa là $A$ cao hơn $B$, và MCC của mỗi arm được tính ở ngưỡng riêng của arm đó. Ở mỗi lượt bootstrap, các nhóm của split test được chọn lại có hoàn lại và $\Delta_M$ được tính trên mẫu đó, với cả hai arm dùng cùng một mẫu nên gọi là bootstrap ghép cặp. Nhóm là commit trên Devign (2.068 nhóm) và tệp trên ReVeal (646 nhóm), vì các hàm cùng commit hay cùng tệp không độc lập với nhau. Khoảng tin cậy 95\% (CI) của $\Delta_M$ là khoảng giữa phân vị 2,5\% và 97,5\% của 5.000 lượt, với seed 20261117\kqq{GRACE/benchmarking/compute_arm_deltas.py}{GRACE/benchmarking/output/arm_deltas.json}. 
 
 Tiêu chuẩn chung để đọc kết quả ở mọi mục nhỏ bên dưới là Bảng~\ref{tab:tieuchi}, áp dụng cho $\Delta$AUROC (khả năng xếp hạng) và $\Delta$MCC (phân loại tại ngưỡng đã chọn). Trong bảng, $A$ là arm có thêm thành phần cần kiểm tra so với $B$, nên $\Delta$ dương nghĩa là thành phần đó có lợi. Biên $\delta$ là mức lợi ích nhỏ nhất đáng kể, được đặt trước khi xem CI và không điều chỉnh sau đó: $\delta = 0{,}02$ với AUROC và $\delta = 0{,}03$ với MCC.
 
@@ -335,33 +327,25 @@ CI chứa 0 và còn chứa mức $\geq \delta$ & Chưa đủ bằng chứng, kh
 \end{longtable}
 }
 
-Biên 0,02 của AUROC là mức tăng nhỏ nhất mà em xem là đáng kể. Khi cận trên của CI nhỏ hơn biên này, ngay cả đầu lạc quan nhất của khoảng tin cậy cũng chưa tới mức đó, nên có thể kết luận $A$ không cải thiện đáng kể so với $B$, mạnh hơn là chỉ nói chưa đủ bằng chứng. Nếu CI nằm hoàn toàn trên 0 nhưng $\Delta < \delta$ mà cận trên vẫn không nhỏ hơn $\delta$, kết quả không thuộc dòng nào của Bảng~\ref{tab:tieuchi}, và em ghi là có khác biệt nhưng chưa tới biên $\delta$. $\Delta$AP và $\Delta$F1 được nêu trong các bảng để tham khảo, không dùng làm tiêu chí. Các mục nhỏ dưới đây đi thẳng vào kết quả bootstrap của từng câu hỏi nghiên cứu.
+Biên 0,02 của AUROC là mức tăng nhỏ nhất mà dự án xem là đáng kể. Khi cận trên của CI nhỏ hơn biên này, ngay cả đầu lạc quan nhất của khoảng tin cậy cũng chưa tới mức đó, nên có thể kết luận $A$ không cải thiện đáng kể so với $B$, mạnh hơn là chỉ nói chưa đủ bằng chứng. Nếu CI nằm hoàn toàn trên 0 nhưng $\Delta < \delta$ mà cận trên vẫn không nhỏ hơn $\delta$, kết quả không thuộc dòng nào của Bảng~\ref{tab:tieuchi}, và được ghi là có khác biệt nhưng chưa tới biên $\delta$. $\Delta$AP và $\Delta$F1 được nêu trong các bảng để tham khảo, không dùng làm tiêu chí. Các mục nhỏ dưới đây đi thẳng vào kết quả bootstrap của từng câu hỏi nghiên cứu.
 
 \subsection{Câu hỏi RQ1 về tái lập}
 
 Câu hỏi này có hai vế. Vế thứ nhất hỏi kết quả mà bài báo gốc công bố ở hai thí nghiệm, bỏ đồ thị và chiến lược chọn ví dụ minh họa, có được tái lập hay không. Ở cả hai thí nghiệm, bài báo đo bằng F1-score và cho thấy GRACE đầy đủ cao hơn mọi biến thể của nó. Các hiệu số $\Delta$F1 được tính từ Bảng 4 và Bảng 5 của bài báo và nêu ở cột ``Bài báo gốc'' của Bảng~\ref{tab:rq1}.
 
-Để trả lời vế thứ nhất, ta cần so sánh B2, tức GRACE đầy đủ, với các arm tương ứng với biến thể của bài báo: B2-nocpg, tức prompt bỏ danh sách nút và cạnh nhưng giữ ví dụ, B1, tức prompt không có ví dụ, và B2-rand, tức prompt có một ví dụ ngẫu nhiên, bằng $\Delta$AUROC. Bài báo dùng F1-score, nhưng F1-score phụ thuộc vào số hàm được dự đoán có lỗ hổng và có thể tăng chỉ vì mô hình đoán có lỗ hổng nhiều hơn (Mục~\ref{sec:vande}), nên bản tái lập dùng $\Delta$AUROC làm tiêu chí chính và $\Delta$MCC tại ngưỡng đã khóa làm tiêu chí phụ. Bảng~\ref{tab:rq1} cho thấy bài báo thu được $\Delta$F1 dương ở cả ba cặp trên cả hai bộ dữ liệu, còn trong kết quả tái lập không cặp nào có CI của $\Delta$AUROC hoặc $\Delta$MCC nằm hoàn toàn trên 0, tức không có bằng chứng lợi ích.
+Để trả lời vế thứ nhất, cần so sánh B2, tức GRACE đầy đủ, với các arm tương ứng với biến thể của bài báo: B2-nocpg, tức prompt bỏ danh sách nút và cạnh nhưng giữ ví dụ, B1, tức prompt không có ví dụ, và B2-rand, tức prompt có một ví dụ ngẫu nhiên, bằng $\Delta$AUROC. Bài báo dùng F1-score, nhưng F1-score phụ thuộc vào số hàm được dự đoán có lỗ hổng và có thể tăng chỉ vì mô hình đoán có lỗ hổng nhiều hơn (Mục~\ref{sec:vande}), nên bản tái lập dùng $\Delta$AUROC làm tiêu chí chính và $\Delta$MCC tại ngưỡng đã khóa làm tiêu chí phụ. Bảng~\ref{tab:rq1} cho thấy bài báo thu được $\Delta$F1 dương ở cả ba cặp trên cả hai bộ dữ liệu, còn trong kết quả tái lập không cặp nào có CI của $\Delta$AUROC hoặc $\Delta$MCC nằm hoàn toàn trên 0, tức không có bằng chứng lợi ích.
 
-Với tập dữ liệu Devign: $\Delta$AUROC của cả ba cặp có cận trên nhỏ hơn $+0{,}02$ ($+0{,}0114$, $+0{,}0122$ và $+0{,}0140$), nên có bằng chứng loại trừ lợi ích từ 0,02 trở lên. $\Delta$MCC của B2 $-$ B2-nocpg và B2 $-$ B1 có cận trên nhỏ hơn $+0{,}03$ ($+0{,}0282$ và $+0{,}0227$), nên loại trừ được lợi ích, còn B2 $-$ B2-rand có cận trên $+0{,}0673$ nên chưa đủ bằng chứng \cite{KQArmDeltas,KQConstantNocpg}.
+Với tập dữ liệu Devign: $\Delta$AUROC của cả ba cặp có cận trên nhỏ hơn $+0{,}02$ ($+0{,}0114$, $+0{,}0122$ và $+0{,}0140$), nên có bằng chứng loại trừ lợi ích từ 0,02 trở lên. $\Delta$MCC của B2 $-$ B2-nocpg và B2 $-$ B1 có cận trên nhỏ hơn $+0{,}03$ ($+0{,}0282$ và $+0{,}0227$), nên loại trừ được lợi ích, còn B2 $-$ B2-rand có cận trên $+0{,}0673$ nên chưa đủ bằng chứng. Với tập dữ liệu ReVeal: $\Delta$AUROC của B2 $-$ B1 và B2 $-$ B2-rand có cận trên nhỏ hơn $+0{,}02$ ($+0{,}0041$ và $+0{,}0064$), nên loại trừ được lợi ích, còn B2 $-$ B2-nocpg có cận trên $+0{,}0210$ nên chưa đủ bằng chứng. $\Delta$MCC của cả ba cặp có cận trên vượt $+0{,}03$ ($+0{,}0610$, $+0{,}0568$ và $+0{,}0675$), nên chưa đủ bằng chứng\kqq{GRACE/benchmarking/output/arm_deltas.json}{GRACE/benchmarking/output/constant_nocpg_deltas.json}. Do đó kết quả của hai thí nghiệm bỏ đồ thị và chiến lược chọn ví dụ không được tái lập: không có bằng chứng rằng đồ thị, ví dụ truy xuất so với không ví dụ hay ví dụ ngẫu nhiên giúp GRACE xếp hạng tốt hơn.
 
-Với tập dữ liệu ReVeal: $\Delta$AUROC của B2 $-$ B1 và B2 $-$ B2-rand có cận trên nhỏ hơn $+0{,}02$ ($+0{,}0041$ và $+0{,}0064$), nên loại trừ được lợi ích, còn B2 $-$ B2-nocpg có cận trên $+0{,}0210$ nên chưa đủ bằng chứng. $\Delta$MCC của cả ba cặp có cận trên vượt $+0{,}03$ ($+0{,}0610$, $+0{,}0568$ và $+0{,}0675$), nên chưa đủ bằng chứng \cite{KQArmDeltas,KQConstantNocpg}.
+Vế thứ hai hỏi GRACE tái lập có lợi thế so với prompt chỉ có mã nguồn hàm đích (B0) và so với bộ phân loại hằng hay không. Với B0, B2 được so sánh với B0 bằng $\Delta$AUROC. Bài báo không có phép so sánh này nên cột ``Bài báo gốc'' để trống. Kết quả ở Bảng~\ref{tab:rq1} cho thấy không có CI nào của $\Delta$AUROC hay $\Delta$MCC nằm hoàn toàn trên 0, tức không có bằng chứng lợi ích.
 
-Do đó kết quả của hai thí nghiệm bỏ đồ thị và chiến lược chọn ví dụ không được tái lập: không có bằng chứng rằng đồ thị, ví dụ truy xuất so với không ví dụ hay ví dụ ngẫu nhiên giúp GRACE xếp hạng tốt hơn.
-
-Vế thứ hai hỏi GRACE tái lập có lợi thế so với prompt chỉ có mã nguồn hàm đích (B0) và so với bộ phân loại hằng hay không. Với B0, ta so sánh B2 với B0 bằng $\Delta$AUROC. Bài báo không có phép so sánh này nên cột ``Bài báo gốc'' để trống. Kết quả ở Bảng~\ref{tab:rq1} cho thấy không có CI nào của $\Delta$AUROC hay $\Delta$MCC nằm hoàn toàn trên 0, tức không có bằng chứng lợi ích.
-
-Với tập dữ liệu Devign: $\Delta$AUROC có CI [$-0{,}0280$; $+0{,}0078$], cận trên nhỏ hơn $+0{,}02$, còn $\Delta$MCC có CI [$-0{,}0750$; $+0{,}0106$], cận trên nhỏ hơn $+0{,}03$ \cite{KQArmDeltas}.
-
-Với tập dữ liệu ReVeal: $\Delta$AUROC có CI [$-0{,}0357$; $+0{,}0183$], cận trên nhỏ hơn $+0{,}02$, còn $\Delta$MCC có CI [$-0{,}0630$; $+0{,}0153$], cận trên nhỏ hơn $+0{,}03$ \cite{KQArmDeltas}.
-
-Do đó có bằng chứng loại trừ lợi ích của GRACE so với prompt chỉ có mã nguồn ở cả AUROC và MCC trên cả hai bộ.
+Với tập dữ liệu Devign: $\Delta$AUROC có CI [$-0{,}0280$; $+0{,}0078$], cận trên nhỏ hơn $+0{,}02$, còn $\Delta$MCC có CI [$-0{,}0750$; $+0{,}0106$], cận trên nhỏ hơn $+0{,}03$. Với tập dữ liệu ReVeal: $\Delta$AUROC có CI [$-0{,}0357$; $+0{,}0183$], cận trên nhỏ hơn $+0{,}02$, còn $\Delta$MCC có CI [$-0{,}0630$; $+0{,}0153$], cận trên nhỏ hơn $+0{,}03$\kq{GRACE/benchmarking/output/arm_deltas.json}. Do đó có bằng chứng loại trừ lợi ích của GRACE so với prompt chỉ có mã nguồn ở cả AUROC và MCC trên cả hai bộ.
 
 {\footnotesize
 \singlespacing
 \setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}lc>{\centering\arraybackslash}p{3.05cm}>{\centering\arraybackslash}p{3.05cm}>{\centering\arraybackslash}p{3.05cm}@{}}
-\caption[Kết quả của bài báo gốc và kết quả tái lập trên split test, kèm CI 95\% bằng bootstrap.]{Kết quả của bài báo gốc \cite{Lu2024GRACE} và kết quả tái lập trên split test, kèm CI 95\% bằng bootstrap \cite{KQArmDeltas, KQConstantNocpg}.}\label{tab:rq1}\\
+\caption[Kết quả của bài báo gốc và kết quả tái lập trên split test, kèm CI 95\% bằng bootstrap.]{Kết quả của bài báo gốc \cite{Lu2024GRACE} và kết quả tái lập trên split test, kèm CI 95\% bằng bootstrap.}\label{tab:rq1}\\
 \toprule
  & & \multicolumn{1}{c}{\begin{tabular}{@{}c@{}}Bài báo\\gốc\end{tabular}} & \multicolumn{3}{c}{Tái lập} \\
 \cmidrule(lr){3-3}\cmidrule(lr){4-6}
@@ -390,19 +374,15 @@ GRACE $-$ prompt chỉ có mã nguồn (B2 $-$ B0) & Devign & & $-0{,}0297$\newl
 \end{longtable}
 }
 
-Với bộ phân loại hằng, ta cần so sánh B2 với bộ phân loại luôn dự đoán có lỗ hổng và bộ luôn dự đoán không có lỗ hổng, bằng $\Delta$AP, $\Delta$AUROC, $\Delta$MCC và $\Delta$F1, vì F1-score là chỉ số mà bài báo gốc dùng. Các bộ này không đọc mã nên AUROC luôn bằng 0,5 và MCC luôn bằng 0. Với kết quả sau khi thực hiện so sánh bootstrap được thể hiện ở Bảng~\ref{tab:rq1_hang}, so với cả hai bộ phân loại hằng, $\Delta$AUROC và $\Delta$MCC của B2 đều có CI nằm hoàn toàn trên 0 ở cả hai bộ dữ liệu.
+Với bộ phân loại hằng, cần so sánh B2 với bộ phân loại luôn dự đoán có lỗ hổng và bộ luôn dự đoán không có lỗ hổng, bằng $\Delta$AP, $\Delta$AUROC, $\Delta$MCC và $\Delta$F1, vì F1-score là chỉ số mà bài báo gốc dùng. Các bộ này không đọc mã nên AUROC luôn bằng 0,5 và MCC luôn bằng 0. Với kết quả sau khi thực hiện so sánh bootstrap được thể hiện ở Bảng~\ref{tab:rq1_hang}\kq{GRACE/benchmarking/compute_constant_nocpg.py}, so với cả hai bộ phân loại hằng, $\Delta$AUROC và $\Delta$MCC của B2 đều có CI nằm hoàn toàn trên 0 ở cả hai bộ dữ liệu.
 
-Với tập dữ liệu Devign: $\Delta$AUROC là $+0{,}0305$ ($\Delta \geq 0{,}02$) và $\Delta$MCC là $+0{,}0597$ ($\Delta \geq 0{,}03$). Về F1-score, B2 cao hơn bộ luôn dự đoán không có lỗ hổng, nhưng so với bộ luôn dự đoán có lỗ hổng thì $\Delta$F1 là $-0{,}0811$ [$-0{,}1047$; $-0{,}0576$], tức B2 thấp hơn \cite{KQConstantNocpg}.
-
-Với tập dữ liệu ReVeal: $\Delta$AUROC là $+0{,}0662$ ($\Delta \geq 0{,}02$) và $\Delta$MCC là $+0{,}0645$ ($\Delta \geq 0{,}03$). Về F1-score, B2 cao hơn bộ luôn dự đoán không có lỗ hổng, còn so với bộ luôn dự đoán có lỗ hổng thì CI của $\Delta$F1 chứa 0 \cite{KQConstantNocpg}.
-
-Do đó có bằng chứng lợi ích của GRACE tái lập so với bộ phân loại hằng về AUROC và MCC trên cả hai bộ, nhưng F1-score của B2 trên Devign thấp hơn F1-score của bộ luôn dự đoán có lỗ hổng.
+Với tập dữ liệu Devign: $\Delta$AUROC là $+0{,}0305$ ($\Delta \geq 0{,}02$) và $\Delta$MCC là $+0{,}0597$ ($\Delta \geq 0{,}03$). Về F1-score, B2 cao hơn bộ luôn dự đoán không có lỗ hổng, nhưng so với bộ luôn dự đoán có lỗ hổng thì $\Delta$F1 là $-0{,}0811$ [$-0{,}1047$; $-0{,}0576$], tức B2 thấp hơn. Với tập dữ liệu ReVeal: $\Delta$AUROC là $+0{,}0662$ ($\Delta \geq 0{,}02$) và $\Delta$MCC là $+0{,}0645$ ($\Delta \geq 0{,}03$). Về F1-score, B2 cao hơn bộ luôn dự đoán không có lỗ hổng, còn so với bộ luôn dự đoán có lỗ hổng thì CI của $\Delta$F1 chứa 0\kq{GRACE/benchmarking/output/constant_nocpg_deltas.json}. Do đó có bằng chứng lợi ích của GRACE tái lập so với bộ phân loại hằng về AUROC và MCC trên cả hai bộ, nhưng F1-score của B2 trên Devign thấp hơn F1-score của bộ luôn dự đoán có lỗ hổng.
 
 {\fontsize{8.5}{10.5}\selectfont
 \singlespacing
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{1.25cm}>{\centering\arraybackslash}p{2.65cm}>{\centering\arraybackslash}p{2.65cm}>{\centering\arraybackslash}p{2.65cm}>{\centering\arraybackslash}p{2.65cm}@{}}
-\caption[Hiệu số giữa B2 và các bộ phân loại hằng trên split test, kèm CI 95\% bằng bootstrap.]{Hiệu số giữa B2 và các bộ phân loại hằng trên split test, kèm CI 95\% bằng bootstrap \cite{KQConstantNocpg,KQConstantNocpgCode}.}\label{tab:rq1_hang}\\
+\caption[Hiệu số giữa B2 và các bộ phân loại hằng trên split test, kèm CI 95\% bằng bootstrap.]{Hiệu số giữa B2 và các bộ phân loại hằng trên split test, kèm CI 95\% bằng bootstrap.}\label{tab:rq1_hang}\\
 \toprule
 So sánh & Bộ dữ liệu & $\Delta$AP\newline[CI 95\%] & $\Delta$AUROC\newline[CI 95\%] & $\Delta$MCC\newline[CI 95\%] & $\Delta$F1\newline[CI 95\%] \\
 \midrule
@@ -423,27 +403,17 @@ B2 $-$ luôn dự đoán không có lỗ hổng & Devign & $+0{,}0262$\newline[$
 }
 
 \subsection{Câu hỏi RQ2 về cơ chế của ví dụ minh họa}
-Để trả lời câu hỏi này, trước hết ta cần so sánh dự đoán của B2-flip, tức B2 chỉ đảo nhãn hiển thị trong khối demo, với dự đoán của B2 tại ngưỡng của B2, và lấy dự đoán của B2-rep, tức gọi lại cùng prompt của B2, làm mức tham chiếu cho độ ngẫu nhiên của LLM. B2-rep không đổi dự đoán nào trong tổng 5.006 hàm của hai split test \cite{KQArmDeltas}, nên sự thay đổi ở B2-flip không do tính ngẫu nhiên của LLM.
+Để trả lời câu hỏi này, trước hết cần so sánh dự đoán của B2-flip, tức B2 chỉ đảo nhãn hiển thị trong khối ví dụ, với dự đoán của B2 tại ngưỡng của B2, và lấy dự đoán của B2-rep, tức gọi lại cùng prompt của B2, làm mức tham chiếu cho độ ngẫu nhiên của LLM. B2-rep không đổi dự đoán nào trong tổng 5.006 hàm của hai split test\kq{GRACE/benchmarking/output/arm_deltas.json}, nên sự thay đổi ở B2-flip không do tính ngẫu nhiên của LLM. Với tập dữ liệu Devign: B2-flip đổi dự đoán ở 554 hàm (20,28\% [$18{,}75\%$; $21{,}76\%$]). CI nằm hoàn toàn trên 0. Với tập dữ liệu ReVeal: B2-flip đổi dự đoán ở 243 hàm (10,69\% [$9{,}15\%$; $12{,}25\%$]). CI nằm hoàn toàn trên 0\kq{GRACE/benchmarking/output/arm_deltas.json}. Do đó dự đoán của LLM nhạy với nhãn của ví dụ trên cả hai bộ dữ liệu, và trên Devign tỷ lệ hàm đổi dự đoán cao gần gấp đôi ReVeal.
 
-Với tập dữ liệu Devign: B2-flip đổi dự đoán ở 554 hàm (20,28\% [$18{,}75\%$; $21{,}76\%$]). CI nằm hoàn toàn trên 0 \cite{KQArmDeltas}.
+Tiếp theo, để biết ảnh hưởng đến khả năng xếp hạng đến từ mã nguồn hay từ nhãn của ví dụ, cần so sánh ba cặp: B2 với B2-rand (ví dụ truy xuất so với ví dụ ngẫu nhiên), B2-nolabel với B1 (ví dụ có mã nguồn nhưng bỏ nhãn so với không có ví dụ), và B2-labelonly với B1 (ví dụ chỉ có nhãn so với không có ví dụ). Bảng~\ref{tab:rq2} trình bày kết quả so sánh bootstrap, trong đó $\Delta$AUROC của từng cặp được đọc theo Bảng~\ref{tab:tieuchi}.
 
-Với tập dữ liệu ReVeal: B2-flip đổi dự đoán ở 243 hàm (10,69\% [$9{,}15\%$; $12{,}25\%$]). CI nằm hoàn toàn trên 0 \cite{KQArmDeltas}.
-
-Do đó dự đoán của LLM nhạy với nhãn của ví dụ trên cả hai bộ dữ liệu, và trên Devign tỷ lệ hàm đổi dự đoán cao gần gấp đôi ReVeal.
-
-Tiếp theo, để biết ảnh hưởng đến khả năng xếp hạng đến từ mã nguồn hay từ nhãn của ví dụ, ta cần so sánh ba cặp: B2 với B2-rand (ví dụ truy xuất so với ví dụ ngẫu nhiên), B2-nolabel với B1 (ví dụ có mã nguồn nhưng bỏ nhãn so với không có ví dụ), và B2-labelonly với B1 (ví dụ chỉ có nhãn so với không có ví dụ). Bảng~\ref{tab:rq2} trình bày kết quả so sánh bootstrap, trong đó $\Delta$AUROC của từng cặp được đọc theo Bảng~\ref{tab:tieuchi}.
-
-Với tập dữ liệu Devign: B2 $-$ B2-rand có CI [$-0{,}0158$; $+0{,}0140$] và B2-nolabel $-$ B1 có CI [$-0{,}0183$; $+0{,}0052$], cận trên đều nhỏ hơn $+0{,}02$ nên có bằng chứng loại trừ lợi ích. B2-labelonly $-$ B1 là $+0{,}0128$ [$+0{,}0050$; $+0{,}0204$], CI nằm hoàn toàn trên 0 nhưng $\Delta < 0{,}02$ và cận trên vượt 0,02, nên chỉ có thể nói AUROC tăng mà chưa tới biên $\delta$. B2-labelonly $-$ B2 là $+0{,}0158$ [$-0{,}0024$; $+0{,}0345$], CI chứa 0 và còn chứa mức từ 0,02 trở lên nên chưa đủ bằng chứng \cite{KQArmDeltas}.
-
-Với tập dữ liệu ReVeal: B2 $-$ B2-rand có CI [$-0{,}0352$; $+0{,}0064$] và B2-nolabel $-$ B1 có CI [$-0{,}0288$; $+0{,}0049$], cận trên đều nhỏ hơn $+0{,}02$ nên có bằng chứng loại trừ lợi ích. B2-labelonly $-$ B1 là $+0{,}0165$ [$+0{,}0041$; $+0{,}0294$], CI nằm hoàn toàn trên 0 nhưng $\Delta < 0{,}02$ và cận trên vượt 0,02, nên chưa tới biên $\delta$. B2-labelonly $-$ B2 là $+0{,}0344$ [$+0{,}0103$; $+0{,}0588$], CI nằm hoàn toàn trên 0 và $\Delta \geq 0{,}02$ nên có bằng chứng lợi ích \cite{KQArmDeltas}.
-
-Do đó mã nguồn của ví dụ không giúp xếp hạng tốt hơn, còn nhãn có thể là phần mang tác động. Tuy nhiên, mức tăng của B2-labelonly so với B1 (không có ví dụ) chưa tới biên $\delta$, và trên ReVeal, B2-labelonly còn cho AUROC cao hơn B2.
+Với tập dữ liệu Devign: B2 $-$ B2-rand có CI [$-0{,}0158$; $+0{,}0140$] và B2-nolabel $-$ B1 có CI [$-0{,}0183$; $+0{,}0052$], cận trên đều nhỏ hơn $+0{,}02$ nên có bằng chứng loại trừ lợi ích. B2-labelonly $-$ B1 là $+0{,}0128$ [$+0{,}0050$; $+0{,}0204$], CI nằm hoàn toàn trên 0 nhưng $\Delta < 0{,}02$ và cận trên vượt 0,02, nên chỉ có thể nói AUROC tăng mà chưa tới biên $\delta$. B2-labelonly $-$ B2 là $+0{,}0158$ [$-0{,}0024$; $+0{,}0345$], CI chứa 0 và còn chứa mức từ 0,02 trở lên nên chưa đủ bằng chứng. Với tập dữ liệu ReVeal: B2 $-$ B2-rand có CI [$-0{,}0352$; $+0{,}0064$] và B2-nolabel $-$ B1 có CI [$-0{,}0288$; $+0{,}0049$], cận trên đều nhỏ hơn $+0{,}02$ nên có bằng chứng loại trừ lợi ích. B2-labelonly $-$ B1 là $+0{,}0165$ [$+0{,}0041$; $+0{,}0294$], CI nằm hoàn toàn trên 0 nhưng $\Delta < 0{,}02$ và cận trên vượt 0,02, nên chưa tới biên $\delta$. B2-labelonly $-$ B2 là $+0{,}0344$ [$+0{,}0103$; $+0{,}0588$], CI nằm hoàn toàn trên 0 và $\Delta \geq 0{,}02$ nên có bằng chứng lợi ích\kq{GRACE/benchmarking/output/arm_deltas.json}. Do đó mã nguồn của ví dụ không giúp xếp hạng tốt hơn, còn nhãn có thể là phần mang tác động. Tuy nhiên, mức tăng của B2-labelonly so với B1 (không có ví dụ) chưa tới biên $\delta$, và trên ReVeal, B2-labelonly còn cho AUROC cao hơn B2.
 
 {\footnotesize
 \singlespacing
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm}l>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}@{}}
-\caption[Hiệu số giữa các arm của nhóm B2 trên split test, kèm CI 95\% bằng bootstrap.]{Hiệu số giữa các arm của nhóm B2 trên split test, kèm CI 95\% bằng bootstrap \cite{KQArmDeltas}.}\label{tab:rq2}\\
+\caption[Hiệu số giữa các arm của nhóm B2 trên split test, kèm CI 95\% bằng bootstrap.]{Hiệu số giữa các arm của nhóm B2 trên split test, kèm CI 95\% bằng bootstrap.}\label{tab:rq2}\\
 \toprule
 So sánh & Bộ dữ liệu & $\Delta$AP\newline[CI 95\%] & $\Delta$AUROC\newline[CI 95\%] & $\Delta$MCC\newline[CI 95\%] \\
 \midrule
@@ -470,19 +440,15 @@ B2-labelonly $-$ B2 & ReVeal & $+0{,}0087$\newline[$-0{,}0051$; $+0{,}0231$] & $
 
 \subsection{Câu hỏi RQ3 về vai trò của đồ thị}
 
-Để trả lời câu hỏi này, ta cần so sánh ba cặp arm: B1 với B0 (có đồ thị so với không có đồ thị), B1 với B1-shuf (đồ thị của chính hàm đích so với đồ thị của một hàm khác, seed 42, hai seed còn lại cũng cho AUROC gần với nó, Bảng~\ref{tab:ketqua_arm}), và B1-full với B1 (đồ thị đầy đủ so với đồ thị đã cắt). Theo kết quả so sánh bootstrap ở Bảng~\ref{tab:rq3}, không cặp nào có CI của $\Delta$AUROC nằm hoàn toàn trên 0, tức không có bằng chứng lợi ích.
+Để trả lời câu hỏi này, cần so sánh ba cặp arm: B1 với B0 (có đồ thị so với không có đồ thị), B1 với B1-shuf (đồ thị của chính hàm đích so với đồ thị của một hàm khác, seed 42, hai seed còn lại cũng cho AUROC gần với nó, Bảng~\ref{tab:ketqua_arm}), và B1-full với B1 (đồ thị đầy đủ so với đồ thị đã cắt). Theo kết quả so sánh bootstrap ở Bảng~\ref{tab:rq3}, không cặp nào có CI của $\Delta$AUROC nằm hoàn toàn trên 0, tức không có bằng chứng lợi ích.
 
-Với tập dữ liệu Devign: cả ba cận trên đều nhỏ hơn $+0{,}02$ (B1 $-$ B0: $+0{,}0057$; B1 $-$ B1-shuf: $+0{,}0041$; B1-full $-$ B1: $+0{,}0039$), nên có bằng chứng loại trừ lợi ích từ 0,02 trở lên \cite{KQArmDeltas}.
-
-Với tập dữ liệu ReVeal: B1 $-$ B0 và B1 $-$ B1-shuf có cận trên lần lượt là $+0{,}0287$ và $+0{,}0296$, vượt 0,02, nên chưa đủ bằng chứng, còn B1-full $-$ B1 có cận trên $+0{,}0033$ nên loại trừ được lợi ích \cite{KQArmDeltas}.
-
-Do đó đồ thị không cải thiện khả năng xếp hạng của LLM trên Devign, còn trên ReVeal chưa đủ bằng chứng để kết luận.
+Với tập dữ liệu Devign: cả ba cận trên đều nhỏ hơn $+0{,}02$ (B1 $-$ B0: $+0{,}0057$; B1 $-$ B1-shuf: $+0{,}0041$; B1-full $-$ B1: $+0{,}0039$), nên có bằng chứng loại trừ lợi ích từ 0,02 trở lên. Với tập dữ liệu ReVeal: B1 $-$ B0 và B1 $-$ B1-shuf có cận trên lần lượt là $+0{,}0287$ và $+0{,}0296$, vượt 0,02, nên chưa đủ bằng chứng, còn B1-full $-$ B1 có cận trên $+0{,}0033$ nên loại trừ được lợi ích\kq{GRACE/benchmarking/output/arm_deltas.json}. Do đó đồ thị không cải thiện khả năng xếp hạng của LLM trên Devign, còn trên ReVeal chưa đủ bằng chứng để kết luận.
 
 {\footnotesize
 \singlespacing
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm}l>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}@{}}
-\caption[Hiệu số giữa các arm của nhóm B1 trên split test, kèm CI 95\% bằng bootstrap.]{Hiệu số giữa các arm của nhóm B1 trên split test, kèm CI 95\% bằng bootstrap \cite{KQArmDeltas}.}\label{tab:rq3}\\
+\caption[Hiệu số giữa các arm của nhóm B1 trên split test, kèm CI 95\% bằng bootstrap.]{Hiệu số giữa các arm của nhóm B1 trên split test, kèm CI 95\% bằng bootstrap.}\label{tab:rq3}\\
 \toprule
 So sánh & Bộ dữ liệu & $\Delta$AP\newline[CI 95\%] & $\Delta$AUROC\newline[CI 95\%] & $\Delta$MCC\newline[CI 95\%] \\
 \midrule
@@ -506,19 +472,15 @@ B1-full $-$ B1 & ReVeal & $-0{,}0011$\newline[$-0{,}0065$; $+0{,}0041$] & $-0{,}
 
 \subsection{Câu hỏi RQ4 về phân biệt hay dịch chuyển}
 
-Để trả lời câu hỏi này, ta cần so sánh B2 với B1, tức prompt có thêm ví dụ so với prompt đã có đồ thị nhưng không có ví dụ, theo hai khía cạnh: khả năng phân biệt, đo bằng $\Delta$AUROC và $\Delta$MCC, và mức dịch chuyển điểm, đo bằng tỷ lệ hàm bị dự đoán có lỗ hổng tại ngưỡng cố định 0,5, để hai arm được so trên cùng một mốc thay vì trên ngưỡng riêng đã khóa của từng arm. Dựa trên kết quả bootstrap ở Bảng~\ref{tab:rq4}, ta đọc $\Delta$AUROC và $\Delta$MCC của B2 $-$ B1 theo Bảng~\ref{tab:tieuchi}, đồng thời xét mức dịch chuyển qua tỷ lệ hàm bị dự đoán có lỗ hổng của hai arm \cite{KQBenchmarkGRACE}.
+Để trả lời câu hỏi này, cần so sánh B2 với B1, tức prompt có thêm ví dụ so với prompt đã có đồ thị nhưng không có ví dụ, theo hai khía cạnh: khả năng phân biệt, đo bằng $\Delta$AUROC và $\Delta$MCC, và mức dịch chuyển điểm, đo bằng tỷ lệ hàm bị dự đoán có lỗ hổng tại ngưỡng cố định 0,5, để hai arm được so trên cùng một mốc thay vì trên ngưỡng riêng đã khóa của từng arm. Dựa trên kết quả bootstrap ở Bảng~\ref{tab:rq4}, dự án đọc $\Delta$AUROC và $\Delta$MCC của B2 $-$ B1 theo Bảng~\ref{tab:tieuchi}, đồng thời xét mức dịch chuyển qua tỷ lệ hàm bị dự đoán có lỗ hổng của hai arm\kq{GRACE/benchmarking/output/benchmark_results.json}.
 
-Với tập dữ liệu Devign: $\Delta$AUROC là $-0{,}0030$ [$-0{,}0186$; $+0{,}0122$], cận trên nhỏ hơn $+0{,}02$ nên có bằng chứng loại trừ lợi ích về xếp hạng của ví dụ. $\Delta$MCC là $-0{,}0191$ [$-0{,}0605$; $+0{,}0227$], cận trên nhỏ hơn $+0{,}03$ nên cũng loại trừ được lợi ích. Tỷ lệ hàm bị dự đoán có lỗ hổng tăng từ 46,63\% (B1) lên 65,08\% (B2) \cite{KQReportFacts}.
-
-Với tập dữ liệu ReVeal: $\Delta$AUROC là $-0{,}0179$ [$-0{,}0400$; $+0{,}0041$], cận trên nhỏ hơn $+0{,}02$ nên có bằng chứng loại trừ lợi ích về xếp hạng. $\Delta$MCC là $+0{,}0121$ [$-0{,}0339$; $+0{,}0568$], cận trên vượt $+0{,}03$ nên chưa đủ bằng chứng. Tỷ lệ hàm bị dự đoán có lỗ hổng tăng từ 27,13\% lên 46,00\% \cite{KQArmDeltas,KQReportFacts}.
-
-Do đó ví dụ làm LLM dự đoán có lỗ hổng nhiều hơn nhưng không làm xếp hạng tốt hơn, tức tác động của ví dụ là dịch chuyển điểm chứ không phải tăng khả năng phân biệt.
+Với tập dữ liệu Devign: $\Delta$AUROC là $-0{,}0030$ [$-0{,}0186$; $+0{,}0122$], cận trên nhỏ hơn $+0{,}02$ nên có bằng chứng loại trừ lợi ích về xếp hạng của ví dụ. $\Delta$MCC là $-0{,}0191$ [$-0{,}0605$; $+0{,}0227$], cận trên nhỏ hơn $+0{,}03$ nên cũng loại trừ được lợi ích. Tỷ lệ hàm bị dự đoán có lỗ hổng tăng từ 46,63\% (B1) lên 65,08\% (B2)\kq{evaluating/results/pen1/report_facts.json}. Với tập dữ liệu ReVeal: $\Delta$AUROC là $-0{,}0179$ [$-0{,}0400$; $+0{,}0041$], cận trên nhỏ hơn $+0{,}02$ nên có bằng chứng loại trừ lợi ích về xếp hạng. $\Delta$MCC là $+0{,}0121$ [$-0{,}0339$; $+0{,}0568$], cận trên vượt $+0{,}03$ nên chưa đủ bằng chứng. Tỷ lệ hàm bị dự đoán có lỗ hổng tăng từ 27,13\% lên 46,00\%\kqq{GRACE/benchmarking/output/arm_deltas.json}{evaluating/results/pen1/report_facts.json}. Do đó ví dụ làm LLM dự đoán có lỗ hổng nhiều hơn nhưng không làm xếp hạng tốt hơn, tức tác động của ví dụ là dịch chuyển điểm chứ không phải tăng khả năng phân biệt.
 
 {\footnotesize
 \singlespacing
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm}l>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}@{}}
-\caption[Hiệu số B2 $-$ B1 trên split test, kèm CI 95\% bằng bootstrap.]{Hiệu số B2 $-$ B1 trên split test, kèm CI 95\% bằng bootstrap \cite{KQArmDeltas}.}\label{tab:rq4}\\
+\caption[Hiệu số B2 $-$ B1 trên split test, kèm CI 95\% bằng bootstrap.]{Hiệu số B2 $-$ B1 trên split test, kèm CI 95\% bằng bootstrap.}\label{tab:rq4}\\
 \toprule
 So sánh & Bộ dữ liệu & $\Delta$AP\newline[CI 95\%] & $\Delta$AUROC\newline[CI 95\%] & $\Delta$MCC\newline[CI 95\%] \\
 \midrule
@@ -536,23 +498,17 @@ B2 $-$ B1 & ReVeal & $-0{,}0018$\newline[$-0{,}0139$; $+0{,}0103$] & $-0{,}0179$
 \end{longtable}
 }
 
-\subsection{Câu hỏi RQ5 về ví dụ tương phản}
+\subsection{Câu hỏi RQ5 về cặp ví dụ đối lập}
 
-Để trả lời câu hỏi này, ta cần so sánh B3 với B2 và B0 để biết cặp đối lập có làm xếp hạng tốt hơn không, rồi so B3 với từng biến thể để tách nguồn tác động: B3 với B3-nodiff (có và không có key difference), B3 với B3-swap (hai thứ tự của cặp) và B3 với B3-flip (nhãn đúng và nhãn bị đảo). Từ kết quả bootstrap ở Bảng~\ref{tab:rq5} \cite{KQB3Deltas,KQB3DeltasCode}, em rút ra các kết luận theo tiêu chí của Bảng~\ref{tab:tieuchi}.
+Để trả lời câu hỏi này, cần so sánh B3 với B2 và B0 để biết cặp ví dụ đối lập có làm xếp hạng tốt hơn không, rồi so B3 với từng biến thể để tách nguồn tác động: B3 với B3-nodiff (có và không có key difference), B3 với B3-swap (hai thứ tự của cặp) và B3 với B3-flip (nhãn đúng và nhãn bị đảo). Từ kết quả bootstrap ở Bảng~\ref{tab:rq5}\kqq{GRACE/B3v2/evidence/b3_deltas.json}{GRACE/B3v2/compute_b3_deltas.py}, các kết luận được rút ra theo tiêu chí của Bảng~\ref{tab:tieuchi}.
 
-Với tập dữ liệu Devign: B3 $-$ B2 có $\Delta$AUROC $-0{,}0023$ [$-0{,}0201$; $+0{,}0151$], cận trên nhỏ hơn $+0{,}02$ nên loại trừ được lợi ích về xếp hạng, và $\Delta$MCC $-0{,}0546$ [$-0{,}0971$; $-0{,}0116$] nằm hoàn toàn dưới 0 nên B3 phân loại kém hơn B2 tại ngưỡng đã khóa. B3 $-$ B0 có $\Delta$AUROC $-0{,}0124$ [$-0{,}0285$; $+0{,}0035$] nên cũng loại trừ lợi ích, và $\Delta$MCC $-0{,}0871$ [$-0{,}1369$; $-0{,}0357$] là bất lợi. Về nguồn tác động, cả ba cặp B3 $-$ B3-nodiff, B3 $-$ B3-swap và B3 $-$ B3-flip đều có cận trên nhỏ hơn $+0{,}02$ (lần lượt $+0{,}0167$, $+0{,}0069$ và $+0{,}0059$) nên loại trừ được lợi ích từ 0,02 trở lên của key difference, của thứ tự và của nhãn đúng \cite{KQB3Deltas}.
-
-Với tập dữ liệu ReVeal: B3 $-$ B2 có $\Delta$AUROC $+0{,}0274$ [$-0{,}0001$; $+0{,}0545$] và $\Delta$MCC $+0{,}0207$ [$-0{,}0206$; $+0{,}0638$], cả hai khoảng chứa 0 và còn chứa mức vượt biên $\delta$ nên chưa đủ bằng chứng. B3 $-$ B0 có $\Delta$AUROC $+0{,}0196$ [$-0{,}0090$; $+0{,}0476$] và $\Delta$MCC $-0{,}0022$ [$-0{,}0415$; $+0{,}0382$], cũng chưa đủ bằng chứng. B3 $-$ B3-nodiff có $\Delta$AUROC $+0{,}0170$ [$+0{,}0014$; $+0{,}0335$], CI nằm hoàn toàn trên 0 nhưng $\Delta < 0{,}02$ và cận trên vượt 0,02, nên key difference chỉ cho thấy AUROC tăng mà chưa tới biên $\delta$. B3 $-$ B3-swap có $\Delta$AUROC $-0{,}0123$ [$-0{,}0252$; $+0{,}0003$] nên loại trừ lợi ích của thứ tự. B3 $-$ B3-flip có $\Delta$AUROC $-0{,}0137$ [$-0{,}0261$; $-0{,}0010$] nằm hoàn toàn dưới 0, tức B3-flip với nhãn bị đảo có AUROC cao hơn B3 chứ không thấp hơn \cite{KQB3Deltas}.
-
-Về mức dịch chuyển, tại ngưỡng 0,5 như ở RQ4, tỷ lệ hàm bị dự đoán có lỗ hổng của B3 là 78,66\% trên Devign và 53,74\% trên ReVeal, so với 65,08\% và 46,00\% của B2 \cite{KQReportFacts}. Đảo nhãn hoặc đổi thứ tự cặp làm đổi nhãn dự đoán của 10,80\% [$9{,}58\%$; $12{,}02\%$] (B3-flip) và 10,94\% [$9{,}76\%$; $12{,}14\%$] (B3-swap) số hàm Devign, và 15,48\% [$13{,}63\%$; $17{,}36\%$] và 14,56\% [$12{,}88\%$; $16{,}32\%$] số hàm ReVeal, tại ngưỡng đã khóa của B3 \cite{KQB3Deltas}. Hai tỷ lệ này gần nhau, nên đảo nhãn không làm dự đoán đổi nhiều hơn so với đổi thứ tự.
-
-Do đó cặp đối lập không làm LLM xếp hạng tốt hơn một ví dụ truy xuất. Trên Devign có bằng chứng loại trừ lợi ích và MCC còn giảm, còn trên ReVeal chưa đủ bằng chứng. Vì đảo nhãn của cặp không làm AUROC giảm, em không thấy bằng chứng rằng LLM dùng nhãn đối lập của cặp để phân biệt. Riêng key difference có tác động khác nhau trên hai bộ dữ liệu. Trên Devign, key difference không mang lại lợi ích xếp hạng từ 0,02 trở lên. Trên ReVeal, key difference làm AUROC tăng thật, vì CI của $\Delta$AUROC(B3, B3-nodiff) nằm hoàn toàn trên 0, nhưng mức tăng ước lượng là 0,017, nhỏ hơn biên $\delta$, và cận trên 0,0335 vượt biên \cite{KQB3Deltas} nên chưa kết luận được mức tăng này có đáng kể hay không. Nói cách khác, key difference giúp LLM xếp hạng tốt hơn một chút trên ReVeal, nhưng chưa đủ để xem là một cải thiện có ý nghĩa.
+Với tập dữ liệu Devign: B3 $-$ B2 có $\Delta$AUROC $-0{,}0023$ [$-0{,}0201$; $+0{,}0151$], cận trên nhỏ hơn $+0{,}02$ nên loại trừ được lợi ích về xếp hạng, và $\Delta$MCC $-0{,}0546$ [$-0{,}0971$; $-0{,}0116$] nằm hoàn toàn dưới 0 nên B3 phân loại kém hơn B2 tại ngưỡng đã khóa. B3 $-$ B0 có $\Delta$AUROC $-0{,}0124$ [$-0{,}0285$; $+0{,}0035$] nên cũng loại trừ lợi ích, và $\Delta$MCC $-0{,}0871$ [$-0{,}1369$; $-0{,}0357$] là bất lợi. Về nguồn tác động, cả ba cặp B3 $-$ B3-nodiff, B3 $-$ B3-swap và B3 $-$ B3-flip đều có cận trên nhỏ hơn $+0{,}02$ (lần lượt $+0{,}0167$, $+0{,}0069$ và $+0{,}0059$) nên loại trừ được lợi ích từ 0,02 trở lên của key difference, của thứ tự và của nhãn đúng. Với tập dữ liệu ReVeal: B3 $-$ B2 có $\Delta$AUROC $+0{,}0274$ [$-0{,}0001$; $+0{,}0545$] và $\Delta$MCC $+0{,}0207$ [$-0{,}0206$; $+0{,}0638$], cả hai khoảng chứa 0 và còn chứa mức vượt biên $\delta$ nên chưa đủ bằng chứng. B3 $-$ B0 có $\Delta$AUROC $+0{,}0196$ [$-0{,}0090$; $+0{,}0476$] và $\Delta$MCC $-0{,}0022$ [$-0{,}0415$; $+0{,}0382$], cũng chưa đủ bằng chứng. B3 $-$ B3-nodiff có $\Delta$AUROC $+0{,}0170$ [$+0{,}0014$; $+0{,}0335$], CI nằm hoàn toàn trên 0 nhưng $\Delta < 0{,}02$ và cận trên vượt 0,02, nên key difference chỉ cho thấy AUROC tăng mà chưa tới biên $\delta$. B3 $-$ B3-swap có $\Delta$AUROC $-0{,}0123$ [$-0{,}0252$; $+0{,}0003$] nên loại trừ lợi ích của thứ tự. B3 $-$ B3-flip có $\Delta$AUROC $-0{,}0137$ [$-0{,}0261$; $-0{,}0010$] nằm hoàn toàn dưới 0, tức B3-flip với nhãn bị đảo có AUROC cao hơn B3 chứ không thấp hơn. Về mức dịch chuyển, tại ngưỡng 0,5 như ở RQ4, tỷ lệ hàm bị dự đoán có lỗ hổng của B3 là 78,66\% trên Devign và 53,74\% trên ReVeal, so với 65,08\% và 46,00\% của B2\kq{evaluating/results/pen1/report_facts.json}. Đảo nhãn hoặc đổi thứ tự cặp làm đổi nhãn dự đoán của 10,80\% [$9{,}58\%$; $12{,}02\%$] (B3-flip) và 10,94\% [$9{,}76\%$; $12{,}14\%$] (B3-swap) số hàm Devign, và 15,48\% [$13{,}63\%$; $17{,}36\%$] và 14,56\% [$12{,}88\%$; $16{,}32\%$] số hàm ReVeal, tại ngưỡng đã khóa của B3. Hai tỷ lệ này gần nhau, nên đảo nhãn không làm dự đoán đổi nhiều hơn so với đổi thứ tự. Do đó cặp ví dụ đối lập không làm LLM xếp hạng tốt hơn một ví dụ truy xuất. Trên Devign có bằng chứng loại trừ lợi ích và MCC còn giảm, còn trên ReVeal chưa đủ bằng chứng. Vì đảo nhãn của cặp không làm AUROC giảm, không có bằng chứng rằng LLM dùng nhãn đối lập của cặp để phân biệt. Riêng key difference có tác động khác nhau trên hai bộ dữ liệu. Trên Devign, key difference không mang lại lợi ích xếp hạng từ 0,02 trở lên. Trên ReVeal, key difference làm AUROC tăng thật, vì CI của $\Delta$AUROC(B3, B3-nodiff) nằm hoàn toàn trên 0, nhưng mức tăng ước lượng là 0,017, nhỏ hơn biên $\delta$, và cận trên 0,0335 vượt biên\kq{GRACE/B3v2/evidence/b3_deltas.json} nên chưa kết luận được mức tăng này có đáng kể hay không. Nói cách khác, key difference giúp LLM xếp hạng tốt hơn một chút trên ReVeal, nhưng chưa đủ để xem là một cải thiện có ý nghĩa.
 
 {\footnotesize
 \singlespacing
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm}l>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}@{}}
-\caption[Hiệu số giữa các arm B3 và B2, B0 và các biến thể của B3 trên split test, kèm CI 95\% bằng bootstrap.]{Hiệu số giữa các arm B3 và B2, B0 và các biến thể của B3 trên split test, kèm CI 95\% bằng bootstrap \cite{KQB3Deltas}.}\label{tab:rq5}\\
+\caption[Hiệu số giữa các arm B3 và B2, B0 và các biến thể của B3 trên split test, kèm CI 95\% bằng bootstrap.]{Hiệu số giữa các arm B3 và B2, B0 và các biến thể của B3 trên split test, kèm CI 95\% bằng bootstrap.}\label{tab:rq5}\\
 \toprule
 So sánh & Bộ dữ liệu & $\Delta$AP\newline[CI 95\%] & $\Delta$AUROC\newline[CI 95\%] & $\Delta$MCC\newline[CI 95\%] \\
 \midrule
@@ -585,18 +541,18 @@ Các câu hỏi RQ1 đến RQ5 cho thấy đồ thị, ví dụ truy xuất và 
 
 \subsection{Hiện tượng đảo dấu nhãn khi ví dụ đặt ở cuối prompt}\label{sec:anticopy}
 
-RQ2 cho thấy đảo nhãn của ví dụ làm đổi dự đoán ở nhiều hàm, nhưng chưa cho biết dự đoán đổi theo chiều nào. Để đo chiều tác động, em dùng log-odds tại vị trí trả lời, $z = z_1 - z_0$, tức đại lượng trước khi qua hàm sigmoid để thành điểm $p = \sigma(z)$. Với mỗi arm có ví dụ, các hàm được chia làm hai nhóm theo nhãn hiển thị của ví dụ trong prompt, và độ dịch log-odds theo nhãn hiển thị được định nghĩa là
+RQ2 cho thấy đảo nhãn của ví dụ làm đổi dự đoán ở nhiều hàm, nhưng chưa cho biết dự đoán đổi theo chiều nào. Để đo chiều tác động, dự án dùng log-odds tại vị trí trả lời, $z = z_1 - z_0$, tức đại lượng trước khi qua hàm sigmoid để thành điểm $p = \sigma(z)$. Với mỗi arm có ví dụ, các hàm được chia làm hai nhóm theo nhãn hiển thị của ví dụ trong prompt, và độ dịch log-odds theo nhãn hiển thị được định nghĩa là
 \begin{equation}
 \Delta z = \mathbb{E}\left[z \mid \text{nhãn hiển thị} = 1\right] - \mathbb{E}\left[z \mid \text{nhãn hiển thị} = 0\right].
 \label{eq:delta_z}
 \end{equation}
-Nếu LLM sao chép nhãn của ví dụ, tức nghiêng về ``có lỗ hổng'' khi ví dụ được ghi là có lỗ hổng, thì $\Delta z > 0$. Nếu $\Delta z < 0$, LLM phản ứng ngược chiều với nhãn hiển thị, em gọi là hiện tượng \emph{đảo dấu nhãn} (anti-copying). Khoảng tin cậy 95\% của $\Delta z$ được tính bằng bootstrap ghép cặp theo nhóm (commit trên Devign, tệp trên ReVeal) với 1.500 lượt \cite{KQDiagValidation}. Kết quả trên split validation được nêu ở Bảng~\ref{tab:delta_z}.
+Nếu LLM sao chép nhãn của ví dụ, tức nghiêng về ``có lỗ hổng'' khi ví dụ được ghi là có lỗ hổng, thì $\Delta z > 0$. Nếu $\Delta z < 0$, LLM phản ứng ngược chiều với nhãn hiển thị, gọi là hiện tượng \emph{đảo dấu nhãn} (anti-copying). Khoảng tin cậy 95\% của $\Delta z$ được tính bằng bootstrap ghép cặp theo nhóm (commit trên Devign, tệp trên ReVeal) với 1.500 lượt\kq{GRACE_CalibratedRAG/diagnostics_rq2_rq4/output/rq2_rq4_validation_diagnostics.json}. Kết quả trên split validation được nêu ở Bảng~\ref{tab:delta_z}.
 
 {\footnotesize
 \singlespacing
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}llcccc@{}}
-\caption[Độ dịch log-odds theo nhãn hiển thị của ví dụ trên split validation, kèm CI 95\% bằng bootstrap.]{Độ dịch log-odds theo nhãn hiển thị của ví dụ trên split validation, kèm CI 95\% bằng bootstrap \cite{KQDiagValidation}.}\label{tab:delta_z}\\
+\caption[Độ dịch log-odds theo nhãn hiển thị của ví dụ trên split validation, kèm CI 95\% bằng bootstrap.]{Độ dịch log-odds theo nhãn hiển thị của ví dụ trên split validation, kèm CI 95\% bằng bootstrap.}\label{tab:delta_z}\\
 \toprule
 Arm & Bộ dữ liệu & AUROC & AP & $\Delta z$ & CI 95\% của $\Delta z$ \\
 \midrule
@@ -623,17 +579,17 @@ B2-flip & ReVeal & 0,5256 & 0,0946 & $-2{,}969$ & [$-4{,}182$; $-1{,}709$] \\
 
 Khi khối ví dụ chỉ có dòng ghi nhãn mà không có mã (B2-labelonly), LLM sao chép nhãn rất rõ, với $\Delta z = +2{,}831$ trên Devign và $+4{,}402$ trên ReVeal. Khi thân mã của ví dụ được đặt vào, ngay trước câu hỏi yêu cầu trả lời, chiều tác động đảo ngược. Trên Devign, $\Delta z$ của B2 là $-2{,}024$ với CI nằm hoàn toàn dưới 0, tức LLM nghiêng về ``có lỗ hổng'' nhiều hơn khi ví dụ được ghi là \emph{không} có lỗ hổng. Trên ReVeal, $\Delta z$ của B2 gần 0, tức tác động của nhãn bị triệt tiêu. Khi đảo nhãn (B2-flip), cả hai bộ dữ liệu đều đảo dấu mạnh, khoảng $-2{,}9$ đến $-3{,}0$. Ngay cả với ví dụ ngẫu nhiên (B2-rand), $\Delta z$ trên Devign vẫn âm. Bỏ đồ thị nhưng giữ ví dụ ở cuối prompt (B2-nocpg) không làm hết hiện tượng này, với $\Delta z = -2{,}076$ trên Devign, nên nguyên nhân chính không nằm riêng ở đồ thị mà ở vị trí của ví dụ. Một cách giải thích phù hợp là khi một hàm mã nguồn khác kèm nhãn đứng sát câu hỏi, LLM dễ hiểu yêu cầu như một phép so sánh giữa hàm đích và hàm ví dụ, và trả lời theo hướng hai hàm khác nhau thì nhãn khác nhau. Cách giải thích này mới là giả thuyết, nhưng nó nhất quán với các quan sát về độ lệch theo vị trí đã nêu ở Mục~\ref{sec:vitri_ngucanh} \cite{Zhao2021Calibrate,Liu2024LostMiddle}.
 
-Một câu hỏi tự nhiên là có thể sửa hiện tượng này sau khi suy luận hay không, chẳng hạn bằng cách lấy trung bình log-odds của B2 và B2-flip để triệt tiêu tác động của nhãn, hoặc trừ trung bình của log-odds theo từng nhóm nhãn hiển thị. Với cách thứ nhất, AUROC chỉ đạt 0,5197 trên Devign và 0,5418 trên ReVeal. Với cách thứ hai, AUROC đạt 0,5346 và 0,5536, tức chỉ quay về mức của B0 là 0,5346 và 0,5644 \cite{KQDiagValidation}. Như vậy, hiệu chỉnh điểm sau khi suy luận chỉ gỡ được phần lệch do nhãn, không làm ví dụ trở nên hữu ích. Muốn ví dụ phát huy tác dụng, cần thay đổi chính cấu trúc của prompt trước khi suy luận.
+Một câu hỏi tự nhiên là có thể sửa hiện tượng này sau khi suy luận hay không, chẳng hạn bằng cách lấy trung bình log-odds của B2 và B2-flip để triệt tiêu tác động của nhãn, hoặc trừ trung bình của log-odds theo từng nhóm nhãn hiển thị. Với cách thứ nhất, AUROC chỉ đạt 0,5197 trên Devign và 0,5418 trên ReVeal. Với cách thứ hai, AUROC đạt 0,5346 và 0,5536, tức chỉ quay về mức của B0 là 0,5346 và 0,5644\kq{GRACE_CalibratedRAG/diagnostics_rq2_rq4/output/rq2_rq4_validation_diagnostics.json}. Như vậy, hiệu chỉnh điểm sau khi suy luận chỉ gỡ được phần lệch do nhãn, không làm ví dụ trở nên hữu ích. Muốn ví dụ phát huy tác dụng, cần thay đổi chính cấu trúc của prompt trước khi suy luận.
 
 \subsection{Nhiễu trong bộ cặp ví dụ đối lập}\label{sec:nhieu_b3}
 
-RQ5 cho thấy cặp ví dụ đối lập của B3 không giúp LLM xếp hạng tốt hơn, và đảo nhãn của cặp không làm AUROC giảm. Một khả năng là bản thân các cặp không mang đúng thông tin về lỗ hổng. Bộ cặp của B3 được dựng và duyệt tự động bằng các luật trên token (Mục~\ref{sec:cai_tien_contrastive}). Để kiểm tra, em kiểm định lại toàn bộ các cặp đã được hai lượt duyệt chấp thuận, gồm 91 cặp Devign và 237 cặp ReVeal (Bảng~\ref{tab:contrastive_pool}), bằng cách đọc trực tiếp từng diff và đối chiếu commit gốc khi có nguồn, theo quy trình làm sạch trình bày ở Mục~\ref{sec:cbdf_lamsach} \cite{KQCleanReveal,KQCleanDevign}. Kết quả đối soát được tóm tắt ở Bảng~\ref{tab:doisoat_b3}.
+RQ5 cho thấy cặp ví dụ đối lập của B3 không giúp LLM xếp hạng tốt hơn, và đảo nhãn của cặp không làm AUROC giảm. Một khả năng là bản thân các cặp không mang đúng thông tin về lỗ hổng. Bộ cặp của B3 được dựng và duyệt tự động bằng các luật trên token (Mục~\ref{sec:cai_tien_contrastive}). Để kiểm tra, dự án kiểm định lại toàn bộ các cặp đã được hai lượt duyệt chấp thuận, gồm 91 cặp Devign và 237 cặp ReVeal (Bảng~\ref{tab:contrastive_pool}), bằng cách đọc trực tiếp từng diff và đối chiếu commit gốc khi có nguồn, theo quy trình làm sạch trình bày ở Mục~\ref{sec:cbdf_lamsach}\kqq{GRACE_CalibratedRAG/devign_pair_cleaning/output/cleaning_stats.json}{GRACE_CalibratedRAG/reveal_pair_cleaning/output/cleaning_stats.json}. Kết quả đối soát được tóm tắt ở Bảng~\ref{tab:doisoat_b3}.
 
 {\footnotesize
 \singlespacing
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{8.6cm}rr@{}}
-\caption[Kết quả kiểm định lại các cặp ví dụ đối lập đã được hai lượt duyệt tự động chấp thuận.]{Kết quả kiểm định lại các cặp ví dụ đối lập đã được hai lượt duyệt tự động chấp thuận \cite{KQCleanReveal,KQCleanDevign}.}\label{tab:doisoat_b3}\\
+\caption[Kết quả kiểm định lại các cặp ví dụ đối lập đã được hai lượt duyệt tự động chấp thuận.]{Kết quả kiểm định lại các cặp ví dụ đối lập đã được hai lượt duyệt tự động chấp thuận.}\label{tab:doisoat_b3}\\
 \toprule
 Trạng thái sau kiểm định lại & Devign & ReVeal \\
 \midrule
@@ -658,25 +614,23 @@ Tổng & 91 & 237 (100\%) \\
 \end{longtable}
 }
 
-Chỉ 44,7\% số cặp ReVeal và 21 trên 91 cặp Devign đạt chuẩn. Các lỗi gặp nhiều nhất cho thấy những gì các luật duyệt trên token không nhìn thấy. Có 31 cặp ReVeal mà hai hàm giống hệt nhau từng ký tự sau khi bỏ chỉ thị \texttt{\#line} sinh tự động, nên phần ``khác biệt'' chỉ là số dòng trong chú thích, vậy mà vẫn được gán một loại sửa lỗi. Nhiều cặp thực chất là commit đổi API hay sửa lỗi chức năng của FFmpeg, QEMU hay libvpx, không liên quan đến an ninh. Một số cặp còn đảo chiều, tức phiên bản ``đã vá'' lại xóa bỏ một biện pháp bảo vệ, chẳng hạn bỏ lời gọi thoát ký tự khi ghép chuỗi SQL. Ngược lại, luật duyệt cũ cũng loại oan nhiều bản vá thật, như sửa \texttt{len -= cut;} thành \texttt{len -= cut + 1;} để khớp với bước dịch con trỏ \cite{KQCleanReveal}. Như vậy, phần lớn bộ cặp mà B3 dùng không đáp ứng giả định của cặp tối thiểu nêu ở Mục~\ref{sec:nhieu_dulieu}, và kết luận ở RQ5 chưa thể xem là kết luận về ý tưởng dùng cặp lỗi--vá nói chung.
+Chỉ 44,7\% số cặp ReVeal và 21 trên 91 cặp Devign đạt chuẩn. Các lỗi gặp nhiều nhất cho thấy những gì các luật duyệt trên token không nhìn thấy. Có 31 cặp ReVeal mà hai hàm giống hệt nhau từng ký tự sau khi bỏ chỉ thị \texttt{\#line} sinh tự động, nên phần ``khác biệt'' chỉ là số dòng trong chú thích, vậy mà vẫn được gán một loại sửa lỗi. Nhiều cặp thực chất là commit đổi API hay sửa lỗi chức năng của FFmpeg, QEMU hay libvpx, không liên quan đến an ninh. Một số cặp còn đảo chiều, tức phiên bản ``đã vá'' lại xóa bỏ một biện pháp bảo vệ, chẳng hạn bỏ lời gọi thoát ký tự khi ghép chuỗi SQL. Ngược lại, luật duyệt cũ cũng loại oan nhiều bản vá thật, như sửa \texttt{len -= cut;} thành \texttt{len -= cut + 1;} để khớp với bước dịch con trỏ\kq{GRACE_CalibratedRAG/reveal_pair_cleaning/output/cleaning_stats.json}. Như vậy, phần lớn bộ cặp mà B3 dùng không đáp ứng giả định của cặp tối thiểu nêu ở Mục~\ref{sec:nhieu_dulieu}, và kết luận ở RQ5 chưa thể xem là kết luận về ý tưởng dùng cặp lỗi--vá nói chung.
 
 \subsection{Thay ví dụ bằng thẻ quy tắc trừu tượng}\label{sec:thequytac}
 
-Trước khi đi đến phương pháp ở Chương~4, em đã thử một hướng khác để tránh cả hai vấn đề trên: thay mã nguồn của ví dụ bằng một \emph{thẻ quy tắc} trừu tượng đặt trước hàm đích. Mỗi bộ dữ liệu có một kho 16 thẻ, được chưng cất từ kho cặp lỗi--vá đã làm sạch (325 cặp Devign, 162 cặp ReVeal, Mục~\ref{sec:cbdf_lamsach}). Mỗi thẻ mô tả một kiểu lỗi theo nhóm CWE bằng ba câu không chứa định danh riêng của dự án: dấu hiệu rủi ro cần rà soát, điều kiện khiến hàm có lỗ hổng và điều kiện bảo vệ khiến hàm an toàn, có thể kèm một đoạn diff trừu tượng vài dòng. Thẻ được chọn bằng một bộ truy xuất kết hợp điểm khớp các tín hiệu cấu trúc của mã với độ tương đồng vector, và điểm của LLM được hiệu chuẩn theo cách của Zhao và cộng sự \cite{Zhao2021Calibrate} bằng ba hàm C trung tính. Bốn cấu hình được thử: thẻ quy tắc (P1-rule), thẻ quy tắc kèm diff trừu tượng (P2-rule-diff), thẻ ngẫu nhiên cùng định dạng (P3-rule-rand), và thẻ bị hoán đổi hai điều kiện có lỗ hổng và an toàn (P4-rule-flip).
+Trước khi đi đến phương pháp ở Chương~4, dự án đã thử một hướng khác để tránh cả hai vấn đề trên: thay mã nguồn của ví dụ bằng một \emph{thẻ quy tắc} trừu tượng đặt trước hàm đích. Mỗi bộ dữ liệu có một kho 16 thẻ, được chưng cất từ kho cặp lỗi--vá đã làm sạch (325 cặp Devign, 162 cặp ReVeal, Mục~\ref{sec:cbdf_lamsach}). Mỗi thẻ mô tả một kiểu lỗi theo nhóm CWE bằng ba câu không chứa định danh riêng của dự án: dấu hiệu rủi ro cần rà soát, điều kiện khiến hàm có lỗ hổng và điều kiện bảo vệ khiến hàm an toàn, có thể kèm một đoạn diff trừu tượng vài dòng. Thẻ được chọn bằng một bộ truy xuất kết hợp điểm khớp các tín hiệu cấu trúc của mã với độ tương đồng vector, và điểm của LLM được hiệu chuẩn theo cách của Zhao và cộng sự \cite{Zhao2021Calibrate} bằng ba hàm C trung tính. Bốn cấu hình được thử: thẻ quy tắc (P1-rule), thẻ quy tắc kèm diff trừu tượng (P2-rule-diff), thẻ ngẫu nhiên cùng định dạng (P3-rule-rand), và thẻ bị hoán đổi hai điều kiện có lỗ hổng và an toàn (P4-rule-flip).
 
-Các cấu hình này được chạy trên một tập Pilot gồm 500 hàm của split validation mỗi bộ dữ liệu, lấy mẫu phân tầng theo nhóm để giữ tỷ lệ hàm có lỗ hổng như toàn split (43,4\% trên Devign, 9,4\% trên ReVeal) \cite{KQPilotManifest}. Kết quả được nêu chi tiết ở Bảng~\ref{tab:kq_pilot} của Chương~5, ở đây em chỉ tóm tắt ba quan sát.
+Các cấu hình này được chạy trên một tập Pilot gồm 500 hàm của split validation mỗi bộ dữ liệu, lấy mẫu phân tầng theo nhóm để giữ tỷ lệ hàm có lỗ hổng như toàn split (43,4\% trên Devign, 9,4\% trên ReVeal)\kq{GRACE_CalibratedRAG/pilot/output/pilot_manifest.json}. Kết quả được nêu chi tiết ở Bảng~\ref{tab:kq_pilot} của Chương~5, ở đây chỉ tóm tắt ba quan sát.
 
-Thứ nhất, bộ truy xuất thẻ còn yếu. Trong kiểm định Leave-One-Out trên chính kho cặp sạch, thẻ được chọn đầu tiên chỉ đúng nhóm CWE của cặp ở 23,38\% trường hợp trên Devign và 18,52\% trên ReVeal, dù đã gấp khoảng 2,3 đến 2,7 lần mức chọn ngẫu nhiên \cite{KQRuleLOO}. Thứ hai, trên Devign mọi cấu hình thẻ quy tắc đều có AUROC thấp hơn prompt chỉ có mã nguồn: sau hiệu chuẩn, P1-rule và P2-rule-diff chỉ đạt 0,4860 và 0,4806, so với 0,5072 của B0 trên cùng tập Pilot \cite{KQPilotEval}. Thứ ba, trên ReVeal có tín hiệu: P2-rule-diff đạt 0,6295, cao hơn B0 (0,6046) và thẻ ngẫu nhiên P3-rule-rand (0,5740). Tuy nhiên, thẻ bị hoán đổi điều kiện P4-rule-flip đạt 0,6288, gần như bằng P2-rule-diff, nên LLM có vẻ dùng thẻ như một gợi ý về chủ đề cần rà soát chứ chưa dùng đúng nội dung của điều kiện có lỗ hổng và điều kiện an toàn.
-
-Kết hợp với kết quả của Mục~\ref{sec:anticopy}, quan sát này cho thấy khi bỏ đi mã nguồn cụ thể của ví dụ, LLM mất một điểm neo để đối chiếu với hàm đích. Một thẻ trừu tượng chỉ có ích khi nó đúng kiểu lỗi, mà với độ chính xác truy xuất dưới 25\%, phần lớn hàm nhận một thẻ không khớp.
+Thứ nhất, bộ truy xuất thẻ còn yếu. Trong kiểm định Leave-One-Out trên chính kho cặp sạch, thẻ được chọn đầu tiên chỉ đúng nhóm CWE của cặp ở 23,38\% trường hợp trên Devign và 18,52\% trên ReVeal, dù đã gấp khoảng 2,3 đến 2,7 lần mức chọn ngẫu nhiên\kq{GRACE_CalibratedRAG/rule_rag/output/retriever_loo_metrics.json}. Thứ hai, trên Devign mọi cấu hình thẻ quy tắc đều có AUROC thấp hơn prompt chỉ có mã nguồn: sau hiệu chuẩn, P1-rule và P2-rule-diff chỉ đạt 0,4860 và 0,4806, so với 0,5072 của B0 trên cùng tập Pilot\kq{GRACE_CalibratedRAG/pilot/output/pilot_evaluation_report.json}. Thứ ba, trên ReVeal có tín hiệu: P2-rule-diff đạt 0,6295, cao hơn B0 (0,6046) và thẻ ngẫu nhiên P3-rule-rand (0,5740). Tuy nhiên, thẻ bị hoán đổi điều kiện P4-rule-flip đạt 0,6288, gần như bằng P2-rule-diff, nên LLM có vẻ dùng thẻ như một gợi ý về chủ đề cần rà soát chứ chưa dùng đúng nội dung của điều kiện có lỗ hổng và điều kiện an toàn. Kết hợp với kết quả của Mục~\ref{sec:anticopy}, quan sát này cho thấy khi bỏ đi mã nguồn cụ thể của ví dụ, LLM mất một điểm neo để đối chiếu với hàm đích. Một thẻ trừu tượng chỉ có ích khi nó đúng kiểu lỗi, mà với độ chính xác truy xuất dưới 25\%, phần lớn hàm nhận một thẻ không khớp.
 
 \section{Tổng hợp các điểm nghẽn của GRACE}\label{sec:diemnghen}
 
-Từ kết quả tái lập, các câu hỏi nghiên cứu RQ1 đến RQ5 và các chẩn đoán bổ sung, em tổng hợp ba điểm nghẽn khiến thông tin bổ sung trong prompt của GRACE không giúp LLM phân biệt hàm có lỗ hổng tốt hơn.
+Từ kết quả tái lập, các câu hỏi nghiên cứu RQ1 đến RQ5 và các chẩn đoán bổ sung, dự án tổng hợp ba điểm nghẽn khiến thông tin bổ sung trong prompt của GRACE không giúp LLM phân biệt hàm có lỗ hổng tốt hơn.
 
 \textbf{Điểm nghẽn thứ nhất, nhiễu từ đồ thị và vị trí của ví dụ:} Danh sách nút và cạnh của CPG ở dạng văn bản dài vài trăm token nhưng không cải thiện xếp hạng (RQ3), đồng thời đẩy ví dụ xuống cuối prompt, ngay trước câu hỏi. Ở vị trí đó, LLM phản ứng ngược chiều với nhãn của ví dụ trên Devign và triệt tiêu tác động của nhãn trên ReVeal (Mục~\ref{sec:anticopy}), nên ví dụ chủ yếu làm dịch chuyển điểm (RQ4) mà không truyền được tri thức. Hiệu chỉnh điểm sau khi suy luận không khắc phục được điều này.
 
-\textbf{Điểm nghẽn thứ hai, nhiễu trong bộ cặp lỗi--vá tự động:} Hơn một nửa số cặp ví dụ đối lập được dựng tự động không phải bản sửa lỗi an ninh thật, trên cả ReVeal lẫn Devign (Mục~\ref{sec:nhieu_b3}). Vì vậy, kết quả âm tính của RQ5 phản ánh chất lượng của bộ cặp nhiều hơn là giới hạn của ý tưởng cặp đối lập.
+\textbf{Điểm nghẽn thứ hai, nhiễu trong bộ cặp lỗi--vá tự động:} Hơn một nửa số cặp ví dụ đối lập được dựng tự động không phải bản sửa lỗi an ninh thật, trên cả ReVeal lẫn Devign (Mục~\ref{sec:nhieu_b3}). Vì vậy, kết quả âm tính của RQ5 phản ánh chất lượng của bộ cặp nhiều hơn là giới hạn của ý tưởng cặp ví dụ đối lập.
 
 \textbf{Điểm nghẽn thứ ba, mất neo ngữ cảnh mã nguồn khi trừu tượng hóa:} Thay hoàn toàn mã ví dụ bằng thẻ quy tắc giúp tránh nhiễu từ mã ví dụ và có tín hiệu trên ReVeal, nhưng trên Devign, khi bộ truy xuất chỉ chọn đúng nhóm CWE ở khoảng một phần tư số trường hợp, LLM mất điểm neo mã nguồn cụ thể và xếp hạng kém hơn cả prompt chỉ có mã nguồn (Mục~\ref{sec:thequytac}).
 

@@ -1,0 +1,27 @@
+% !TeX root = ../main.tex
+% Từ chẩn đoán đến ý tưởng PAVE: hai điểm nghẽn -> RQ6 -> PAVE và bốn thành phần, đúng mạch slide 13_y_tuong của LAVE
+\begin{frame}[t]{Từ chẩn đoán đến ý tưởng PAVE}
+\vspace{0.8em}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node[anchor=west, text width=3.8cm, align=left] (o) at (0,-0.2) {%
+    Ví dụ của GRACE:\\[3pt]
+    đứng \textbf{sát câu hỏi} $\Rightarrow$ bị \textbf{đọc ngược nhãn}\\[3pt]
+    cặp lỗi--vá dựng tự động phần lớn là \textbf{nhiễu}};
+  \node[draw=accent, line width=1pt, rounded corners=4pt, text width=2.45cm, align=center, inner sep=5pt] (q) at (6.15,-0.2)
+    {\textbf{RQ6}\\[2pt] Dựng lại ngữ cảnh của ví dụ có giúp LLM phân biệt tốt hơn?};
+  \draw[flow] (o.east) -- (q.west);
+  \node[anchor=west, text width=5.28cm, align=left] (l) at (8.25,-0.2) {%
+    {\large\bfseries\color{uetblue} PAVE}\\[1pt]
+    {\footnotesize\color{uetblue} Patch-Anchored Verified Exemplars}\\[1pt]
+    {\footnotesize\itshape ví dụ neo vào bản vá đã kiểm chứng}\\[5pt]
+    \textbf{Demo-First}: ví dụ đứng trước hàm đích, bỏ CPG\\[3pt]
+    \textbf{Kho cặp lỗi--vá sạch}, ví dụ kèm \textbf{bản vá}\\[3pt]
+    \textbf{Cổng tương đồng}: chỉ dùng cặp khi đủ gần};
+  \draw[flow] (q.east) -- (l.west);
+\end{tikzpicture}
+\end{center}
+\vfill
+\takeaway{Giữ nguyên LLM, không huấn luyện thêm, mỗi hàm vẫn một lượt gọi LLM}
+\vspace{0.4em}
+\end{frame}

@@ -1,0 +1,24 @@
+% !TeX root = ../main.tex
+% Ví dụ thật: hàm bitmap_free (Devign, test, có lỗ hổng) qua GRACE, P0-df và PAVE; số lấy từ bản ghi test đã khóa
+\begin{frame}[t]{Luồng của một hàm đích qua PAVE}
+\vspace{0.4em}
+\begin{center}
+  {\large Hàm \texttt{bitmap\_free}, tập test Devign, \textbf{có lỗ hổng}}
+\end{center}
+\vspace{0.4em}
+\begin{center}
+{\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}l l c c@{}}
+  \toprule
+  & Ví dụ trong prompt & \makecell{Xác suất\\dự đoán} & Kết luận \\
+  \midrule
+  GRACE & \makecell[l]{\texttt{rng\_egd\_free\_request}, nhãn \textbf{không có lỗ hổng}\\đặt ở cuối prompt} & $0{,}043 < 0{,}70$ & \textbf{\color{darkred}sai} \\
+  P0-df & cùng ví dụ đó, đặt trước hàm đích & $0{,}000 < 0{,}01$ & \textbf{\color{darkred}sai} \\
+  PAVE & \makecell[l]{cosine $0{,}439 \geq 0{,}25$ $\Rightarrow$ cổng mở\\cặp sạch \texttt{cqueue\_free}, kèm bản vá} & $1{,}000 \geq 0{,}04$ & \textbf{\color{darkgreen}đúng} \\
+  \bottomrule
+\end{tabular}}
+\end{center}
+\vfill
+\takeaway{Ví dụ gần hàm đích và đúng là bản vá an ninh thì LLM dùng được}
+\vspace{0.4em}
+\end{frame}

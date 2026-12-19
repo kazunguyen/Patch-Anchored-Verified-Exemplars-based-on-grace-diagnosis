@@ -1,0 +1,18 @@
+% !TeX root = ../main.tex
+% Đóng góp và kết luận, cùng bố cục với 22b_ket_luan_dong_gop của LAVE
+\begin{frame}[t]{Đóng góp và kết luận}
+\vfill
+{\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}%
+\begin{tabular}{@{}>{\bfseries\color{uetblue}}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+  Đóng góp 1 & Tái lập GRACE có đối chứng trên Qwen3-Coder, chỉ ra vì sao ví dụ chưa giúp \\
+\end{tabular}}\par\vspace{4pt}
+\takeaway{Kết quả của GRACE chưa được tái lập. Ví dụ đặt sát câu hỏi bị đọc ngược nhãn,\\ cặp lỗi--vá dựng tự động phần lớn là nhiễu}
+
+\vspace{1.2em}
+{\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}%
+\begin{tabular}{@{}>{\bfseries\color{uetblue}}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+  Đóng góp 2 & \textbf{PAVE}: đặt ví dụ \textbf{trước hàm đích}, lấy ví dụ từ \textbf{kho cặp lỗi--vá sạch} và chỉ dùng khi \textbf{đủ gần} hàm đích, không huấn luyện thêm \\
+\end{tabular}}\par\vspace{4pt}
+\takeaway{Demo-First vượt GRACE trên tập test, và giữ được trên ReVeal khi bỏ hàm gần trùng train}
+\vfill
+\end{frame}

@@ -1,0 +1,36 @@
+% !TeX root = ../main.tex
+% Bố cục Demo-First: cùng ví dụ, chỉ dời lên trước hàm đích và bỏ CPG; độ lệch theo nhãn đổi dấu (Devign, validation)
+\begin{frame}[t]{Demo-First: dời ví dụ lên trước hàm đích}
+\vspace{0.6em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.46\textwidth}
+    \centering
+    {\large\bfseries\color{darkred} GRACE}\\[6pt]
+    \begin{tikzpicture}[font=\small, blk/.style={draw=uetblue, fill=lightblue, minimum width=4.4cm, minimum height=0.5cm, rounded corners=2pt}]
+      \node[blk] (a) at (0,0) {Vai trò, nhiệm vụ};
+      \node[blk, below=0.08cm of a] (b) {Hàm đích};
+      \node[blk, below=0.08cm of b, minimum height=0.85cm] (c) {Đồ thị CPG};
+      \node[blk, below=0.08cm of c, draw=accent, fill=white, line width=1pt] (d) {\textbf{Ví dụ + nhãn}};
+      \node[blk, below=0.08cm of d] (e) {Câu hỏi $\rightarrow$ trả lời};
+    \end{tikzpicture}\\[8pt]
+    Độ lệch theo nhãn: {\large\bfseries\color{darkred}$-2{,}02$}
+  \end{column}
+  \begin{column}{0.04\textwidth}
+    \centering\dashsep{4.2cm}
+  \end{column}
+  \begin{column}{0.46\textwidth}
+    \centering
+    {\large\bfseries\color{darkgreen} PAVE}\\[6pt]
+    \begin{tikzpicture}[font=\small, blk/.style={draw=uetblue, fill=lightblue, minimum width=4.4cm, minimum height=0.5cm, rounded corners=2pt}]
+      \node[blk] (a) at (0,0) {Vai trò, nhiệm vụ};
+      \node[blk, below=0.08cm of a, draw=accent, fill=white, line width=1pt, minimum height=0.85cm] (d) {\textbf{Ví dụ + nhãn}};
+      \node[blk, below=0.08cm of d] (b) {Hàm đích};
+      \node[blk, below=0.08cm of b] (e) {Câu hỏi $\rightarrow$ trả lời};
+    \end{tikzpicture}\\[28pt]
+    Độ lệch theo nhãn: {\large\bfseries\color{darkgreen}$+9{,}76$}
+  \end{column}
+\end{columns}
+\vfill
+\takeaway{Cùng một ví dụ, chỉ đổi vị trí: LLM chuyển từ ngược nhãn sang đi theo nhãn}
+\vspace{0.4em}
+\end{frame}

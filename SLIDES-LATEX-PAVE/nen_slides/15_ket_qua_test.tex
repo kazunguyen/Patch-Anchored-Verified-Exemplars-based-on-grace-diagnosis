@@ -1,0 +1,23 @@
+% !TeX root = ../main.tex
+% Bảng chỉ số trên split test: hai cấu hình đề xuất so với GRACE và prompt chỉ có mã nguồn
+\begin{frame}[t]{Kết quả trên split test}
+\vspace{0.6em}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Devign (2.732 hàm)} & \multicolumn{2}{c}{ReVeal (2.274 hàm)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Cấu hình & AUROC & AP & AUROC & AP \\
+\midrule
+B0: chỉ mã nguồn & 0,5405 & 0,5153 & 0,5740 & 0,1260 \\
+B2: GRACE & 0,5305 & 0,4856 & 0,5662 & 0,1221 \\
+\midrule
+P0-df: Demo-First, ví dụ thường & \textbf{0,5714} & 0,5051 & 0,6351 & 0,1594 \\
+CB-df-gated: PAVE đầy đủ & 0,5704 & \textbf{0,5207} & \textbf{0,6611} & \textbf{0,1990} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vfill
+\takeaway{Cả hai cấu hình đề xuất đều có AUROC cao hơn mọi arm của GRACE}
+\end{frame}

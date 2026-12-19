@@ -6,7 +6,7 @@ Chương~3 cho thấy trong bản tái lập trên Qwen3-Coder, prompt đầy đ
 
 Mỗi điểm nghẽn gợi ý một can thiệp. Nếu vị trí làm LLM hiểu sai vai trò của ví dụ, thì đặt ví dụ trước hàm đích và bỏ khối đồ thị không đóng góp vào xếp hạng. Nếu cặp lỗi--vá bị nhiễu, thì làm sạch kho cặp bằng một quy trình kiểm định chặt chẽ hơn các luật trên token. Nếu thẻ trừu tượng làm mất điểm neo, thì giữ mã nguồn thật của ví dụ, nhưng trình bày cô đọng sao cho phần quyết định nhãn, tức bản vá, nổi bật. Cuối cùng, vì kho cặp sạch chỉ có vài trăm cặp và không phủ được mọi hàm đích, cần một cơ chế quyết định khi nào dùng cặp sạch và khi nào quay về một ví dụ thông thường.
 
-Bốn can thiệp trên hợp thành phương pháp đề xuất của khóa luận, gọi là \emph{Similarity-Gated Clean Contrastive Demo-First RAG}, tạm dịch là truy xuất ví dụ đối lập sạch đặt trước hàm đích có cổng tương đồng, viết tắt là CB-df-gated. Cũng như GRACE, phương pháp không tinh chỉnh LLM, không huấn luyện thêm bất kỳ bộ phân loại nào trên điểm của LLM, và chỉ thay đổi cách dựng ngữ cảnh trước khi gọi LLM. Điểm dự đoán vẫn là $p = \sigma(z_1 - z_0)$ đọc tại token trả lời như ở Chương~3. Phương pháp này nhằm trả lời câu hỏi nghiên cứu RQ6: khi dựng lại ngữ cảnh của ví dụ theo bốn can thiệp trên, LLM có phân biệt hàm có lỗ hổng tốt hơn GRACE hay không, và mỗi can thiệp đóng góp như thế nào.
+Bốn can thiệp trên hợp thành phương pháp đề xuất của dự án, gọi là \emph{Similarity-Gated Clean Contrastive Demo-First RAG}, tạm dịch là truy xuất ví dụ đối lập sạch đặt trước hàm đích có cổng tương đồng, viết tắt là CB-df-gated. Cũng như GRACE, phương pháp không tinh chỉnh LLM, không huấn luyện thêm bất kỳ bộ phân loại nào trên điểm của LLM, và chỉ thay đổi cách dựng ngữ cảnh trước khi gọi LLM. Điểm dự đoán vẫn là $p = \sigma(z_1 - z_0)$ đọc tại token trả lời như ở Chương~3. Phương pháp này nhằm trả lời câu hỏi nghiên cứu RQ6: khi dựng lại ngữ cảnh của ví dụ theo bốn can thiệp trên, LLM có phân biệt hàm có lỗ hổng tốt hơn GRACE hay không, và mỗi can thiệp đóng góp như thế nào.
 
 \section{Điểm khác biệt so với các nghiên cứu liên quan}\label{sec:cbdf_khacbiet}
 
@@ -69,17 +69,17 @@ Mục tiêu của thành phần này là xây dựng, riêng cho từng bộ d�
 
 \subsection{Nguồn ứng viên}
 
-Với ReVeal, metadata không có commit sửa lỗi, nên nguồn ứng viên là toàn bộ 1.522 hàm có lỗ hổng trong split train đã làm sạch. Mỗi hàm có lỗ hổng được ghép với hàm không có lỗ hổng giống nó nhất trong toàn split train, và chỉ giữ cặp có độ giống token từ 0,85 trở lên. Với Devign, nguồn ứng viên gồm 219 cặp đã dựng cho B3 và 7.061 cặp dựng lại từ commit sửa lỗi gốc của FFmpeg và QEMU (Mục~\ref{sec:cai_tien_contrastive}), tổng cộng 7.280 cặp \cite{KQCleanDevign}.
+Với ReVeal, metadata không có commit sửa lỗi, nên nguồn ứng viên là toàn bộ 1.522 hàm có lỗ hổng trong split train đã làm sạch. Mỗi hàm có lỗ hổng được ghép với hàm không có lỗ hổng giống nó nhất trong toàn split train, và chỉ giữ cặp có độ giống token từ 0,85 trở lên. Với Devign, nguồn ứng viên gồm 219 cặp đã dựng cho B3 và 7.061 cặp dựng lại từ commit sửa lỗi gốc của FFmpeg và QEMU (Mục~\ref{sec:cai_tien_contrastive}), tổng cộng 7.280 cặp\kq{GRACE_CalibratedRAG/devign_pair_cleaning/output/cleaning_stats.json}.
 
 \subsection{Giai đoạn 1: lọc cấu trúc và chống rò rỉ}
 
-Giai đoạn này loại các ứng viên mà một luật cố định có thể nhận ra. Một ứng viên bị loại nếu mã của một trong hai hàm, ở dạng thô hoặc dạng token đã chuẩn hóa, trùng với một hàm bất kỳ ở split validation hoặc split test, để bảo đảm kho cặp không làm rò rỉ dữ liệu đánh giá. Ứng viên cũng bị loại nếu là hàm kiểm thử, nếu bản trích xuất không phải một hàm hoàn chỉnh, chẳng hạn mất cân bằng ngoặc, chứa macro nối token \texttt{\#\#}, chứa \texttt{\#include} hoặc dính nhiều hàm, nếu hai hàm giống hệt nhau sau khi bỏ chỉ thị \texttt{\#line}, nếu thay đổi chỉ là bọc mã trong \texttt{\#if 0}, hoặc nếu hai hàm khác tên. Với ReVeal, giai đoạn này loại 741 trên 1.522 ứng viên, trong đó 435 hàm không có hàm đối ứng đủ giống, và giữ 781 ứng viên \cite{KQCleanReveal}. Với Devign, giai đoạn này loại 192 cặp, gồm 94 hàm kiểm thử, 57 cặp trùng với split validation hoặc split test và 41 bản trích xuất hỏng, và giữ 7.088 ứng viên \cite{KQCleanDevign}.
+Giai đoạn này loại các ứng viên mà một luật cố định có thể nhận ra. Một ứng viên bị loại nếu mã của một trong hai hàm, ở dạng thô hoặc dạng token đã chuẩn hóa, trùng với một hàm bất kỳ ở split validation hoặc split test, để bảo đảm kho cặp không làm rò rỉ dữ liệu đánh giá. Ứng viên cũng bị loại nếu là hàm kiểm thử, nếu bản trích xuất không phải một hàm hoàn chỉnh, chẳng hạn mất cân bằng ngoặc, chứa macro nối token \texttt{\#\#}, chứa \texttt{\#include} hoặc dính nhiều hàm, nếu hai hàm giống hệt nhau sau khi bỏ chỉ thị \texttt{\#line}, nếu thay đổi chỉ là bọc mã trong \texttt{\#if 0}, hoặc nếu hai hàm khác tên. Với ReVeal, giai đoạn này loại 741 trên 1.522 ứng viên, trong đó 435 hàm không có hàm đối ứng đủ giống, và giữ 781 ứng viên\kq{GRACE_CalibratedRAG/reveal_pair_cleaning/output/cleaning_stats.json}. Với Devign, giai đoạn này loại 192 cặp, gồm 94 hàm kiểm thử, 57 cặp trùng với split validation hoặc split test và 41 bản trích xuất hỏng, và giữ 7.088 ứng viên\kq{GRACE_CalibratedRAG/devign_pair_cleaning/output/cleaning_stats.json}.
 
 \subsection{Giai đoạn 2: kiểm định ngữ nghĩa từng diff}
 
-Ở giai đoạn này, diff của từng ứng viên được đọc trực tiếp và phán quyết theo năm tiêu chí: hai hàm là cùng một hàm trước và sau khi vá, thay đổi là một bản sửa lỗi an ninh rõ ràng chứ không phải tái cấu trúc hay sửa lỗi chức năng, thay đổi không đảo chiều bảo mật, thay đổi hiểu được mà không cần định nghĩa nằm ngoài hàm, và thay đổi thuộc đúng một trong 14 nhóm điểm yếu chuẩn hóa theo CWE. Với Devign, commit gốc được đối chiếu khi có nguồn. Mỗi cặp nhận một trong ba phán quyết: giữ lại, loại bỏ, hoặc borderline khi cần ngữ cảnh ngoài hàm để kết luận. Cặp được giữ lại phải kèm một câu tóm tắt cơ chế sửa lỗi cụ thể, gọi là \emph{tóm tắt sửa lỗi đã xác minh}, ví dụ ``chỉ số 0x200 vượt quá mảng 0x80 phần tử, đổi phép so sánh \texttt{>} thành \texttt{>=} để chặn truy cập ngoài biên trước khi đọc''. Cũng như hai lượt duyệt của B3, việc kiểm định ngữ nghĩa do một trợ lý AI thực hiện theo bộ tiêu chí cố định, nhưng khác B3 ở chỗ trợ lý đọc và lập luận trên toàn bộ diff thay vì áp luật trên token.
+Ở giai đoạn này, diff của từng ứng viên được đọc trực tiếp và phán quyết theo năm tiêu chí: hai hàm là cùng một hàm trước và sau khi vá, thay đổi là một bản sửa lỗi an ninh rõ ràng chứ không phải tái cấu trúc hay sửa lỗi chức năng, thay đổi không đảo chiều bảo mật, thay đổi hiểu được mà không cần định nghĩa nằm ngoài hàm, và thay đổi thuộc đúng một trong 14 nhóm điểm yếu chuẩn hóa theo CWE. Với Devign, commit gốc được đối chiếu khi có nguồn. Mỗi cặp nhận một trong ba phán quyết: giữ lại, loại bỏ, hoặc borderline khi cần ngữ cảnh ngoài hàm để kết luận. Cặp được giữ lại phải kèm một câu tóm tắt cơ chế sửa lỗi cụ thể, gọi là \emph{tóm tắt sửa lỗi đã xác minh}, ví dụ ``chỉ số 0x200 vượt quá mảng 0x80 phần tử, đổi phép so sánh \texttt{>} thành \texttt{>=} để chặn truy cập ngoài biên trước khi đọc''. Cũng như hai lượt duyệt của B3, việc kiểm định ngữ nghĩa do một trợ lý AI thực hiện theo bộ tiêu chí cố định, nhưng khác B3 ở chỗ trợ lý đọc và lập luận trên toàn bộ diff thay vì áp luật trên token. Để quy trình có thể được tái lập mà không cần trợ lý, năm tiêu chí này và phần rà soát thủ công của Giai đoạn 3 được viết lại thành một bộ luật tất định, trình bày ở Phụ lục~\ref{app:luat_lam_sach}.
 
-Với ReVeal, cả 781 ứng viên đều được kiểm định: 174 cặp được giữ, 85 cặp borderline và 522 cặp bị loại \cite{KQCleanReveal}. Với Devign, do giới hạn thời gian, phạm vi kiểm định được chốt ở 1.536 cặp đầu tiên, gồm toàn bộ 215 cặp B3 còn lại sau Giai đoạn 1 và 1.321 cặp dựng từ commit: 361 cặp được giữ, 52 cặp borderline và 1.123 cặp bị loại. 5.552 cặp còn lại chưa được kiểm định và không được dùng \cite{KQCleanDevign}.
+Với ReVeal, cả 781 ứng viên đều được kiểm định: 174 cặp được giữ, 85 cặp borderline và 522 cặp bị loại\kq{GRACE_CalibratedRAG/reveal_pair_cleaning/output/cleaning_stats.json}. Với Devign, do giới hạn thời gian, phạm vi kiểm định được chốt ở 1.536 cặp đầu tiên, gồm toàn bộ 215 cặp B3 còn lại sau Giai đoạn 1 và 1.321 cặp dựng từ commit: 361 cặp được giữ, 52 cặp borderline và 1.123 cặp bị loại. 5.552 cặp còn lại chưa được kiểm định và không được dùng\kq{GRACE_CalibratedRAG/devign_pair_cleaning/output/cleaning_stats.json}.
 
 \subsection{Giai đoạn 3: kiểm định đối kháng và Zero-Defect Gate}
 
@@ -91,13 +91,13 @@ Giai đoạn cuối rà soát lại các cặp đã được giữ theo hướng
 \item không có cặp nào giống nhau sau khi chuẩn hóa token, chứa \texttt{\#line} hay \texttt{\#if 0} trong diff, là hàm kiểm thử hay là bản trích xuất đa hàm,
 \item mọi cặp đều được đánh dấu là bản vá trong cùng hàm, là bản sửa lỗi an ninh rõ ràng, tự chứa, thuộc đúng một trong 14 nhóm và có tóm tắt sửa lỗi.
 \end{itemize}
-Trên ReVeal, Giai đoạn 3 phát hiện thêm 10 cặp lỗi ẩn, gồm 7 bản trích xuất dính nhiều hàm của OpenSSL và PHP, và 3 cặp được giữ với lý do thêm lời gọi giải phóng bộ nhớ nhưng hàm được gọi thực chất không giải phóng gì. Trên Devign, giai đoạn này loại thêm 13 cặp, gồm 9 cặp trùng hàm có lỗ hổng giữa hai nguồn ứng viên, 3 cặp chứa \texttt{\#if 0} hoặc macro nối dòng và 1 cặp trùng với split đánh giá sau khi bỏ chú thích, đồng thời chuyển 23 cặp trích xuất cụt hoặc mất cân bằng ngoặc sang borderline. Kết quả cuối cùng là 162 cặp sạch cho ReVeal và 325 cặp sạch cho Devign, cả hai đều đạt mọi bất biến \cite{KQCleanReveal,KQCleanDevign}. Bảng~\ref{tab:cbdf_pheulocs} tóm tắt phễu lọc, và Bảng~\ref{tab:cbdf_cwe} cho phân bố các cặp sạch theo nhóm điểm yếu.
+Trên ReVeal, Giai đoạn 3 phát hiện thêm 10 cặp lỗi ẩn, gồm 7 bản trích xuất dính nhiều hàm của OpenSSL và PHP, và 3 cặp được giữ với lý do thêm lời gọi giải phóng bộ nhớ nhưng hàm được gọi thực chất không giải phóng gì. Trên Devign, giai đoạn này loại thêm 13 cặp, gồm 9 cặp trùng hàm có lỗ hổng giữa hai nguồn ứng viên, 3 cặp chứa \texttt{\#if 0} hoặc macro nối dòng và 1 cặp trùng với split đánh giá sau khi bỏ chú thích, đồng thời chuyển 23 cặp trích xuất cụt hoặc mất cân bằng ngoặc sang borderline. Kết quả cuối cùng là 162 cặp sạch cho ReVeal và 325 cặp sạch cho Devign, cả hai đều đạt mọi bất biến\kqq{GRACE_CalibratedRAG/devign_pair_cleaning/output/cleaning_stats.json}{GRACE_CalibratedRAG/reveal_pair_cleaning/output/cleaning_stats.json}. Bảng~\ref{tab:cbdf_pheulocs} tóm tắt phễu lọc, và Bảng~\ref{tab:cbdf_cwe} cho phân bố các cặp sạch theo nhóm điểm yếu.
 
 {\footnotesize
 \singlespacing
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedleft\arraybackslash}p{3.3cm}>{\raggedleft\arraybackslash}p{3.3cm}@{}}
-\caption[Phễu lọc của quy trình làm sạch kho cặp lỗi--vá.]{Phễu lọc của quy trình làm sạch kho cặp lỗi--vá \cite{KQCleanReveal,KQCleanDevign}.}\label{tab:cbdf_pheulocs}\\
+\caption[Phễu lọc của quy trình làm sạch kho cặp lỗi--vá.]{Phễu lọc của quy trình làm sạch kho cặp lỗi--vá.}\label{tab:cbdf_pheulocs}\\
 \toprule
 Bước & ReVeal & Devign \\
 \midrule
@@ -123,7 +123,7 @@ Borderline (không dùng) & 87 & 75 \\
 \singlespacing
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.2cm}lrr@{}}
-\caption[Phân bố các cặp sạch theo 14 nhóm điểm yếu.]{Phân bố các cặp sạch theo 14 nhóm điểm yếu \cite{KQCleanReveal,KQCleanDevign}.}\label{tab:cbdf_cwe}\\
+\caption[Phân bố các cặp sạch theo 14 nhóm điểm yếu.]{Phân bố các cặp sạch theo 14 nhóm điểm yếu.}\label{tab:cbdf_cwe}\\
 \toprule
 Nhóm điểm yếu & CWE & ReVeal & Devign \\
 \midrule
@@ -175,7 +175,7 @@ câu định danh $\rightarrow$ khối ví dụ $\rightarrow$ hàm đích $\righ
 \end{center}
 Câu định danh và câu hỏi giữ nguyên như các arm ở Chương~3. Hàm đích được dẫn bằng dòng ``Target C/C++ function to audit:'' và cắt tối đa 3.000 token. Mọi prompt đều được kiểm tra bằng tokenizer của mô hình để tổng độ dài cộng 64 token dự phòng không vượt 8.192 token.
 
-Bố cục này nhắm trực tiếp vào điểm nghẽn thứ nhất. Khi ví dụ đứng trước hàm đích, câu hỏi cuối prompt đi liền sau hàm đích, nên hàm gần câu hỏi nhất là hàm cần kiểm tra chứ không phải hàm ví dụ. Bỏ CPG còn giúp prompt ngắn hơn, tránh đẩy ví dụ hoặc hàm đích vào vùng giữa của một ngữ cảnh dài \cite{Liu2024LostMiddle}, và RQ3 đã cho thấy CPG không cải thiện xếp hạng.
+Bố cục này nhắm trực tiếp vào điểm nghẽn thứ nhất. Khi ví dụ đứng trước hàm đích, câu hỏi cuối prompt đi liền sau hàm đích, nên hàm gần câu hỏi nhất là hàm đích chứ không phải hàm ví dụ. Bỏ CPG còn giúp prompt ngắn hơn, tránh đẩy ví dụ hoặc hàm đích vào vùng giữa của một ngữ cảnh dài \cite{Liu2024LostMiddle}, và RQ3 đã cho thấy CPG không cải thiện xếp hạng.
 
 Bố cục Demo-First cũng có thể dùng với một ví dụ thông thường thay cho cặp lỗi--vá. Cấu hình này được gọi là P0-df: khối ví dụ chính là ví dụ mà module truy xuất của GRACE đã chọn cho B2, tức cùng hàm, cùng nhãn thật, chỉ đổi vị trí và bỏ CPG. Khối ví dụ của P0-df có dạng ``The following is a related example, and it is Vulnerable.'' hoặc ``\ldots and it is Non-vulnerable.'', theo sau là mã của ví dụ, cắt tối đa 1.500 token. Vì giữ nguyên ví dụ của B2, so sánh P0-df với B2 và B2-nocpg tách được riêng tác động của vị trí ví dụ. P0-df còn đóng vai trò nhánh dự phòng của cổng tương đồng ở mục tiếp theo.
 
@@ -211,16 +211,16 @@ g(x) = \mathbb{1}\Bigl[s_{\text{sem}}\bigl(x, c^{*}(x)\bigr) \geq \gamma\Bigr],
 \end{equation}
 với $\gamma = 0{,}25$. Nếu $g(x) = 1$, khối ví dụ là biểu diễn đối lập cô đọng của cặp $c^{*}(x)$ (Mục~\ref{sec:cbdf_bieudien}). Nếu $g(x) = 0$, khối ví dụ là ví dụ thông thường của P0-df (Mục~\ref{sec:cbdf_demofirst}). Trong cả hai trường hợp, bố cục Demo-First được giữ nguyên. Nhờ vậy, cổng tương đồng không bao giờ làm mất ví dụ của hàm đích: nó chỉ chọn giữa một ví dụ chất lượng cao nhưng có độ phủ hẹp và một ví dụ có độ phủ đầy đủ.
 
-Ngưỡng $\gamma = 0{,}25$ được đặt trước khi chạy Pilot và không được điều chỉnh theo kết quả \cite{KQCBScript}. Trên tập Pilot, cổng mở cho 209 trên 500 hàm Devign và 143 trên 500 hàm ReVeal, tức cặp sạch được dùng cho khoảng 42\% và 29\% số hàm đích. Trên toàn bộ split validation, tỷ lệ này là 36,0\% (983 trên 2.732 hàm Devign) và 23,9\% (543 trên 2.273 hàm ReVeal), còn trên split test là 34,4\% (941 trên 2.732) và 23,7\% (538 trên 2.274) \cite{KQCBFullVal,KQCBFullTest}.
+Ngưỡng $\gamma = 0{,}25$ được đặt trước khi chạy Pilot và không được điều chỉnh theo kết quả\kq{GRACE_CalibratedRAG/clean_contrastive_df/scripts/build_and_push_cb_pilot.py}. Trên tập Pilot, cổng mở cho 209 trên 500 hàm Devign và 143 trên 500 hàm ReVeal, tức cặp sạch được dùng cho khoảng 42\% và 29\% số hàm đích. Trên toàn bộ split validation, tỷ lệ này là 36,0\% (983 trên 2.732 hàm Devign) và 23,9\% (543 trên 2.273 hàm ReVeal), còn trên split test là 34,4\% (941 trên 2.732) và 23,7\% (538 trên 2.274)\kqq{GRACE_CalibratedRAG/clean_contrastive_df/full_validation/output/cb_full_val_evaluation.json}{GRACE_CalibratedRAG/clean_contrastive_df/full_test/output/cb_full_test_evaluation.json}.
 
 \section{Các cấu hình thực nghiệm}\label{sec:cbdf_cauhinh}
 
-Để biết mỗi thành phần đóng góp như thế nào, em dựng các cấu hình bỏ dần thành phần, liệt kê ở Bảng~\ref{tab:cbdf_cauhinh}. Mọi cấu hình đều dùng cùng mô hình, cùng câu định danh và câu hỏi, cùng cách đọc điểm như các arm ở Chương~3.
+Để biết mỗi thành phần đóng góp như thế nào, dự án dựng các cấu hình bỏ dần thành phần, liệt kê ở Bảng~\ref{tab:cbdf_cauhinh}. Mọi cấu hình đều dùng cùng mô hình, cùng câu định danh và câu hỏi, cùng cách đọc điểm như các arm ở Chương~3.
 
 {\small
 \singlespacing
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{11.4cm}@{}}
-\caption[Các cấu hình thực nghiệm của phương pháp đề xuất.]{Các cấu hình thực nghiệm của phương pháp đề xuất \cite{KQCBScript}.}\label{tab:cbdf_cauhinh}\\
+\caption[Các cấu hình thực nghiệm của phương pháp đề xuất.]{Các cấu hình thực nghiệm của phương pháp đề xuất.}\label{tab:cbdf_cauhinh}\\
 \toprule
 Cấu hình & Nội dung prompt \\
 \midrule
@@ -250,7 +250,7 @@ Các so sánh chính được thiết kế như sau. P0-df so với B2-nocpg tá
 
 Phương pháp không có trọng số nào cần huấn luyện, nhưng vẫn có những lựa chọn cần khóa trước khi đánh giá trên split test, gồm cấu hình được chọn và ngưỡng phân loại để tính MCC và F1. Vì chi phí gọi LLM, việc đánh giá được chia thành ba vòng, đều chạy trên Kaggle với hai GPU Tesla T4, cùng phiên bản mô hình, runtime và cách đọc điểm như Chương~3.
 
-\textbf{Vòng Pilot:} Tập Pilot gồm 500 hàm của split validation cho mỗi bộ dữ liệu, được lấy mẫu phân tầng theo nhóm (commit trên Devign, tệp trên ReVeal) với seed cố định, giữ tỷ lệ hàm có lỗ hổng gần như toàn split, gồm 217 hàm (43,4\%) trên Devign thuộc 373 nhóm và 47 hàm (9,4\%) trên ReVeal thuộc 126 nhóm \cite{KQPilotManifest}. Mọi cấu hình ở Bảng~\ref{tab:cbdf_cauhinh} trừ P0-df-flip được chạy trên tập này, cùng với điểm đã có sẵn của B0, B2 và B2-nocpg trên đúng các hàm đó. Vì Pilot là một phần của split validation, MCC và F1 trên Pilot được tính tại ngưỡng cho MCC cao nhất trên chính tập Pilot, nên lạc quan hơn so với khi ngưỡng được khóa trước. Các so sánh trên Pilot vì vậy dựa chủ yếu vào AUROC và AP, vốn không phụ thuộc ngưỡng.
+\textbf{Vòng Pilot:} Tập Pilot gồm 500 hàm của split validation cho mỗi bộ dữ liệu, được lấy mẫu phân tầng theo nhóm (commit trên Devign, tệp trên ReVeal) với seed cố định, giữ tỷ lệ hàm có lỗ hổng gần như toàn split, gồm 217 hàm (43,4\%) trên Devign thuộc 373 nhóm và 47 hàm (9,4\%) trên ReVeal thuộc 126 nhóm\kq{GRACE_CalibratedRAG/pilot/output/pilot_manifest.json}. Mọi cấu hình ở Bảng~\ref{tab:cbdf_cauhinh} trừ P0-df-flip được chạy trên tập này, cùng với điểm đã có sẵn của B0, B2 và B2-nocpg trên đúng các hàm đó. Vì Pilot là một phần của split validation, MCC và F1 trên Pilot được tính tại ngưỡng cho MCC cao nhất trên chính tập Pilot, nên lạc quan hơn so với khi ngưỡng được khóa trước. Các so sánh trên Pilot vì vậy dựa chủ yếu vào AUROC và AP, vốn không phụ thuộc ngưỡng.
 
 \textbf{Vòng Full Validation:} Hai cấu hình trọng tâm là P0-df (cùng đối chứng P0-df-flip) và cấu hình đầy đủ CB-df-gated được chạy trên toàn bộ split validation, gồm 2.732 hàm Devign và 2.273 hàm ReVeal. Ngưỡng $\tau$ của từng cấu hình được chọn trên split validation để MCC lớn nhất, rồi khóa vào một tệp cấu hình trước khi chạy split test; P0-df-flip dùng lại ngưỡng của P0-df.
 

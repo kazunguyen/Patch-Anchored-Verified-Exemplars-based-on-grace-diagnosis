@@ -1,0 +1,28 @@
+% !TeX root = ../main.tex
+% Kho cặp lỗi-vá sạch: phễu ba giai đoạn cho ReVeal và Devign, số lấy từ bảng phễu lọc Chương 4
+\begin{frame}[t]{Kho cặp lỗi--vá sạch: ba giai đoạn}
+\vspace{1.0em}
+\begin{center}
+\begin{tikzpicture}[font=\small,
+    st/.style={draw=uetblue, fill=lightblue, rounded corners=3pt, align=center, text width=2.5cm, minimum height=1.1cm, inner sep=3pt}]
+  \node[st] (s0) at (0,0)    {\textbf{Ứng viên}\\cặp lỗi--vá từ split train};
+  \node[st] (s1) at (3.1,0)  {\textbf{Giai đoạn 1}\\luật cố định, chống rò rỉ};
+  \node[st] (s2) at (6.2,0)  {\textbf{Giai đoạn 2}\\đọc từng diff, 5 tiêu chí};
+  \node[st, draw=fitgreen, fill=softgreen, line width=0.9pt] (s3) at (9.3,0) {\textbf{Giai đoạn 3}\\kiểm định đối kháng};
+  \foreach \a/\b in {s0/s1,s1/s2,s2/s3} \draw[flow] (\a) -- (\b);
+  \node[font=\small\bfseries, anchor=east] at (-1.5,-1.05) {ReVeal};
+  \node[font=\small\bfseries, anchor=east] at (-1.5,-1.6) {Devign};
+  \foreach \x/\r/\d in {0/1.522/7.280, 3.1/781/7.088, 6.2/174/361, 9.3/\textbf{\color{darkgreen}162}/\textbf{\color{darkgreen}325}} {
+    \node at (\x,-1.05) {\r};
+    \node at (\x,-1.6) {\d};
+  }
+\end{tikzpicture}
+\end{center}
+\vspace{0.8em}
+\begin{center}
+Devign: giai đoạn 2 mới đọc được 1.536 trong 7.088 ứng viên
+\end{center}
+\vfill
+\takeaway{Mỗi cặp sạch: cùng một hàm trước và sau khi vá, thay đổi là bản sửa lỗi an ninh rõ ràng}
+\vspace{0.4em}
+\end{frame}

@@ -1,0 +1,44 @@
+% !TeX root = ../main.tex
+% Trang tổng quan: một sơ đồ kiến trúc chiếm trọn trang, theo kiểu 15_kien_truc của LAVE
+\begin{frame}[t]{Kiến trúc PAVE: tổng quan}
+\vfill
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    box/.style={draw=uetblue, fill=lightblue, rounded corners=2pt, align=center, inner sep=3pt, minimum height=0.95cm},
+    vec/.style={draw=uetblue, fill=white, rounded corners=2pt, align=center, inner sep=3pt, minimum height=0.95cm},
+    arr/.style={-{Stealth[length=1.8mm]}, uetblue, thick}
+  ]
+  % Pha làm sạch, một lần
+  \node[vec, text width=2.0cm] (tr) at (2.7,2.5) {Split train};
+  \node[vec, text width=2.2cm] (cl) at (5.8,2.5) {Làm sạch\\3 giai đoạn};
+  \node[vec, text width=2.6cm, draw=fitgreen, line width=1pt] (bank) at (9.1,2.5) {\textbf{Kho cặp sạch}};
+  \draw[arr] (tr) -- (cl); \draw[arr] (cl) -- (bank);
+  \begin{scope}[on background layer]
+    \node[draw=uetblue, fill=lightblue!40, rounded corners=3pt, inner sep=6pt, fit=(tr)(cl)(bank)] (off) {};
+  \end{scope}
+  \node[font=\small\bfseries, text=uetblue, anchor=south] at (off.north) {Làm một lần cho mỗi bộ dữ liệu};
+
+  % Mỗi hàm đích
+  \node[box, text width=1.5cm] (fn) at (0.75,-0.6) {\textbf{Hàm đích}};
+  \node[vec, text width=2.2cm] (ret) at (3.2,-0.6) {Truy xuất\\cặp gần nhất};
+  \node[box, text width=2.0cm, fill=white, draw=accent, line width=1pt] (g) at (5.9,-0.6) {\textbf{Cổng}\\cosine $\geq 0{,}25$?};
+  \node[vec, text width=2.3cm, draw=fitgreen, line width=1pt] (cb) at (8.95,0.45) {Cặp sạch\\+ bản vá};
+  \node[vec, text width=2.3cm, dashed] (p0) at (8.95,-1.65) {Ví dụ thường\\của GRACE};
+  \node[box, text width=2.0cm] (pr) at (11.9,-0.6) {\textbf{Prompt}\\Demo-First};
+  \node[box, text width=2.3cm, fill=uetblue, text=white] (llm) at (14.65,-0.6) {\textbf{Qwen3-Coder}\\xác suất dự đoán};
+
+  \draw[arr] (fn) -- (ret); \draw[arr] (ret) -- (g);
+  \draw[arr] (g.east) -- ++(0.45,0) |- (cb.west);
+  \draw[arr] (g.east) -- ++(0.45,0) |- (p0.west);
+  \node[font=\small\bfseries, text=darkgreen, anchor=south east] at ([xshift=-0.1cm]cb.west) {mở};
+  \node[font=\small\bfseries, text=darkred, anchor=north east] at ([xshift=-0.1cm]p0.west) {đóng};
+  \draw[arr] (cb.east) -- ++(0.35,0) |- (pr.west);
+  \draw[arr] (p0.east) -- ++(0.35,0) |- (pr.west);
+  \draw[arr] (pr) -- (llm);
+  \draw[arr] (bank.south) -- ++(0,-0.4) -| (ret.north);
+\end{tikzpicture}}
+\end{center}
+\vfill
+\end{frame}

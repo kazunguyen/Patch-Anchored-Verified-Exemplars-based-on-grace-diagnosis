@@ -1,0 +1,36 @@
+% !TeX root = ../main.tex
+% RQ2: chỉ đảo nhãn của ví dụ đã đổi dự đoán, gọi lại đúng prompt thì không đổi; dòng dưới tách tác động của mã và nhãn
+\begin{frame}[t]{RQ2, 4: Ví dụ giúp phân biệt, hay kéo dự đoán theo nhãn?}
+\vspace{0.4em}
+\begin{center}
+  {\large Giữ nguyên mã hàm đích và mã ví dụ, \textbf{chỉ đảo nhãn} của ví dụ tương đồng}\\[2pt]
+  {\small\color{titlegray} có lỗ hổng $\leftrightarrow$ không có lỗ hổng}
+\end{center}
+\vspace{0.6em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.30\textwidth}
+    \centering
+    {\fontsize{30}{34}\selectfont\bfseries\color{accent} 20,28\%}\\[6pt]
+    hàm Devign đổi dự đoán
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{2.0cm}
+  \end{column}
+  \begin{column}{0.30\textwidth}
+    \centering
+    {\fontsize{30}{34}\selectfont\bfseries\color{accent} 10,69\%}\\[6pt]
+    hàm ReVeal đổi dự đoán
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{2.0cm}
+  \end{column}
+  \begin{column}{0.30\textwidth}
+    \centering
+    {\fontsize{30}{34}\selectfont\bfseries\color{uetblue} 0}\\[6pt]
+    hàm đổi khi gọi lại đúng prompt
+  \end{column}
+\end{columns}
+
+\vspace{1.6em}
+\takeaway{Ví dụ chỉ kéo dự đoán theo nhãn: LLM phản ứng mạnh với nhãn, không phải do ngẫu nhiên}
+\end{frame}

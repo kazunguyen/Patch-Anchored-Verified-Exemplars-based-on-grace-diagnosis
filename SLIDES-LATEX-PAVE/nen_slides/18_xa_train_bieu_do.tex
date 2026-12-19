@@ -1,0 +1,43 @@
+% !TeX root = ../main.tex
+% Kiểm tra trên các hàm xa split train: Devign theo commit chưa có ở train, ReVeal theo hàm không gần trùng. Biểu đồ trần rồi lớp phủ kết luận
+% Một nhóm ba cột: tâm x, rồi AUROC của B2, P0-df, CB-df-gated (trục y bắt đầu ở 0,40)
+\newcommand{\xagrp}[4]{%
+  \fill[gray!55] (#1-0.75,0) rectangle (#1-0.27,#2-0.40);
+  \fill[accent]  (#1-0.24,0) rectangle (#1+0.24,#3-0.40);
+  \fill[uetblue] (#1+0.27,0) rectangle (#1+0.75,#4-0.40);
+  \node[rotate=90, anchor=west, font=\scriptsize] at (#1-0.51,#2-0.397) {\pgfmathprintnumber[fixed,precision=3,zerofill,use comma]{#2}};
+  \node[rotate=90, anchor=west, font=\scriptsize] at (#1,#3-0.397) {\pgfmathprintnumber[fixed,precision=3,zerofill,use comma]{#3}};
+  \node[rotate=90, anchor=west, font=\scriptsize] at (#1+0.51,#4-0.397) {\pgfmathprintnumber[fixed,precision=3,zerofill,use comma]{#4}};
+}
+\newcommand{\xatrainchart}{%
+\begin{tikzpicture}[x=1cm, y=11cm, font=\scriptsize]
+  \foreach \v/\t in {0.40/{0,40},0.60/{0,60},0.70/{0,70}} {
+    \draw[gray!25] (-0.3,\v-0.40) -- (12.6,\v-0.40);
+    \node[anchor=east] at (-0.3,\v-0.40) {\t};
+  }
+  \draw[dashed, gray!70] (-0.3,0.10) -- (12.6,0.10);
+  \node[anchor=east] at (-0.3,0.10) {0,50};
+  \let\grp\xagrp
+  \grp{1.2}{0.5305}{0.5714}{0.5704}
+  \grp{3.6}{0.5453}{0.4683}{0.4903}
+  \grp{8.4}{0.5662}{0.6351}{0.6611}
+  \grp{10.8}{0.5822}{0.7194}{0.7053}
+  \node[anchor=north, align=center] at (1.2,-0.01) {Toàn bộ test\\2.732 hàm};
+  \node[anchor=north, align=center] at (3.6,-0.01) {Commit chưa có\\ở train, 955 hàm};
+  \node[anchor=north, align=center] at (8.4,-0.01) {Toàn bộ test\\2.274 hàm};
+  \node[anchor=north, align=center] at (10.8,-0.01) {Không gần trùng\\train, 1.978 hàm};
+  \node[font=\small\bfseries, text=uetblue] at (2.4,-0.12) {Devign};
+  \node[font=\small\bfseries, text=uetblue] at (9.6,-0.12) {ReVeal};
+  \draw[gray!50] (6.0,-0.13) -- (6.0,0.33);
+  % chú giải, đặt trên cùng
+  \fill[gray!55] (2.8,0.385) rectangle (3.1,0.40); \node[anchor=west] at (3.15,0.3925) {B2 (GRACE)};
+  \fill[accent]  (5.3,0.385) rectangle (5.6,0.40); \node[anchor=west] at (5.65,0.3925) {P0-df};
+  \fill[uetblue] (7.1,0.385) rectangle (7.4,0.40); \node[anchor=west] at (7.45,0.3925) {CB-df-gated};
+\end{tikzpicture}}
+
+\begin{frame}[t]{AUROC trên các hàm xa split train}
+\vspace{0.1em}
+\begin{center}
+\xatrainchart
+\end{center}
+\end{frame}

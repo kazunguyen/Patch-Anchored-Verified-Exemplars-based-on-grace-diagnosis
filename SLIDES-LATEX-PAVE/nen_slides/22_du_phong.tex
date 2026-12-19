@@ -1,0 +1,58 @@
+% !TeX root = ../main.tex
+% Slide dự phòng sau trang Cảm ơn: bảng hiệu số đầy đủ, kết quả Pilot, nhiễm bẩn dữ liệu
+\begin{frame}[t]{Dự phòng: hiệu số $\Delta$AUROC đầy đủ trên split test}
+\vspace{0.3em}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\toprule
+So sánh & Devign & ReVeal \\
+\midrule
+P0-df $-$ B2 & \ci{$+0{,}0409$}{[$+0{,}0079$; $+0{,}0778$]} & \ci{$+0{,}0689$}{[$+0{,}0269$; $+0{,}1119$]} \\
+P0-df $-$ B0 & \ci{$+0{,}0309$}{[$+0{,}0027$; $+0{,}0614$]} & \ci{$+0{,}0611$}{[$+0{,}0151$; $+0{,}1065$]} \\
+CB-df-gated $-$ P0-df & \ci{$-0{,}0011$}{[$-0{,}0173$; $+0{,}0146$]} & \ci{$+0{,}0260$}{[$+0{,}0052$; $+0{,}0482$]} \\
+CB-df-gated $-$ B2 & \ci{$+0{,}0399$}{[$+0{,}0104$; $+0{,}0707$]} & \ci{$+0{,}0950$}{[$+0{,}0576$; $+0{,}1340$]} \\
+\bottomrule
+\end{tabular}\\[6pt]
+{\small Devign: $\Delta$F1 (CB-df-gated $-$ P0-df) $= -0{,}0364$ [$-0{,}0536$; $-0{,}0197$], ngưỡng khóa 0,04 so với 0,01}
+\end{center}
+\end{frame}
+
+\begin{frame}[t]{Dự phòng: hàm xa split train, hiệu số $\Delta$AUROC}
+\vspace{0.3em}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\toprule
+So sánh & \makecell{Devign, commit chưa có ở train\\955 hàm} & \makecell{ReVeal, không gần trùng\\1.978 hàm} \\
+\midrule
+P0-df $-$ B2 & \ci{$-0{,}0769$}{[$-0{,}1208$; $-0{,}0318$]} & \ci{$+0{,}1372$}{[$+0{,}0806$; $+0{,}1934$]} \\
+CB-df-gated $-$ B2 & \ci{$-0{,}0550$}{[$-0{,}0984$; $-0{,}0114$]} & \ci{$+0{,}1231$}{[$+0{,}0642$; $+0{,}1811$]} \\
+CB-df-gated $-$ P0-df & \ci{$+0{,}0219$}{[$-0{,}0043$; $+0{,}0477$]} & \ci{$-0{,}0141$}{[$-0{,}0434$; $+0{,}0094$]} \\
+\bottomrule
+\end{tabular}\\[6pt]
+{\small Devign: 598 / 1.777 hàm có commit trong train nhận ví dụ P0-df cùng commit.}\\[2pt]
+{\small ReVeal: 296 hàm gần trùng, CB-df-gated hơn P0-df $+0{,}0737$, cả hai dưới GRACE.}
+\end{center}
+\end{frame}
+
+\begin{frame}[t]{Dự phòng: nguy cơ nhiễm bẩn dữ liệu}
+\vspace{0.4em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    {\bfseries\color{darkred} Vì sao có nguy cơ}\\[4pt]
+    {\small Devign (2019), ReVeal (2020): mã từ dự án công khai, dữ liệu trên Hugging Face, trước khi Qwen3-Coder phát hành (7/2025)}\\[4pt]
+    {\small Nhóm Qwen không công bố nguồn dữ liệu hay thời điểm cắt dữ liệu}
+  \end{column}
+  \begin{column}{0.03\textwidth}
+    \centering\dashsep{3.2cm}
+  \end{column}
+  \begin{column}{0.47\textwidth}
+    {\bfseries\color{darkgreen} Bằng chứng gián tiếp}\\[4pt]
+    {\small Chỉ mã nguồn (B0): AUROC 0,5405 / 0,5740, gần ngẫu nhiên}\\[4pt]
+    {\small P0-df-flip vẫn đi theo nhãn sai được ghi: ngữ cảnh chi phối hơn nhãn đã nhớ}\\[4pt]
+    {\small Chưa kiểm tra trực tiếp (Min-K\% Prob)}
+  \end{column}
+\end{columns}
+\end{frame}

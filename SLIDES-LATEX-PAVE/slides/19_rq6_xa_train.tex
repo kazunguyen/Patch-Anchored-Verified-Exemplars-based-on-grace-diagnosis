@@ -1,0 +1,21 @@
+% !TeX root = ../main.tex
+% RQ6 trên các hàm xa split train: Devign theo commit chưa có ở train, ReVeal theo hàm không gần trùng train (Mục 5.4 báo cáo)
+\begin{frame}[t]{RQ6: Lợi ích có giữ được trên hàm xa tập train?}
+\vspace{0.2em}
+\begin{center}
+{\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{12pt}%
+\begin{tabular}{@{}lcc@{}}
+  \toprule
+  $\Delta$AUROC [CI 95\%] & \makecell{Devign\\commit mới} & \makecell{ReVeal\\không gần trùng} \\
+  \midrule
+  P0-df (Demo-First) $-$ GRACE & \ci{\textbf{\color{darkred}$-0{,}0769$}}{[$-0{,}1208$; $-0{,}0318$]} & \ci{\textbf{\color{darkgreen}$+0{,}1372$}}{[$+0{,}0806$; $+0{,}1934$]} \\
+  PAVE $-$ GRACE & \ci{\textbf{\color{darkred}$-0{,}0550$}}{[$-0{,}0984$; $-0{,}0114$]} & \ci{\textbf{\color{darkgreen}$+0{,}1231$}}{[$+0{,}0642$; $+0{,}1811$]} \\
+  \midrule
+  PAVE $-$ P0-df & \ci{\textcolor{gray!65}{$+0{,}0219$}}{[$-0{,}0043$; $+0{,}0477$]} & \ci{\textbf{\color{uetblue}$-0{,}0141$}}{[$-0{,}0434$; $+0{,}0094$]} \\
+  \bottomrule
+\end{tabular}}\\[6pt]
+{\scriptsize \textcolor{darkgreen}{\textbf{xanh lá}}: tốt hơn \quad \textcolor{darkred}{\textbf{đỏ}}: kém hơn \quad \textcolor{uetblue}{\textbf{xanh}}: loại trừ mức tăng từ 0,02 \quad \textcolor{gray!65}{xám}: chưa đủ bằng chứng}
+\end{center}
+\vspace{0.2em}
+\takeaway{\textbf{Chỉ trên ReVeal.} Trên Devign, lợi thế mất ở commit mới.\\ Cặp sạch qua cổng không còn hơn P0-df}
+\end{frame}

@@ -1,0 +1,108 @@
+\chapter{Bộ luật tất định cho hai bước kiểm định thủ công của quy trình làm sạch}\label{app:luat_lam_sach}
+
+Phụ lục này mô tả bộ luật tất định được viết để thay cho hai bước kiểm định thủ công trong quy trình làm sạch kho cặp lỗi--vá (Mục~\ref{sec:cbdf_lamsach}), và đo mức độ bộ luật tái hiện các phán quyết đã dùng trong thực nghiệm. Mọi số liệu dưới đây được tính từ các tệp kết quả lưu trong kho mã nguồn của dự án\kqq{GRACE_CalibratedRAG/rule_review/output/devign_stage2_agreement.json}{GRACE_CalibratedRAG/rule_review/output/stage3_agreement.json}.
+
+\section{Hai bước thủ công và vai trò của bộ luật}
+
+Trong ba giai đoạn làm sạch, Giai đoạn 1, các kiểm tra của Giai đoạn 3 trên Devign và Zero-Defect Gate đều là mã chạy tự động; chạy lại các mã này trên cùng dữ liệu đầu vào cho các tệp kết quả giống hệt từng byte. Hai bước còn lại là thủ công. Bước thứ nhất là Giai đoạn 2 trên cả hai bộ dữ liệu: phán quyết của từng cặp trong tệp \texttt{stage2\_verdicts.jsonl} do một trợ lý AI đọc diff rồi ghi lại, không có mã nào sinh ra. Bước thứ hai là phần thủ công của Giai đoạn 3 trên ReVeal: 13 quyết định trong tệp \texttt{adversarial\_overrides.json}, gồm 10 cặp bị loại, 2 cặp chuyển sang borderline và 1 cặp được đổi nhóm điểm yếu, được đưa ra sau khi rà soát thủ công.
+
+Cũng như hai bộ luật duyệt của B3 trong khóa luận gốc, mỗi bước thủ công được viết lại thành một bộ luật Python tất định\kqq{GRACE_CalibratedRAG/rule_review/semantic_rules.py}{GRACE_CalibratedRAG/rule_review/stage3_rules.py}. Bộ luật không gọi LLM và không dùng số ngẫu nhiên, nên chạy lại trên cùng các cặp luôn cho cùng quyết định; điều này đã được kiểm tra bằng cách chạy lại với hai giá trị \texttt{PYTHONHASHSEED} khác nhau và so sánh các tệp kết quả. Khác với B3, bộ luật được viết sau khi các phán quyết đã có, nên kho cặp sạch dùng trong thực nghiệm ở Chương~5 vẫn là kho dựng từ phán quyết của trợ lý. Bộ luật có hai vai trò: cho phép người khác chạy lại toàn bộ quy trình làm sạch mà không cần trợ lý, và đo xem phán quyết của trợ lý có thể quy về các luật cố định đến mức nào.
+
+\section{Luật cho Giai đoạn 2}\label{sec:app_luat_gd2}
+
+Mỗi cặp được biến thành một diff theo dòng. Mã của hai hàm được bỏ chú thích, mỗi dòng được tách thành dãy token C, rồi hai dãy dòng được so bằng lớp \texttt{SequenceMatcher} của thư viện chuẩn Python để lấy các đoạn thay đổi. Các dòng chỉ thay đổi định danh cấu hình, gỡ lỗi hoặc tính năng, như \texttt{CONFIG\_*}, \texttt{HAVE\_*}, \texttt{trace\_*}, \texttt{DPRINTF} hay \texttt{bit\_depth}, được bỏ khỏi diff. Năm tiêu chí của Giai đoạn 2 được viết thành các luật sau:
+\begin{itemize}
+\item \textbf{Cùng một hàm:} tên hàm của hai phiên bản trùng nhau, chữ ký hàm không đổi và tên hàm không phải tên hàm kiểm thử. Chữ ký đổi, chẳng hạn thêm tham số, được coi là tái cấu trúc API.
+\item \textbf{Thay đổi tối thiểu và tự chứa:} diff có không quá 30 dòng thay đổi trong không quá 5 đoạn, và bằng chứng sửa lỗi không chỉ dựa vào một lời gọi hàm được định nghĩa ngoài hàm đang xét.
+\item \textbf{Không đảo chiều bảo mật:} diff không chỉ xóa một điều kiện bảo vệ mà không thêm gì để thay thế.
+\item \textbf{Sửa lỗi an ninh rõ ràng:} diff chứa ít nhất một mẫu sửa lỗi trong Bảng~\ref{tab:app_mau_sua}. Mỗi mẫu có trọng số 3 nếu là dấu hiệu mạnh, chẳng hạn thêm điều kiện kèm lệnh thoát, và 1 hoặc 2 nếu yếu hơn, chẳng hạn điều kiện không kèm lệnh thoát.
+\item \textbf{Đúng một nhóm điểm yếu:} khi diff khớp nhiều nhóm, nhóm được chọn là nhóm có từ khóa xuất hiện trong commit message; nếu không có, chọn nhóm có tổng trọng số lớn nhất, và khi hòa thì theo một thứ tự ưu tiên cố định giữa 14 nhóm.
+\end{itemize}
+
+{\footnotesize
+\singlespacing
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{8.1cm}>{\raggedright\arraybackslash}p{6.7cm}@{}}
+\caption[Các mẫu sửa lỗi được bộ luật nhận diện trên diff.]{Các mẫu sửa lỗi được bộ luật nhận diện trên diff và nhóm điểm yếu tương ứng. Tên nhóm được giữ như trong mã nguồn.}\label{tab:app_mau_sua}\\
+\toprule
+Mẫu trên diff & Nhóm điểm yếu \\
+\midrule
+\endfirsthead
+\toprule
+Mẫu trên diff & Nhóm điểm yếu \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Thêm điều kiện so sánh với đại lượng kích thước, độ dài, chỉ số hoặc số byte còn lại; thêm \texttt{FFMIN}, \texttt{av\_clip} hoặc mặt nạ địa chỉ; trừ độ dài đi phần đã đọc & \texttt{bounds\_check} \\
+Đổi \texttt{<} thành \texttt{<=} (hoặc ngược lại) trong điều kiện biên, thêm \texttt{+ 1} hoặc \texttt{- 1} & \texttt{off\_by\_one\_boundary} \\
+Thay \texttt{strcpy}, \texttt{sprintf}, \texttt{memcpy} bằng hàm có giới hạn độ dài; cộng thêm phần đệm hoặc lấy giá trị lớn hơn khi cấp phát; đổi kích thước mảng & \texttt{buffer\_size\_or\_unsafe\_copy} \\
+Thêm điều kiện \texttt{== NULL}, \texttt{!p}, hoặc điều kiện bọc quanh lệnh dùng con trỏ & \texttt{null\_pointer\_dereference} \\
+Đổi kiểu số nguyên của biến, thêm ép kiểu sang kiểu rộng hơn, thêm điều kiện với \texttt{INT\_MAX} hay \texttt{SIZE\_MAX} & \texttt{integer\_overflow\_signedness} \\
+Gán \texttt{NULL} cho con trỏ sau khi giải phóng, đổi \texttt{av\_free} thành \texttt{av\_freep}, dời lời gọi giải phóng & \texttt{use\_after\_free\_double\_free} \\
+Thêm lời gọi giải phóng tài nguyên (\texttt{free}, \texttt{*\_unref}, \texttt{close}, \texttt{*\_destroy}) & \texttt{memory\_resource\_leak} \\
+Thêm \texttt{memset(\ldots, 0, \ldots)}, cấp phát có khởi tạo 0, gán giá trị đầu cho biến khai báo chưa khởi tạo & \texttt{uninitialized\_memory} \\
+Thêm điều kiện kết thúc theo EOF trong vòng lặp & \texttt{infinite\_loop\_resource\_exhaustion} \\
+Thêm kiểm tra giá trị trả về (\texttt{ret < 0}) của lời gọi đã có từ trước & \texttt{error\_return\_check} \\
+Thêm kiểm tra kiểu, định dạng, phiên bản; thay \texttt{abort()} hoặc \texttt{assert(0)} bằng trả về lỗi & \texttt{input\_or\_type\_validation} \\
+Thêm điều kiện về quyền, chủ sở hữu, đường dẫn; dùng biến thể \texttt{Safe*} của hàm & \texttt{auth\_access\_or\_path\_validation} \\
+Đưa chuỗi định dạng về hằng \texttt{"\%s"}, thêm hàm thoát hoặc trích dẫn chuỗi & \texttt{format\_string\_or\_injection} \\
+Thêm lời gọi khóa, mutex hoặc thao tác nguyên tử & \texttt{concurrency\_race\_or\_locking} \\
+\end{longtable}
+}
+
+Kiểm tra giá trị trả về của một hàm mới được thay vào chỗ một API cũ không được tính là mẫu sửa lỗi, vì đó là dấu hiệu của việc chuyển đổi API. Phán quyết cuối cùng được quyết định khác nhau trên hai bộ dữ liệu, vì chỉ Devign có commit sửa lỗi:
+\begin{itemize}
+\item \textbf{Devign:} commit message được lấy từ bản vá đã tải về, sau khi bỏ các dòng ký tên như \texttt{Signed-off-by}. Cặp bị loại nếu tiêu đề commit cho thấy việc bảo trì, như \textit{Revert}, \textit{refactor}, \textit{warning}, \textit{compiler}, \textit{cleanup}, \textit{convert}, \textit{move}, \textit{rename}, \textit{simplify} hay \textit{split}. Cặp được giữ nếu diff có mẫu sửa lỗi và tiêu đề commit có từ chỉ điểm yếu, như \textit{overflow}, \textit{out of bounds}, \textit{use after free}, \textit{null pointer}, \textit{leak}, \textit{crash}, \textit{uninitialized}, \textit{CVE} hay các cụm kiểm tra kích thước, độ dài, chỉ số. Cặp là borderline nếu diff có mẫu sửa lỗi nhưng từ chỉ điểm yếu chỉ nằm trong phần thân commit. Các trường hợp còn lại bị loại.
+\item \textbf{ReVeal:} không có commit, nên cặp được giữ khi diff có mẫu sửa lỗi trọng số 3, là borderline khi chỉ có mẫu trọng số 2 hoặc bằng chứng phụ thuộc hàm ngoài, và bị loại trong các trường hợp còn lại.
+\item \textbf{Bản vá rò rỉ bộ nhớ:} trên cả hai bộ dữ liệu, cặp chỉ có mẫu giải phóng tài nguyên bị loại, trừ khi commit cho thấy rò rỉ có thể bị kẻ tấn công lặp lại, chẳng hạn có các từ \textit{guest}, \textit{malicious}, \textit{crafted}, \textit{remote}, \textit{DoS} hoặc \textit{CVE}. Luật này phản ánh việc trợ lý loại phần lớn bản vá rò rỉ trên nhánh lỗi hoặc nhánh dọn dẹp, vốn chỉ xảy ra một lần.
+\end{itemize}
+
+\section{Mức khớp với phán quyết của trợ lý ở Giai đoạn 2}
+
+Để tránh viết luật khớp riêng với từng cặp, các cặp đã được trợ lý kiểm định được chia làm hai nửa theo tính chẵn lẻ của mã băm SHA-256 của mã cặp. Chỉ nửa phát triển được xem khi viết và chỉnh luật; nửa còn lại chỉ được dùng để đo. Bảng~\ref{tab:app_khop_gd2} cho mức khớp trên nửa giữ lại và trên toàn bộ các cặp đã kiểm định. Kappa ba phán quyết trên nửa phát triển (0,3005 với Devign, 0,4695 với ReVeal) chỉ cao hơn nửa giữ lại khoảng 0,05, nên bộ luật không bị khớp quá mức với nửa phát triển.
+
+\begin{table}[H]
+\centering
+\small
+\caption[Mức khớp giữa bộ luật và phán quyết của trợ lý ở Giai đoạn 2.]{Mức khớp giữa bộ luật và phán quyết của trợ lý ở Giai đoạn 2. Kappa là chỉ số kappa của Cohen; ``giữ/không giữ'' gộp borderline và loại thành một lớp. Precision và Recall tính trên lớp giữ, coi phán quyết của trợ lý là nhãn.}\label{tab:app_khop_gd2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Devign} & \multicolumn{2}{c}{ReVeal} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Nửa giữ lại & Toàn bộ & Nửa giữ lại & Toàn bộ \\
+\midrule
+Số cặp & 792 & 1.536 & 403 & 781 \\
+Accuracy (3 phán quyết) & 0,7008 & 0,7161 & 0,7345 & 0,7516 \\
+Kappa (3 phán quyết) & 0,2442 & 0,2709 & 0,4174 & 0,4421 \\
+Kappa (giữ/không giữ) & 0,2671 & 0,2955 & 0,4936 & 0,4893 \\
+Precision của lớp giữ & 0,5657 & 0,5800 & 0,7679 & 0,7455 \\
+Recall của lớp giữ & 0,2947 & 0,3213 & 0,4674 & 0,4713 \\
+Cùng nhóm điểm yếu khi cả hai cùng giữ & 0,5179 & 0,5259 & 0,4651 & 0,4756 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bộ luật đồng thuận với trợ lý chủ yếu ở các cặp bị loại: trong số các cặp trợ lý loại, bộ luật cũng loại 975 trên 1.123 cặp của Devign và 486 trên 522 cặp của ReVeal. Ngược lại, bộ luật chỉ giữ lại 116 trên 361 cặp trợ lý giữ ở Devign và 82 trên 174 cặp ở ReVeal. Phần lớn các cặp bị bỏ sót là cặp mà diff không khớp mẫu nào trong Bảng~\ref{tab:app_mau_sua}: 116 trên 245 cặp bỏ sót của Devign và 55 trên 92 cặp của ReVeal. Ý nghĩa an ninh của những bản vá này chỉ thấy được khi hiểu ngữ nghĩa của mã, trong khi bộ luật chỉ nhận ra các mẫu bề mặt. Phần còn lại chủ yếu bị bộ luật xếp vào borderline (41 cặp của Devign, 28 cặp của ReVeal), bị luật bản vá rò rỉ loại (27 cặp của Devign), hoặc có mẫu sửa lỗi nhưng tiêu đề commit không nêu điểm yếu (39 cặp của Devign). Kappa ở mức thấp trên Devign và trung bình trên ReVeal cho thấy phán quyết của trợ lý không quy được hoàn toàn về các luật cố định.
+
+\section{Luật cho phần thủ công của Giai đoạn 3}
+
+Phần thủ công của Giai đoạn 3 trên ReVeal được viết thành năm luật, áp dụng lên các cặp được giữ sau Giai đoạn 2:
+\begin{itemize}
+\item \textbf{A1, bản trích xuất hỏng:} một trong hai hàm chứa macro nối token \texttt{\#\#} hoặc \texttt{\#include}, không kết thúc bằng dấu \texttt{\}}, hoặc có nhiều hơn một thân hàm ở mức ngoài cùng. Cặp bị loại.
+\item \textbf{A2, bản sao của cặp đã giữ:} cặp có cùng tên hàm và cùng các dòng thay đổi với một cặp đã giữ có mã ngắn hơn, tức là một phiên bản khác của cùng tệp. Cặp bị loại.
+\item \textbf{A3, lời gọi giải phóng không giải phóng gì:} cặp thuộc nhóm \texttt{memory\_resource\_leak} mà mọi lời gọi giải phóng mới thêm đều được định nghĩa trong kho hàm train bằng một hàm không gọi bất kỳ hàm giải phóng nào. Cặp bị loại. Nếu không tìm thấy định nghĩa của hàm được gọi, phán quyết của Giai đoạn 2 được giữ nguyên.
+\item \textbf{A4, cần định nghĩa ngoài hàm:} thay đổi chỉ là đổi một macro viết hoa sang macro khác, hoặc chỉ đổi kiểu số nguyên của biến, nên muốn kết luận phải biết định nghĩa của macro hoặc kiểu dữ liệu ở ngoài hàm. Cặp chuyển sang borderline.
+\item \textbf{A5, đồng bộ nhóm điểm yếu:} một lời gọi được thay bằng biến thể an toàn có tên dạng \texttt{Safe*}, \texttt{*\_safe} hoặc \texttt{secure\_*}. Cặp được xếp vào nhóm \texttt{auth\_access\_or\_\allowbreak path\_validation}.
+\end{itemize}
+Áp dụng lên 174 cặp trợ lý giữ ở Giai đoạn 2, năm luật sinh đúng 13 quyết định, trùng hoàn toàn với 13 quyết định thủ công: A1 loại 7 cặp, A3 loại 3 cặp, A4 chuyển 2 cặp sang borderline và A5 đổi nhóm 1 cặp, không thừa và không thiếu quyết định nào. Kho thu được gồm đúng 162 cặp và cùng nhóm điểm yếu với kho sạch chính thức của ReVeal. Vì các luật được viết sau khi đã biết 13 quyết định và chỉ có 13 trường hợp, phép so sánh này không có nửa giữ lại như ở Giai đoạn 2. Trong lúc viết, hai phiên bản đầu của luật đã đánh dấu nhầm các cặp hợp lệ: ngưỡng độ dài 8.000 ký tự trong A1 gắn cờ cả những hàm dài nhưng nguyên vẹn, và A2 coi hai hàm khác tên nhận cùng một bản vá là bản sao; cả hai luật đã được sửa thành dạng trên.
+
+\section{Kho cặp khi cả hai bước đều dùng luật}
+
+Khi thay cả Giai đoạn 2 và phần thủ công của Giai đoạn 3 bằng bộ luật, toàn bộ quy trình làm sạch trở thành tự động. Trên ReVeal, kho thu được có 100 cặp, trong đó 74 cặp thuộc kho sạch chính thức; như vậy bộ luật thu lại 45,7\% kho chính thức, và 74\% kho của bộ luật nằm trong kho chính thức. Trên Devign, bộ luật chạy được trên toàn bộ 7.088 ứng viên, kể cả 5.552 cặp trợ lý chưa kiểm định: Giai đoạn 2 giữ 920 cặp, và sau các kiểm tra của Giai đoạn 3 còn 782 cặp. Trong số này, 183 cặp thuộc phần trợ lý đã kiểm định, với 101 cặp (55,2\%) trùng kho sạch chính thức, và 599 cặp đến từ phần chưa kiểm định\kq{GRACE_CalibratedRAG/rule_review/output/devign_rule_clean_pairs.jsonl}. Các kho này chưa được dùng để chạy lại LLM, nên mọi kết quả ở Chương~5 vẫn ứng với kho sạch chính thức.
+
+\section{Giới hạn của bộ luật}
+
+Bộ luật chỉ xét các mẫu bề mặt trên diff và, với Devign, trên commit message. Vì vậy nó tái lập được chính xác phần thủ công của Giai đoạn 3, nhưng ở Giai đoạn 2 chỉ đồng thuận với trợ lý ở mức thấp đến trung bình. Người muốn có đúng kho 162 cặp của ReVeal và 325 cặp của Devign cần dùng tệp phán quyết đã lưu của Giai đoạn 2 làm đầu vào; khi đó mọi bước còn lại, kể cả Giai đoạn 3, đều chạy lại được bằng mã. Bộ luật cho phép dựng độc lập một kho tương tự mà không cần trợ lý, nhưng chất lượng của kho này, cũng như của kho chính thức, chưa được chuyên gia bảo mật kiểm tra lại.
