@@ -1,4 +1,4 @@
-# Kịch bản trình bày Dự án khoa học (INT3131): PAVE (khoảng 10–12 phút)
+# Kịch bản trình bày Dự án khoa học (INT3131): PAVE (khoảng 13 phút)
 
 Bộ slide chính [main.pdf](main.pdf) gồm `24` trang (`19` trang nội dung và `5` trang mục lục chuyển phần). Slide dự phòng cho hỏi đáp nằm trong [nen.pdf](nen.pdf) (`6` trang).
 
@@ -8,12 +8,12 @@ Tốc độ nói tham chiếu: khoảng `150` tiếng/phút (đo theo nhịp đ�
 
 | Phần | Slide | Nội dung | Số tiếng | Thời lượng (~150 tiếng/phút) |
 | :--- | :--- | :--- | ---: | :--- |
-| 1. Đặt vấn đề | 1–5 | Bài toán, GRACE, lý do tái lập và RQ | 445 | ~2 phút 58 giây |
-| 2. Tái lập và chẩn đoán | 6–11 | Phạm vi, RQ1–RQ5, chiều nhãn và nhiễu cặp | 409 | ~2 phút 43 giây |
-| 3. Phương pháp PAVE | 12–17 | Ý tưởng, kiến trúc, Demo-First, kho sạch, ví dụ thật | 344 | ~2 phút 17 giây |
+| 1. Đặt vấn đề | 1–5 | Bài toán, GRACE, lý do tái lập và RQ | 650 | ~4 phút 20 giây |
+| 2. Tái lập và chẩn đoán | 6–11 | Phạm vi, RQ1–RQ5, chiều nhãn và nhiễu cặp | 536 | ~3 phút 34 giây |
+| 3. Phương pháp PAVE | 12–17 | Ý tưởng, kiến trúc, Demo-First, kho sạch, ví dụ thật | 347 | ~2 phút 19 giây |
 | 4. Đánh giá | 18–20 | RQ6 trên tập test và trên hàm xa tập train | 196 | ~1 phút 18 giây |
-| 5. Kết luận | 21–24 | Đóng góp, hạn chế, hướng phát triển, cảm ơn | 188 | ~1 phút 15 giây |
-| **Tổng cộng** | **24** | **19 slide nội dung + 5 slide mục lục** | **1.582** | **~10 phút 32 giây** (cả chuyển slide ~11 phút) |
+| 5. Kết luận | 21–24 | Đóng góp, hạn chế, hướng phát triển, cảm ơn | 191 | ~1 phút 16 giây |
+| **Tổng cộng** | **24** | **19 slide nội dung + 5 slide mục lục** | **1.920** | **~12 phút 48 giây** (cả chuyển slide ~13 phút 30 giây) |
 
 ---
 
@@ -21,7 +21,9 @@ Tốc độ nói tham chiếu: khoảng `150` tiếng/phút (đo theo nhịp đ�
 
 ### Trang 1 -- Tiêu đề *(chép và chỉnh từ script KLTN)*
 
-> Em kính chào các thầy cô. Em là Nguyễn Quang Dũng. Hôm nay em xin trình bày báo cáo Dự án khoa học với đề tài: Tái lập, chẩn đoán GRACE và dựng lại ví dụ minh họa từ bản vá đã kiểm chứng cho phát hiện lỗ hổng mã nguồn bằng mô hình ngôn ngữ lớn.
+> Em kính chào các thầy cô.
+> Em là Nguyễn Quang Dũng.
+> Hôm nay em xin trình bày dự án khoa học của em, với chủ đề: Tái lập, chẩn đoán GRACE và dựng lại ví dụ minh họa từ bản vá đã kiểm chứng cho phát hiện lỗ hổng mã nguồn bằng mô hình ngôn ngữ lớn.
 
 ### Trang 2 -- Mục lục: Đặt vấn đề
 
@@ -29,10 +31,11 @@ Tốc độ nói tham chiếu: khoảng `150` tiếng/phút (đo theo nhịp đ�
 
 ### Trang 3 -- Phát hiện lỗ hổng ở cấp hàm *(chép nguyên từ script KLTN)*
 
+> Trong bối cảnh các hệ thống phần mềm ngày càng phát triển, các lỗ hổng bảo mật xuất hiện cũng nhiều hơn. Một bộ phận các lỗ hổng bảo mật nằm ngay trong mã nguồn từng hàm
 > Vậy khi có bài toán đặt ra là: cho một hàm C/C++, phân loại hàm đó có lỗ hổng hay không, và có định lượng được xác suất hàm đó có lỗ hổng không.
 >
 > Hướng phổ biến hiện nay là học sâu, nhưng mắc hai điểm yếu:
-> - tốn nhiều chi phí tài nguyên và thời gian huấn luyện, ví dụ IVDetect mất gần 9 ngày 23 giờ trên Big-Vul,
+> - tốn nhiều chi phí tài nguyên và thời gian huấn luyện,
 > - và cần nhiều dữ liệu gán nhãn sạch.
 >
 > In-context Learning tránh được cả hai vì không cần huấn luyện, chỉ đưa ví dụ và dữ kiện vào prompt để LLM học trong ngữ cảnh.
@@ -41,7 +44,10 @@ Tốc độ nói tham chiếu: khoảng `150` tiếng/phút (đo theo nhịp đ�
 
 > GRACE là một trong những phương pháp nổi bật của hướng nghiên cứu này, khi đã được trích dẫn hơn 300 lần trong các bài báo khác nhau.
 >
-> Với mỗi hàm đích, GRACE tạo 2 luồng thông tin: truy xuất từ tập train một ví dụ tương đồng gồm mã nguồn và nhãn, và dựng đồ thị thuộc tính mã nguồn CPG gồm danh sách nút và cạnh; ghép vào prompt rồi nhờ GPT-4 phân loại.
+> Với mỗi hàm đích, GRACE tạo 2 luồng thông tin:
+> - truy xuất từ tập train đã gán nhãn một ví dụ tương đồng, gồm mã nguồn và nhãn có hay không có lỗ hổng của ví dụ,
+> - dựng đồ thị thuộc tính mã nguồn của hàm đích, gọi tắt là CPG, gồm danh sách nút và danh sách cạnh,
+> ghép vào prompt rồi nhờ một mô hình LLM, ở đây là GPT-4 phân loại.
 >
 > Bài báo công bố F1 tốt hơn các phương pháp học sâu được dùng để đối chứng, và cả 2 luồng thông tin đều có đóng góp vào kết quả chung.
 
@@ -49,13 +55,18 @@ Tốc độ nói tham chiếu: khoảng `150` tiếng/phút (đo theo nhịp đ�
 
 > Tuy tác giả đã công bố mã nguồn, nhưng em vẫn cần tái lập và chẩn đoán lại GRACE vì nghiên cứu còn để ngỏ ba điểm sau.
 >
-> **Thứ nhất**, GRACE chỉ được thử với GPT-4, một LLM đóng, nay đã ngừng cung cấp. Vì vậy em đặt câu hỏi liệu lợi thế của GRACE có tái lập được trên một LLM mã nguồn mở hay không.
+> **Thứ nhất**, GRACE chỉ được thử với GPT-4, một LLM đóng, nay đã ngừng cung cấp.
+> Vì vậy, điều em đặt ra là liệu lợi thế của GRACE có tái lập được trên một môi trường thực nghiệm mới, với một LLM mã nguồn mở hay không.
 >
-> **Thứ hai**, bài báo chỉ cho thấy đóng góp của mỗi luồng thông tin, chưa tách được thành phần nào gây tác động, chẳng hạn ví dụ giúp phân biệt tốt hơn hay chỉ kéo dự đoán theo nhãn.
+> **Thứ hai**, bài báo chỉ cho thấy đóng góp của mỗi luồng thông tin vào kết quả của GRACE, chưa cho thấy thành phần nào của luồng gây tác động, chẳng hạn ví dụ tương đồng giúp LLM phân biệt tốt hơn, hay chỉ kéo dự đoán theo nhãn.
 >
-> **Thứ ba**, GRACE luôn đặt ví dụ ở cuối prompt và không kiểm tra ví dụ có đúng không. Từ đó là RQ6: dựng lại vị trí, chất lượng và điều kiện dùng ví dụ có giúp LLM phân biệt tốt hơn không.
+> **Thứ ba**, GRACE chỉ thử một cách đặt ví dụ vào prompt: ví dụ luôn ở cuối prompt, và không kiểm tra ví dụ có đúng không.
+> Vì vậy, em đặt ra câu hỏi RQ6: dựng lại vị trí, chất lượng và điều kiện dùng ví dụ có giúp LLM phân biệt tốt hơn hay không. Đó là câu hỏi dẫn tới cải tiến của em.
 >
-> Đồng thời, thay vì đọc nhãn rời, em lấy logit của hai token trả lời để tính xác suất dự đoán, rồi xếp các hàm từ cao xuống thấp.
+> Ngoài ra, GRACE chưa định lượng được xác suất một hàm có lỗ hổng, vì chỉ lấy câu trả lời có hoặc không từ phản hồi của LLM, rồi tính các chỉ số như F1 trên các nhãn đó.
+> Nhưng F1 cao chưa chắc là mô hình phân biệt tốt: trên test Devign, luôn đoán có lỗ hổng đã đạt F1 62,95%.
+> Vì vậy, thay vì đọc nhãn, em lấy logit, tức điểm thô LLM tính cho các token trong bộ từ vựng trước khi phản hồi, rồi tính ra xác suất dự đoán, tức xác suất mô hình cho rằng hàm đích có lỗ hổng.
+> Sắp các hàm theo xác suất này từ cao xuống thấp, ta được một bảng xếp hạng: mô hình càng tốt thì hàm có lỗ hổng càng nằm ở phía trên.
 
 ---
 
@@ -67,30 +78,32 @@ Tốc độ nói tham chiếu: khoảng `150` tiếng/phút (đo theo nhịp đ�
 
 ### Trang 7 -- Phạm vi tái lập *(chép nguyên từ script KLTN)*
 
-> Trước hết, em tái lập GRACE kết hợp bài báo gốc và mã nguồn tác giả.
+> Để trả lời các câu hỏi nghiên cứu ở trên, trước hết em tái lập GRACE trên nền tảng kết hợp mô tả trong bài báo gốc và mã nguồn các tác giả công bố.
 >
-> Sau đó em chủ động thay đổi:
+> Từ đó, em chủ động thay đổi một số điểm:
 > - thay GPT-4 bằng Qwen3-Coder,
-> - đánh giá trên toàn bộ tập test,
-> - dựa trên xác suất từ logit thay vì nhãn rời,
-> - đo bằng AUROC, AP cho xếp hạng và MCC cho phân loại, kèm khoảng tin cậy 95%,
-> - và thử 15 cấu hình prompt chia làm 4 nhóm như bảng dưới.
+> - chạy đánh giá: trên toàn bộ tập test,
+> - dựa trên xác suất dự đoán từ logit thay vì đọc nhãn từ phản hồi,
+> - bằng AUROC, AP đo khả năng xếp hạng và MCC đo khả năng phân loại, kèm khoảng tin cậy,
+> - và thực hiện nhiều phép thử biến đổi hai luồng thông tin hơn, tổng cộng 15 cấu hình prompt chia làm 4 nhóm như bảng bên dưới.
 >
-> Mục tiêu là kiểm tra lợi thế của GRACE và đóng góp từng luồng.
+> Mục đích của những thay đổi này là kiểm tra lợi thế của GRACE có tái lập được không, và mỗi luồng thông tin đóng góp gì vào kết quả.
 
 ### Trang 8 -- RQ1, 3: Lợi thế của đồ thị và ví dụ có tái lập được? *(chép nguyên từ script KLTN)*
 
-> Với RQ1 và RQ3, câu trả lời là không.
-> Trên bản tái lập, thêm đồ thị hay ví dụ đều không làm AUROC tăng đáng kể; ngay cả GRACE đầy đủ cũng không xếp hạng tốt hơn prompt chỉ có mã nguồn.
+> Với Câu hỏi nghiên cứu 1 và 3: lợi thế của đồ thị và ví dụ có tái lập được không.
+> Kết quả thực nghiệm cho thấy thêm đồ thị hay ví dụ đều không làm AUROC, tức khả năng xếp hạng của mô hình, tăng đáng kể.
+> Vậy câu trả lời là không: lợi thế mà bài báo công bố cho GRACE khi có đồ thị và ví dụ không được tái lập trong điều kiện thực nghiệm này.
 >
-> Ví dụ tương đồng chỉ khiến LLM đoán có lỗ hổng nhiều hơn gần 19 điểm phần trăm trên cả hai bộ, chứ không giúp phân biệt tốt hơn.
+> Ví dụ tương đồng chỉ khiến LLM đoán có lỗ hổng nhiều hơn hẳn, chứ không giúp xếp hạng tốt hơn.
 
 ### Trang 9 -- RQ2, 4: Ví dụ giúp phân biệt, hay kéo dự đoán theo nhãn? *(chép nguyên từ script KLTN)*
 
-> Với RQ2 và 4, em hỏi ví dụ giúp LLM phân biệt tốt hơn, hay chỉ kéo dự đoán theo nhãn.
-> Trong thử nghiệm giữ nguyên toàn bộ mã, chỉ đảo nhãn của ví dụ tương đồng, tức có lỗ hổng thành không có lỗ hổng và ngược lại, kết quả cho ra là 20,28% số hàm Devign và 10,69% số hàm ReVeal đổi dự đoán, trong khi gọi lại đúng prompt cũ thì không hàm nào đổi.
+> Với RQ2 và 4, em hỏi ví dụ giúp LLM phân biệt tốt hơn, hay chỉ kéo dự đoán theo nhãn. Và như kết luận ở slide trước, ví dụ không giúp xếp hạng tốt hơn. Vậy phần mã hay phần nhãn của ví dụ làm LLM đổi dự đoán?
 >
-> Vậy câu trả lời là ví dụ chỉ kéo dự đoán theo nhãn: LLM phản ứng rất mạnh với nhãn của ví dụ, hoàn toàn không phải do ngẫu nhiên.
+> Trong thử nghiệm giữ nguyên toàn bộ mã, chỉ đảo nhãn trong luồng ví dụ tương đồng, tức có lỗ hổng thành không có lỗ hổng và ngược lại, kết quả cho ra là 20,28% số hàm Devign và 10,69% số hàm ReVeal đổi dự đoán, trong khi gọi lại đúng prompt cũ thì không hàm nào đổi.
+>
+> Vậy câu trả lời là ví dụ chỉ kéo dự đoán theo nhãn: LLM phản ứng rất mạnh với nhãn của ví dụ, việc này hoàn toàn không phải là ngẫu nhiên.
 
 ### Trang 10 -- Nhãn của ví dụ kéo dự đoán theo chiều nào?
 
@@ -182,7 +195,8 @@ Tốc độ nói tham chiếu: khoảng `150` tiếng/phút (đo theo nhịp đ�
 
 ### Trang 24 -- Cảm ơn *(chép và chỉnh từ script KLTN)*
 
-> Phần trình bày của em đến đây là kết thúc. Em xin cảm ơn các thầy cô đã lắng nghe và kính mời các thầy cô đặt câu hỏi ạ.
+> Phần trình bày của em đến đây là kết thúc.
+> Em xin cảm ơn các thầy cô đã lắng nghe và kính mời các thầy cô đặt câu hỏi ạ.
 
 ---
 
