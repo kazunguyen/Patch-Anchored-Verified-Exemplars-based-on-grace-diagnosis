@@ -1,0 +1,52 @@
+{
+  "reveal_stage3_on_assistant_keeps": {
+    "n_stage2_keeps": 174,
+    "n_manual_overrides": 13,
+    "n_rule_overrides": 13,
+    "manual_reproduced_same_action": 13,
+    "manual_missed": [],
+    "rule_extra": {},
+    "rule_overrides_by_rule": {
+      "A3": 3,
+      "A4": 2,
+      "A5": 1,
+      "A1": 7
+    },
+    "pool_with_rule_stage3": 162,
+    "overlap_with_official_pool": 162
+  },
+  "devign_fully_rule_based": {
+    "stage1_candidates": 7088,
+    "stage2_rule_keeps": 920,
+    "stage3_rule_overrides": {
+      "borderline": 94,
+      "reject": 44
+    },
+    "rule_pool": 782,
+    "official_pool": 325,
+    "overlap": 101,
+    "official_pairs_recovered": 0.3108,
+    "rule_pool_pairs_in_official": 0.1292,
+    "rule_pool_within_assistant_reviewed": 183,
+    "rule_pool_from_assistant_unreviewed": 599,
+    "official_pairs_recovered_within_reviewed": 0.3108,
+    "rule_pool_reviewed_pairs_in_official": 0.5519
+  },
+  "reveal_fully_rule_based": {
+    "stage1_candidates": 781,
+    "stage2_rule_keeps": 110,
+    "stage3_rule_overrides": {
+      "borderline": 3,
+      "reject": 7
+    },
+    "rule_pool": 100,
+    "official_pool": 162,
+    "overlap": 74,
+    "official_pairs_recovered": 0.4568,
+    "rule_pool_pairs_in_official": 0.74,
+    "rule_pool_within_assistant_reviewed": 100,
+    "rule_pool_from_assistant_unreviewed": 0,
+    "official_pairs_recovered_within_reviewed": 0.4568,
+    "rule_pool_reviewed_pairs_in_official": 0.74
+  }
+}

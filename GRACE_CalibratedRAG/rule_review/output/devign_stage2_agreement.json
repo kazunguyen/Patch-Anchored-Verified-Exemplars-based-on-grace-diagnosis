@@ -1,0 +1,97 @@
+{
+  "dataset": "devign",
+  "n_candidates": 7088,
+  "n_ai_reviewed": 1536,
+  "n_commit_messages_found": 7088,
+  "rule_verdicts_all_candidates": {
+    "keep": 920,
+    "borderline": 671,
+    "reject": 5497
+  },
+  "rule_verdicts_on_ai_unreviewed": {
+    "borderline": 548,
+    "reject": 4284,
+    "keep": 720
+  },
+  "agreement_development_half": {
+    "n": 744,
+    "accuracy_3class": 0.7325,
+    "cohen_kappa_3class": 0.3005,
+    "accuracy_keep_vs_rest": 0.7957,
+    "cohen_kappa_keep_vs_rest": 0.3262,
+    "keep_precision": 0.5941,
+    "keep_recall": 0.3509,
+    "category_match_on_joint_keep": 0.5333,
+    "confusion_ai_rows_rule_cols": {
+      "keep": {
+        "keep": 60,
+        "borderline": 16,
+        "reject": 95
+      },
+      "borderline": {
+        "keep": 5,
+        "borderline": 5,
+        "reject": 17
+      },
+      "reject": {
+        "keep": 36,
+        "borderline": 30,
+        "reject": 480
+      }
+    }
+  },
+  "agreement_heldout_half": {
+    "n": 792,
+    "accuracy_3class": 0.7008,
+    "cohen_kappa_3class": 0.2442,
+    "accuracy_keep_vs_rest": 0.7765,
+    "cohen_kappa_keep_vs_rest": 0.2671,
+    "keep_precision": 0.5657,
+    "keep_recall": 0.2947,
+    "category_match_on_joint_keep": 0.5179,
+    "confusion_ai_rows_rule_cols": {
+      "keep": {
+        "keep": 56,
+        "borderline": 25,
+        "reject": 109
+      },
+      "borderline": {
+        "keep": 4,
+        "borderline": 4,
+        "reject": 17
+      },
+      "reject": {
+        "keep": 39,
+        "borderline": 43,
+        "reject": 495
+      }
+    }
+  },
+  "agreement_all_reviewed": {
+    "n": 1536,
+    "accuracy_3class": 0.7161,
+    "cohen_kappa_3class": 0.2709,
+    "accuracy_keep_vs_rest": 0.7858,
+    "cohen_kappa_keep_vs_rest": 0.2955,
+    "keep_precision": 0.58,
+    "keep_recall": 0.3213,
+    "category_match_on_joint_keep": 0.5259,
+    "confusion_ai_rows_rule_cols": {
+      "keep": {
+        "keep": 116,
+        "borderline": 41,
+        "reject": 204
+      },
+      "borderline": {
+        "keep": 9,
+        "borderline": 9,
+        "reject": 34
+      },
+      "reject": {
+        "keep": 75,
+        "borderline": 73,
+        "reject": 975
+      }
+    }
+  }
+}

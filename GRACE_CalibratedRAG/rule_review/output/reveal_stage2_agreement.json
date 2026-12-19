@@ -1,0 +1,93 @@
+{
+  "dataset": "reveal",
+  "n_candidates": 781,
+  "n_ai_reviewed": 781,
+  "n_commit_messages_found": null,
+  "rule_verdicts_all_candidates": {
+    "reject": 600,
+    "borderline": 71,
+    "keep": 110
+  },
+  "rule_verdicts_on_ai_unreviewed": {},
+  "agreement_development_half": {
+    "n": 378,
+    "accuracy_3class": 0.7698,
+    "cohen_kappa_3class": 0.4695,
+    "accuracy_keep_vs_rest": 0.8466,
+    "cohen_kappa_keep_vs_rest": 0.4848,
+    "keep_precision": 0.7222,
+    "keep_recall": 0.4756,
+    "category_match_on_joint_keep": 0.4872,
+    "confusion_ai_rows_rule_cols": {
+      "keep": {
+        "keep": 39,
+        "borderline": 13,
+        "reject": 30
+      },
+      "borderline": {
+        "keep": 10,
+        "borderline": 9,
+        "reject": 21
+      },
+      "reject": {
+        "keep": 5,
+        "borderline": 8,
+        "reject": 243
+      }
+    }
+  },
+  "agreement_heldout_half": {
+    "n": 403,
+    "accuracy_3class": 0.7345,
+    "cohen_kappa_3class": 0.4174,
+    "accuracy_keep_vs_rest": 0.8462,
+    "cohen_kappa_keep_vs_rest": 0.4936,
+    "keep_precision": 0.7679,
+    "keep_recall": 0.4674,
+    "category_match_on_joint_keep": 0.4651,
+    "confusion_ai_rows_rule_cols": {
+      "keep": {
+        "keep": 43,
+        "borderline": 15,
+        "reject": 34
+      },
+      "borderline": {
+        "keep": 6,
+        "borderline": 10,
+        "reject": 29
+      },
+      "reject": {
+        "keep": 7,
+        "borderline": 16,
+        "reject": 243
+      }
+    }
+  },
+  "agreement_all_reviewed": {
+    "n": 781,
+    "accuracy_3class": 0.7516,
+    "cohen_kappa_3class": 0.4421,
+    "accuracy_keep_vs_rest": 0.8464,
+    "cohen_kappa_keep_vs_rest": 0.4893,
+    "keep_precision": 0.7455,
+    "keep_recall": 0.4713,
+    "category_match_on_joint_keep": 0.4756,
+    "confusion_ai_rows_rule_cols": {
+      "keep": {
+        "keep": 82,
+        "borderline": 28,
+        "reject": 64
+      },
+      "borderline": {
+        "keep": 16,
+        "borderline": 19,
+        "reject": 50
+      },
+      "reject": {
+        "keep": 12,
+        "borderline": 24,
+        "reject": 486
+      }
+    }
+  }
+}

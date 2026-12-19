@@ -1,0 +1,69 @@
+{
+  "reveal_clean_12216_16340": {
+    "verdict": "reject",
+    "rule": "A3",
+    "reason": "rfc822_parser_deinit() defined at reveal:train:14593 releases nothing"
+  },
+  "reveal_clean_4445_5659": {
+    "verdict": "borderline",
+    "rule": "A4",
+    "reason": "only integer types of locals change; the operand types are defined outside the function"
+  },
+  "reveal_clean_13640_7344": {
+    "verdict": "reject",
+    "rule": "A3",
+    "reason": "rfc822_parser_deinit() defined at reveal:train:14593 releases nothing"
+  },
+  "reveal_clean_485_396": {
+    "verdict": "reject",
+    "rule": "A3",
+    "reason": "rfc822_parser_deinit() defined at reveal:train:14593 releases nothing"
+  },
+  "reveal_clean_3975_899": {
+    "verdict": "keep",
+    "rule": "A5",
+    "reason": "call replaced by SafeStringValuePtr",
+    "vuln_category": "auth_access_or_path_validation",
+    "cwe_id": "CWE-22/285/862"
+  },
+  "reveal_clean_11376_12451": {
+    "verdict": "borderline",
+    "rule": "A4",
+    "reason": "only an ALL_CAPS macro is swapped; its definition is outside the function"
+  },
+  "reveal_clean_5839_12447": {
+    "verdict": "reject",
+    "rule": "A1",
+    "reason": "corrupted extraction: does not end in '}'"
+  },
+  "reveal_clean_6978_16388": {
+    "verdict": "reject",
+    "rule": "A1",
+    "reason": "corrupted extraction: does not end in '}'"
+  },
+  "reveal_clean_7622_17982": {
+    "verdict": "reject",
+    "rule": "A1",
+    "reason": "corrupted extraction: does not end in '}'"
+  },
+  "reveal_clean_4237_11534": {
+    "verdict": "reject",
+    "rule": "A1",
+    "reason": "corrupted extraction: does not end in '}'"
+  },
+  "reveal_clean_14420_16412": {
+    "verdict": "reject",
+    "rule": "A1",
+    "reason": "corrupted extraction: does not end in '}'"
+  },
+  "reveal_clean_2349_10395": {
+    "verdict": "reject",
+    "rule": "A1",
+    "reason": "corrupted extraction: does not end in '}'"
+  },
+  "reveal_clean_5429_17528": {
+    "verdict": "reject",
+    "rule": "A1",
+    "reason": "corrupted extraction: does not end in '}'"
+  }
+}
